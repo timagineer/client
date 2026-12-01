@@ -5,85 +5,727 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prototype: Authentik log in page design/usability [DO-18007]</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --font-sans: 'DM Sans', system-ui, sans-serif;
-      --font-mono: 'Azeret Mono', ui-monospace, monospace;
-      --color-text: hsl(220, 20%, 20%);
-      --color-text-muted: hsl(220, 12%, 43%);
-      --color-link: hsl(212, 92%, 38%);
-      --color-bg: hsl(220, 20%, 98%);
-      --color-surface: hsl(0, 0%, 100%);
-      --color-border: hsl(220, 15%, 90%);
-      --color-hover: hsl(220, 30%, 96%);
-      --radius: 5px;
-    }
-    body { font-family: var(--font-sans); font-size: 1rem; min-height: 100dvh; background: var(--color-bg); color: var(--color-text); padding: 1.5rem 1rem; }
-    .container { max-width: 600px; margin: 0 auto; }
-    header { margin-bottom: 1.5rem; }
-    .breadcrumb { font-size: 1rem; margin-bottom: 0.5rem; }
-    .breadcrumb a { color: var(--color-link); text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
-    .breadcrumb span { color: var(--color-text-muted); }
-    h1 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; }
-    .ticket-id { font-family: var(--font-mono); font-weight: 500; color: var(--color-link); }
-    .meta { font-size: 1rem; color: var(--color-text-muted); }
-    .meta a { color: var(--color-link); text-decoration: none; }
-    .meta a:hover { text-decoration: underline; }
-    .versions { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
-    .version { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--color-border); cursor: pointer; }
-    .version:last-child { border-bottom: none; }
-    .version:hover { background: var(--color-hover); }
-    .version:active { background: var(--color-border); }
-    .version.current { background: var(--color-hover); }
-    .version-name { font-family: var(--font-mono); font-size: 1rem; color: var(--color-link); white-space: nowrap; }
-    .version-name a { color: var(--color-link); text-decoration: none; }
-    .version-name a:hover { text-decoration: underline; }
-    .version-desc { flex: 1; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .version-date { font-family: var(--font-mono); font-size: 1rem; color: var(--color-text-muted); white-space: nowrap; }
-    @media (min-width: 768px) { body { padding: 2rem 1.5rem; } }
-    @media (prefers-color-scheme: dark) {
+    @layer config, base, layouts, components;
+
+    @layer config {
       :root {
-        --color-text: hsl(220, 15%, 85%);
-        --color-text-muted: hsl(220, 10%, 63%);
-        --color-link: hsl(212, 90%, 70%);
-        --color-bg: hsl(220, 20%, 10%);
-        --color-surface: hsl(220, 15%, 15%);
-        --color-border: hsl(220, 15%, 25%);
-        --color-hover: hsl(220, 20%, 20%);
+        --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+        /* ── Palette ─────────────────────────────── */
+
+        /* Neutral */
+        --neutral-t95: oklch(98.406% 0.00118 227.41);
+        --neutral-t90: oklch(96.806% 0.00237 227.43);
+        --neutral-t85: oklch(95.200% 0.00356 227.44);
+        --neutral-t80: oklch(93.587% 0.00476 227.46);
+        --neutral-t75: oklch(91.968% 0.00598 227.48);
+        --neutral-t70: oklch(90.342% 0.00720 227.50);
+        --neutral-t65: oklch(88.709% 0.00843 227.52);
+        --neutral-t60: oklch(87.069% 0.00967 227.54);
+        --neutral-t55: oklch(85.422% 0.01092 227.56);
+        --neutral-t50: oklch(83.767% 0.01219 227.58);
+        --neutral-t45: oklch(82.105% 0.01346 227.61);
+        --neutral-t40: oklch(80.435% 0.01474 227.63);
+        --neutral-t35: oklch(78.757% 0.01604 227.66);
+        --neutral-t30: oklch(77.071% 0.01734 227.69);
+        --neutral-t25: oklch(75.376% 0.01866 227.73);
+        --neutral-t20: oklch(73.673% 0.01999 227.76);
+        --neutral-t15: oklch(71.961% 0.02133 227.80);
+        --neutral-t10: oklch(70.240% 0.02269 227.84);
+        --neutral-t05: oklch(68.510% 0.02405 227.89);
+        --neutral-b00: oklch(66.770% 0.02543 227.94);
+        --neutral-s05: oklch(64.318% 0.02439 227.93);
+        --neutral-s10: oklch(61.842% 0.02334 227.93);
+        --neutral-s15: oklch(59.342% 0.02227 227.93);
+        --neutral-s20: oklch(56.815% 0.02120 227.92);
+        --neutral-s25: oklch(54.259% 0.02011 227.92);
+        --neutral-s30: oklch(51.673% 0.01900 227.91);
+        --neutral-s35: oklch(49.054% 0.01788 227.91);
+        --neutral-s40: oklch(46.400% 0.01674 227.90);
+        --neutral-s45: oklch(43.707% 0.01558 227.90);
+        --neutral-s50: oklch(40.972% 0.01440 227.89);
+        --neutral-s55: oklch(38.191% 0.01319 227.88);
+        --neutral-s60: oklch(35.357% 0.01196 227.87);
+        --neutral-s65: oklch(32.467% 0.01070 227.85);
+        --neutral-s70: oklch(29.510% 0.00940 227.84);
+        --neutral-s75: oklch(26.477% 0.00805 227.81);
+        --neutral-s80: oklch(23.354% 0.00665 227.78);
+        --neutral-s85: oklch(20.124% 0.00519 227.74);
+        --neutral-s90: oklch(16.758% 0.00363 227.68);
+        --neutral-s95: oklch(13.096% 0.00233 226.27);
+
+        /* Petrol */
+        --petrol-t95: oklch(97.172% 0.00371 227.07);
+        --petrol-t90: oklch(94.326% 0.00747 227.13);
+        --petrol-t85: oklch(91.463% 0.01126 227.18);
+        --petrol-t80: oklch(88.581% 0.01510 227.25);
+        --petrol-t75: oklch(85.681% 0.01897 227.32);
+        --petrol-t70: oklch(82.762% 0.02289 227.40);
+        --petrol-t65: oklch(79.823% 0.02685 227.49);
+        --petrol-t60: oklch(76.865% 0.03084 227.60);
+        --petrol-t55: oklch(73.887% 0.03487 227.72);
+        --petrol-t50: oklch(70.889% 0.03893 227.87);
+        --petrol-t45: oklch(67.871% 0.04301 228.04);
+        --petrol-t40: oklch(64.833% 0.04710 228.25);
+        --petrol-t35: oklch(61.776% 0.05117 228.50);
+        --petrol-t30: oklch(58.701% 0.05521 228.81);
+        --petrol-t25: oklch(55.611% 0.05918 229.20);
+        --petrol-t20: oklch(52.508% 0.06301 229.69);
+        --petrol-t15: oklch(49.396% 0.06665 230.34);
+        --petrol-t10: oklch(46.282% 0.06996 231.20);
+        --petrol-t05: oklch(43.175% 0.07282 232.36);
+        --petrol-b00: oklch(40.087% 0.07502 233.96);
+        --petrol-s05: oklch(38.722% 0.07207 233.86);
+        --petrol-s10: oklch(37.344% 0.06908 233.75);
+        --petrol-s15: oklch(35.955% 0.06606 233.62);
+        --petrol-s20: oklch(34.552% 0.06300 233.49);
+        --petrol-s25: oklch(33.135% 0.05989 233.35);
+        --petrol-s30: oklch(31.704% 0.05674 233.19);
+        --petrol-s35: oklch(30.256% 0.05354 233.02);
+        --petrol-s40: oklch(28.792% 0.05028 232.82);
+        --petrol-s45: oklch(27.311% 0.04696 232.61);
+        --petrol-s50: oklch(25.809% 0.04359 232.35);
+        --petrol-s55: oklch(24.284% 0.04017 232.02);
+        --petrol-s60: oklch(22.733% 0.03671 231.58);
+        --petrol-s65: oklch(21.154% 0.03320 230.99);
+        --petrol-s70: oklch(19.543% 0.02966 230.16);
+        --petrol-s75: oklch(17.893% 0.02611 228.93);
+        --petrol-s80: oklch(16.197% 0.02258 227.02);
+        --petrol-s85: oklch(14.443% 0.01918 223.88);
+        --petrol-s90: oklch(12.555% 0.01610 219.90);
+        --petrol-s95: oklch(9.964% 0.01278 219.85);
+
+        /* Lime */
+        --lime-t95: oklch(98.490% 0.01071 122.40);
+        --lime-t90: oklch(96.983% 0.02147 122.58);
+        --lime-t85: oklch(95.480% 0.03225 122.76);
+        --lime-t80: oklch(93.982% 0.04305 122.95);
+        --lime-t75: oklch(92.489% 0.05385 123.16);
+        --lime-t70: oklch(91.001% 0.06462 123.37);
+        --lime-t65: oklch(89.520% 0.07533 123.59);
+        --lime-t60: oklch(88.045% 0.08595 123.83);
+        --lime-t55: oklch(86.578% 0.09644 124.07);
+        --lime-t50: oklch(85.118% 0.10674 124.34);
+        --lime-t45: oklch(83.668% 0.11679 124.62);
+        --lime-t40: oklch(82.227% 0.12652 124.92);
+        --lime-t35: oklch(80.797% 0.13585 125.25);
+        --lime-t30: oklch(79.378% 0.14468 125.60);
+        --lime-t25: oklch(77.970% 0.15291 125.98);
+        --lime-t20: oklch(76.576% 0.16041 126.40);
+        --lime-t15: oklch(75.195% 0.16707 126.87);
+        --lime-t10: oklch(73.829% 0.17276 127.38);
+        --lime-t05: oklch(72.477% 0.17735 127.96);
+        --lime-b00: oklch(71.140% 0.18076 128.61);
+        --lime-s05: oklch(68.500% 0.17373 128.57);
+        --lime-s10: oklch(65.834% 0.16662 128.53);
+        --lime-s15: oklch(63.141% 0.15942 128.48);
+        --lime-s20: oklch(60.419% 0.15214 128.43);
+        --lime-s25: oklch(57.666% 0.14477 128.38);
+        --lime-s30: oklch(54.880% 0.13729 128.32);
+        --lime-s35: oklch(52.058% 0.12970 128.25);
+        --lime-s40: oklch(49.197% 0.12198 128.17);
+        --lime-s45: oklch(46.295% 0.11412 128.07);
+        --lime-s50: oklch(43.347% 0.10611 127.97);
+        --lime-s55: oklch(40.348% 0.09792 127.84);
+        --lime-s60: oklch(37.293% 0.08951 127.69);
+        --lime-s65: oklch(34.175% 0.08089 127.51);
+        --lime-s70: oklch(30.984% 0.07206 127.26);
+        --lime-s75: oklch(27.708% 0.06299 126.92);
+        --lime-s80: oklch(24.333% 0.05366 126.40);
+        --lime-s85: oklch(20.836% 0.04409 125.53);
+        --lime-s90: oklch(17.183% 0.03438 123.88);
+        --lime-s95: oklch(13.253% 0.02532 121.67);
+
+        /* ── Semantic tokens ─────────────────────── */
+
+        --bg: var(--petrol-t95);
+        /* page bg   — to tune */
+        --surface: #ffffff;
+        /* card      — white */
+        --border: var(--neutral-t55);
+        /* default   — to tune */
+        --border-hover: var(--neutral-s10);
+        --border-control: var(--neutral-s10);
+        /* hover     — to tune */
+        --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 20px rgba(0, 0, 0, .07);
+
+        --text-2: var(--neutral-s35);
+        /* main text — to tune */
+        --text-3: var(--neutral-s25);
+        /* muted     — to tune */
+
+        --link: var(--petrol-t10);
+        /* links     — to tune */
+        --btn-primary: var(--petrol-t10);
+        /* button    — to tune */
+        --btn-primary-h: var(--petrol-b00);
+        /* btn hover — to tune */
+
+        --check: var(--lime-b00);
+        /* checkbox checked */
+        --focus-ring: var(--petrol-t35);
+        /* focus ring — passes 3:1 */
+        --req: #c53030;
+        /* asterisk  — no red palette yet */
+
+        --input-h: 44px;
+        --btn-h: 44px;
+        --radius: 4px;
+        --radius-card: 8px;
+        --max-w: 420px;
       }
+    }
+
+    @layer base {
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        font-size: 100%;
+        -webkit-text-size-adjust: none;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text-2);
+        font-family: var(--font);
+        font-size: .9375rem;
+        line-height: 1.5;
+        min-height: 100dvh;
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+        text-underline-offset: .2ex;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+        border-radius: var(--radius);
+      }
+    }
+
+    @layer layouts {
+      .l-page {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        min-height: 100dvh;
+        padding: 2.5rem 1rem 2rem;
+      }
+
+      .l-card {
+        width: 100%;
+        max-width: var(--max-w);
+      }
+    }
+
+    @layer components {
+
+      /* ── Logo ── */
+      .c-logo img {
+        display: block;
+        height: 56px;
+        width: auto;
+      }
+
+      /* ── Link focus — explicit in components to win cascade ── */
+      a:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      /* ── Card ── */
+      .c-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+        padding: 2.25rem 2rem;
+      }
+
+      .c-card-title {
+        color: var(--text-2);
+        font-size: 1.3125rem;
+        font-weight: 600;
+        letter-spacing: -.01em;
+        margin-bottom: 1.75rem;
+        text-align: center;
+      }
+
+      /* ── Fields ── */
+      .c-fields {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+      }
+
+      .c-field {
+        display: flex;
+        flex-direction: column;
+        gap: .375rem;
+        padding-bottom: 1.25rem;
+        position: relative;
+      }
+
+      .c-label {
+        color: var(--text-2);
+        font-size: .875rem;
+        font-weight: 500;
+      }
+
+      .c-label .req {
+        color: var(--req);
+        margin-left: 3px;
+      }
+
+      .c-input {
+        background: #fafbfc;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text-2);
+        height: var(--input-h);
+        padding: 0 .75rem;
+        transition: border-color 120ms ease, box-shadow 180ms cubic-bezier(.25, .46, .45, .94);
+        width: 100%;
+      }
+
+      .c-input:hover {
+        border-color: var(--border-hover);
+      }
+
+      .c-input:focus {
+        border-color: var(--border-hover);
+      }
+
+      .c-input::placeholder {
+        color: var(--text-3);
+      }
+
+      /* ── Error state ── */
+      .c-input-wrap {
+        position: relative;
+      }
+
+      .c-input.error {
+        border-color: var(--req);
+        padding-right: 36px;
+      }
+
+      .c-input.error:focus {
+        border-color: var(--req);
+      }
+
+      .c-input-wrap:has(.c-input.error)::after {
+        content: '';
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C0392B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+        background-size: 16px 16px;
+        background-repeat: no-repeat;
+        pointer-events: none;
+        animation: errIconIn 120ms ease forwards;
+      }
+
+      @keyframes errIconIn {
+        from {
+          transform: translateY(-50%) scale(.75);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(-50%) scale(1);
+          opacity: 1;
+        }
+      }
+
+      .c-field-error {
+        bottom: 0;
+        color: var(--req);
+        font-size: .75rem;
+        font-weight: 500;
+        left: 0;
+        letter-spacing: .01em;
+        line-height: 1.4;
+        opacity: 0;
+        position: absolute;
+        transition: opacity 120ms ease;
+      }
+
+      .c-field-error:not(:empty) {
+        opacity: 1;
+      }
+
+      /* ── Password meta row ── */
+      .c-pwd-meta {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        margin-top: .25rem;
+      }
+
+      .c-show-wrap {
+        align-items: center;
+        display: flex;
+        gap: .3125rem;
+      }
+
+      .c-show-wrap input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        background: #fff;
+        border: 1px solid var(--border-control);
+        border-radius: 3px;
+        cursor: pointer;
+        flex-shrink: 0;
+        height: 15px;
+        margin-top: -1px;
+        position: relative;
+        width: 15px;
+      }
+
+      .c-show-wrap input[type="checkbox"]:checked {
+        background: var(--check);
+        border-color: var(--border-control);
+      }
+
+      .c-show-wrap input[type="checkbox"]:checked::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+        background-size: 11px 11px;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+
+      .c-show-label {
+        color: var(--text-2);
+        cursor: pointer;
+        font-size: .8125rem;
+        user-select: none;
+      }
+
+      .c-forgot {
+        font-size: .8125rem;
+      }
+
+      /* ── Buttons ── */
+      .c-btn {
+        align-items: center;
+        border-radius: var(--radius);
+        cursor: pointer;
+        display: inline-flex;
+        font-size: .9375rem;
+        font-weight: 600;
+        height: var(--btn-h);
+        justify-content: center;
+        letter-spacing: .01em;
+        padding: 0 1.25rem;
+        text-decoration: none;
+        transition: background 120ms ease, border-color 120ms ease, color 120ms ease, transform 80ms ease, box-shadow 180ms cubic-bezier(.25, .46, .45, .94);
+        width: 100%;
+      }
+
+      .c-btn--primary {
+        background: var(--btn-primary);
+        border: 1px solid var(--btn-primary);
+        color: #fff;
+      }
+
+      .c-btn:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px var(--petrol-s10);
+      }
+
+      .c-btn--primary:hover {
+        background: var(--btn-primary-h);
+        border-color: var(--btn-primary-h);
+        text-decoration: none;
+      }
+
+      .c-btn--primary:active {
+        background: var(--petrol-s05);
+        border-color: var(--petrol-s05);
+        transform: scale(.99);
+      }
+
+      text-decoration: none;
+    }
+
+    /* ── Card actions ── */
+    .c-card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    .c-register {
+      font-size: .875rem;
+      text-align: center;
+    }
+
+    /* ── Support footer ── */
+    .c-support {
+      max-width: var(--max-w);
+      text-align: center;
+      width: 100%;
+    }
+
+    .c-support-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem .75rem;
+      justify-content: center;
+      margin-bottom: .875rem;
+    }
+
+    .c-support-links a,
+    .c-support-links button {
+      font-size: .8125rem;
+    }
+
+    .c-support-links button {
+      background: none;
+      border: none;
+      color: var(--link);
+      cursor: pointer;
+      font: inherit;
+      font-size: .8125rem;
+      padding: 0;
+      text-underline-offset: .2ex;
+    }
+
+    .c-support-links button:hover {
+      text-decoration: underline;
+    }
+
+    .c-support-text {
+      color: var(--text-3);
+      font-size: .8125rem;
+      line-height: 1.6;
+      margin: 0 auto;
+      max-width: 42ch;
+    }
+
+    /* ── Version ── */
+    .c-version {
+      color: var(--text-3);
+      font-size: .75rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .02em;
+      margin-top: auto;
+    }
+
+    /* ── Desktop dot separator ── */
+    .c-sep {
+      color: var(--text-3);
+      font-size: .8125rem;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── Mobile overrides ── */
+    @media (max-width: 480px) {
+      .l-page {
+        padding: 1.5rem .625rem 1.5rem;
+      }
+
+      .c-card {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .c-show-long {
+        display: none;
+      }
+
+      .c-sep {
+        display: none;
+      }
+
+      .c-support-links {
+        flex-direction: column;
+        gap: .5rem;
+      }
+
+      .c-support-links a,
+      .c-support-links button {
+        align-items: center;
+        border: 1px solid var(--border-focus);
+        border-radius: var(--radius);
+        color: var(--link);
+        display: flex;
+        font-weight: 500;
+        height: 44px;
+        justify-content: center;
+        padding: 0 1rem;
+        text-decoration: none;
+        transition: background 100ms ease, transform 80ms ease;
+        width: 100%;
+      }
+
+      .c-support-links a:hover,
+      .c-support-links button:hover {
+        background: rgba(43, 108, 176, .06);
+        text-decoration: none;
+      }
+
+      .c-support-links a:active,
+      .c-support-links button:active {
+        background: rgba(43, 108, 176, .14);
+        transform: scale(.99);
+      }
+    }
+
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
-    <header>
-      <p class="breadcrumb"><a href="../../">← Prototypes</a><span> / Quantum</span></p>
-      <h1><span class="ticket-id">DO-18007</span> Authentik log in page design/usability</h1>
-      <p class="meta"><a href="https://icanotes.atlassian.net/browse/DO-18007" target="_blank">View in Jira ↗</a></p>
-    </header>
-    <main class="versions">
-      <div class="version current" data-href="index-001.html">
-        <span class="version-name"><a href="index-001.html">v001</a></span>
-        <span class="version-desc">Initial build</span>
-        <span style="color: hsl(45, 90%, 50%); flex-shrink: 0;">✶</span>
-        <span class="version-date">11/26</span>
+  <div class="l-page">
+
+    <!-- Logo -->
+    <div class="c-logo">
+      <img src="https://app.icanotes.com/assets/img/icanotes_plus.png" alt="ICANotes+ — Behavioral Health EHR" height="56">
+    </div>
+
+    <!-- Login card -->
+    <div class="l-card">
+      <div class="c-card">
+        <h1 class="c-card-title">Log in to ICANotes+</h1>
+
+        <form novalidate>
+          <div class="c-fields">
+
+            <!-- Email -->
+            <div class="c-field">
+              <label for="email" class="c-label">Email<span class="req">*</span></label>
+              <div class="c-input-wrap">
+                <input id="email" class="c-input" type="email" placeholder="you@domain.com" autocomplete="username" aria-describedby="email-err" aria-invalid="false" required>
+              </div>
+              <p class="c-field-error" id="email-err" aria-live="polite"></p>
+            </div>
+
+            <!-- Password -->
+            <div class="c-field">
+              <label for="password" class="c-label">Password<span class="req">*</span></label>
+              <div class="c-input-wrap">
+                <input id="password" class="c-input" type="password" placeholder="••••••••••••" autocomplete="current-password" aria-describedby="password-err" aria-invalid="false" required>
+              </div>
+              <div class="c-pwd-meta">
+                <span class="c-show-wrap">
+                  <input type="checkbox" id="showPwd">
+                  <label for="showPwd" class="c-show-label">Show password</label>
+                </span>
+                <a href="#" class="c-forgot">Forgot password?</a>
+              </div>
+              <p class="c-field-error" id="password-err" aria-live="polite"></p>
+            </div>
+
+          </div>
+
+          <div class="c-card-actions">
+            <button type="submit" class="c-btn c-btn--primary">Log In</button>
+            <div class="c-register">
+              <a href="#">Start a 30-day free trial</a>
+            </div>
+          </div>
+        </form>
       </div>
-    </main>
+    </div>
+
+    <!-- Support -->
+    <div class="c-support">
+      <div class="c-support-links">
+        <button type="button" class="c-support-chat" onclick="window.open('https://www.snapengage.com/popout?locale=de&w=4beaf7c4-b5da-43f6-b148-abaf1da24a53','chat','width=400,height=500')">Chat now</button>
+        <span class="c-sep" aria-hidden="true">·</span>
+        <a href="https://www.icanotes.com/support+plus/" target="_blank" rel="noopener">Training and Support Center</a>
+        <span class="c-sep" aria-hidden="true">·</span>
+        <a href="https://icanotesplus.na1.teamsupport.com/createticket" target="_blank" rel="noopener">Submit a Ticket</a>
+      </div>
+      <p class="c-support-text">Call our support team 24/7 at <a href="tel:4432035857" style="white-space:nowrap">443-203-5857</a></p>
+    </div>
+
+    <span class="c-version">10.5.0</span>
+
   </div>
+
   <script>
-    document.querySelectorAll('.version[data-href]').forEach(row => {
-      row.addEventListener('click', e => {
-        if (e.target.tagName === 'A') return;
-        window.location.href = row.dataset.href;
+    (function () {
+      const cb = document.getElementById('showPwd');
+      const input = document.getElementById('password');
+      cb.addEventListener('change', function () {
+        input.type = cb.checked ? 'text' : 'password';
       });
-    });
+    }());
+
+    (function () {
+      const form = document.querySelector('form');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+
+      const FIELDS = [
+        { input: email, errId: 'email-err', msg: 'Email is required' },
+        { input: password, errId: 'password-err', msg: 'Password is required' }
+      ];
+
+      function validate() {
+        let valid = true;
+        FIELDS.forEach(function ({ input, errId, msg }) {
+          const err = document.getElementById(errId);
+          const empty = !input.value.trim();
+          input.classList.toggle('error', empty);
+          input.setAttribute('aria-invalid', empty ? 'true' : 'false');
+          err.textContent = empty ? msg : '';
+          if (empty) valid = false;
+        });
+        return valid;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (validate()) {
+          /* proceed — wire to auth in production */
+        }
+      });
+
+      FIELDS.forEach(function ({ input, errId }) {
+        const err = document.getElementById(errId);
+        input.addEventListener('input', function () {
+          if (input.value.trim()) {
+            input.classList.remove('error');
+            input.setAttribute('aria-invalid', 'false');
+            err.textContent = '';
+          }
+        });
+      });
+    }());
   </script>
+
 </body>
 
 </html>
