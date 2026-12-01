@@ -247,6 +247,12 @@
         width: auto;
       }
 
+      /* ── Link focus — explicit in components to win cascade ── */
+      a:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
       /* ── Card ── */
       .c-card {
         background: var(--surface);
