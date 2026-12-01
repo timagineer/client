@@ -685,11 +685,19 @@
       const email = document.getElementById('email');
       const password = document.getElementById('password');
 
+      const FIELDS = [
+        { input: email, errId: 'email-err', msg: 'Email is required' },
+        { input: password, errId: 'password-err', msg: 'Password is required' }
+      ];
+
       function validate() {
         let valid = true;
-        [email, password].forEach(function (input) {
+        FIELDS.forEach(function ({ input, errId, msg }) {
+          const err = document.getElementById(errId);
           const empty = !input.value.trim();
           input.classList.toggle('error', empty);
+          input.setAttribute('aria-invalid', empty ? 'true' : 'false');
+          err.textContent = empty ? msg : '';
           if (empty) valid = false;
         });
         return valid;
@@ -702,9 +710,14 @@
         }
       });
 
-      [email, password].forEach(function (input) {
+      FIELDS.forEach(function ({ input, errId }) {
+        const err = document.getElementById(errId);
         input.addEventListener('input', function () {
-          if (input.value.trim()) input.classList.remove('error');
+          if (input.value.trim()) {
+            input.classList.remove('error');
+            input.setAttribute('aria-invalid', 'false');
+            err.textContent = '';
+          }
         });
       });
     }());
