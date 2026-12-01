@@ -276,13 +276,15 @@
       .c-fields {
         display: flex;
         flex-direction: column;
-        gap: 1.125rem;
+        gap: .25rem;
       }
 
       .c-field {
         display: flex;
         flex-direction: column;
         gap: .375rem;
+        padding-bottom: 1.25rem;
+        position: relative;
       }
 
       .c-label {
@@ -361,14 +363,15 @@
       }
 
       .c-field-error {
+        bottom: 0;
         color: var(--req);
         font-size: .75rem;
         font-weight: 500;
+        left: 0;
         letter-spacing: .01em;
         line-height: 1.4;
-        margin-top: .25rem;
-        min-height: 1.1em;
         opacity: 0;
+        position: absolute;
         transition: opacity 120ms ease;
       }
 
