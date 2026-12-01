@@ -360,6 +360,22 @@
         }
       }
 
+      .c-field-error {
+        color: var(--req);
+        font-size: .75rem;
+        font-weight: 500;
+        letter-spacing: .01em;
+        line-height: 1.4;
+        margin-top: .25rem;
+        min-height: 1.1em;
+        opacity: 0;
+        transition: opacity 120ms ease;
+      }
+
+      .c-field-error:not(:empty) {
+        opacity: 1;
+      }
+
       /* ── Password meta row ── */
       .c-pwd-meta {
         align-items: center;
@@ -606,15 +622,16 @@
             <div class="c-field">
               <label for="email" class="c-label">Email<span class="req">*</span></label>
               <div class="c-input-wrap">
-                <input id="email" class="c-input" type="email" placeholder="you@domain.com" autocomplete="username" required>
+                <input id="email" class="c-input" type="email" placeholder="you@domain.com" autocomplete="username" aria-describedby="email-err" aria-invalid="false" required>
               </div>
+              <p class="c-field-error" id="email-err" aria-live="polite"></p>
             </div>
 
             <!-- Password -->
             <div class="c-field">
               <label for="password" class="c-label">Password<span class="req">*</span></label>
               <div class="c-input-wrap">
-                <input id="password" class="c-input" type="password" placeholder="••••••••••••" autocomplete="current-password" required>
+                <input id="password" class="c-input" type="password" placeholder="••••••••••••" autocomplete="current-password" aria-describedby="password-err" aria-invalid="false" required>
               </div>
               <div class="c-pwd-meta">
                 <span class="c-show-wrap">
@@ -623,6 +640,7 @@
                 </span>
                 <a href="#" class="c-forgot">Forgot password?</a>
               </div>
+              <p class="c-field-error" id="password-err" aria-live="polite"></p>
             </div>
 
           </div>
