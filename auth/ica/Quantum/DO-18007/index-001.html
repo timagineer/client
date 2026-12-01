@@ -319,6 +319,47 @@
         color: var(--text-3);
       }
 
+      /* ── Error state ── */
+      .c-input-wrap {
+        position: relative;
+      }
+
+      .c-input.error {
+        border-color: var(--req);
+        padding-right: 36px;
+      }
+
+      .c-input.error:focus {
+        border-color: var(--req);
+      }
+
+      .c-input-wrap:has(.c-input.error)::after {
+        content: '';
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C0392B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+        background-size: 16px 16px;
+        background-repeat: no-repeat;
+        pointer-events: none;
+        animation: errIconIn 120ms ease forwards;
+      }
+
+      @keyframes errIconIn {
+        from {
+          transform: translateY(-50%) scale(.75);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(-50%) scale(1);
+          opacity: 1;
+        }
+      }
+
       /* ── Password meta row ── */
       .c-pwd-meta {
         align-items: center;
@@ -564,13 +605,17 @@
             <!-- Email -->
             <div class="c-field">
               <label for="email" class="c-label">Email<span class="req">*</span></label>
-              <input id="email" class="c-input" type="email" placeholder="you@domain.com" autocomplete="username" required>
+              <div class="c-input-wrap">
+                <input id="email" class="c-input" type="email" placeholder="you@domain.com" autocomplete="username" required>
+              </div>
             </div>
 
             <!-- Password -->
             <div class="c-field">
               <label for="password" class="c-label">Password<span class="req">*</span></label>
-              <input id="password" class="c-input" type="password" placeholder="••••••••••••" autocomplete="current-password" required>
+              <div class="c-input-wrap">
+                <input id="password" class="c-input" type="password" placeholder="••••••••••••" autocomplete="current-password" required>
+              </div>
               <div class="c-pwd-meta">
                 <span class="c-show-wrap">
                   <input type="checkbox" id="showPwd">
@@ -614,6 +659,35 @@
       const input = document.getElementById('password');
       cb.addEventListener('change', function () {
         input.type = cb.checked ? 'text' : 'password';
+      });
+    }());
+
+    (function () {
+      const form = document.querySelector('form');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+
+      function validate() {
+        let valid = true;
+        [email, password].forEach(function (input) {
+          const empty = !input.value.trim();
+          input.classList.toggle('error', empty);
+          if (empty) valid = false;
+        });
+        return valid;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (validate()) {
+          /* proceed — wire to auth in production */
+        }
+      });
+
+      [email, password].forEach(function (input) {
+        input.addEventListener('input', function () {
+          if (input.value.trim()) input.classList.remove('error');
+        });
       });
     }());
   </script>
