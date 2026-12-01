@@ -145,7 +145,7 @@
         /* card      — white */
         --border: var(--neutral-t55);
         /* default   — to tune */
-        --border-hover: var(--neutral-s30);
+        --border-hover: var(--neutral-s10);
         /* hover     — to tune */
         --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 20px rgba(0, 0, 0, .07);
 
@@ -204,6 +204,7 @@
         color: var(--link);
         text-decoration: none;
         text-underline-offset: .2ex;
+        transition: box-shadow 180ms cubic-bezier(.25, .46, .45, .94);
       }
 
       a:hover {
@@ -216,8 +217,8 @@
       }
 
       :focus-visible {
-        outline: 3px solid var(--focus-ring);
-        outline-offset: 2px;
+        outline: none;
+        box-shadow: 0 0 0 3px var(--focus-ring);
         border-radius: var(--radius);
       }
     }
