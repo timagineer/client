@@ -12,7 +12,6 @@
       :root {
         --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-        /* Surface */
         --bg: #eef0f3;
         --surface: #ffffff;
         --border: #d2d7dd;
@@ -20,21 +19,16 @@
         --border-focus: #2b6cb0;
         --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 20px rgba(0, 0, 0, .07);
 
-        /* Text */
         --text-1: #1a2332;
         --text-2: #4a5568;
         --text-3: #8795a1;
 
-        /* Action */
         --link: #2b6cb0;
         --btn-primary: #2d5f7a;
         --btn-primary-h: #1f4f68;
-        --btn-outline-h: rgba(45, 95, 122, .07);
 
-        /* Feedback */
         --req: #c53030;
 
-        /* Sizing */
         --input-h: 44px;
         --btn-h: 44px;
         --radius: 6px;
@@ -94,9 +88,9 @@
         align-items: center;
         display: flex;
         flex-direction: column;
+        gap: 1.5rem;
         min-height: 100dvh;
         padding: 2.5rem 1rem 2rem;
-        gap: 1.5rem;
       }
 
       .l-card {
@@ -108,12 +102,9 @@
     @layer components {
 
       /* ── Logo ── */
-      .c-logo {
-        text-align: center;
-      }
-
       .c-logo img {
-        height: 60px;
+        display: block;
+        height: 56px;
         width: auto;
       }
 
@@ -159,10 +150,6 @@
         margin-left: 2px;
       }
 
-      .c-input-wrap {
-        position: relative;
-      }
-
       .c-input {
         background: #fafbfc;
         border: 1px solid var(--border);
@@ -188,48 +175,37 @@
         color: var(--text-3);
       }
 
-      .c-input--pwd {
-        padding-right: 44px;
-      }
-
-      /* ── Password toggle ── */
-      .c-pwd-btn {
-        background: none;
-        border: none;
-        color: var(--text-3);
-        cursor: pointer;
-        display: flex;
+      /* ── Password meta row ── */
+      .c-pwd-meta {
         align-items: center;
-        justify-content: center;
-        height: var(--input-h);
-        padding: 0;
-        position: absolute;
-        right: 0;
-        top: 0;
-        width: 44px;
-        border-radius: 0 var(--radius) var(--radius) 0;
-        transition: color 100ms ease;
+        display: flex;
+        justify-content: space-between;
+        margin-top: .25rem;
       }
 
-      .c-pwd-btn:hover {
-        color: var(--text-1);
+      .c-show-wrap {
+        align-items: center;
+        display: flex;
+        gap: .3125rem;
       }
 
-      .c-pwd-btn:focus-visible {
-        outline: 2px solid var(--border-focus);
-        outline-offset: -2px;
+      .c-show-wrap input[type="checkbox"] {
+        accent-color: var(--btn-primary);
+        cursor: pointer;
+        flex-shrink: 0;
+        height: 14px;
+        width: 14px;
       }
 
-      .c-pwd-btn svg {
-        width: 18px;
-        height: 18px;
+      .c-show-label {
+        color: var(--text-2);
+        cursor: pointer;
+        font-size: .8125rem;
+        user-select: none;
       }
 
-      /* ── Forgot link ── */
       .c-forgot {
         font-size: .8125rem;
-        margin-top: .25rem;
-        text-align: right;
       }
 
       /* ── Buttons ── */
@@ -245,7 +221,7 @@
         letter-spacing: .01em;
         padding: 0 1.25rem;
         text-decoration: none;
-        transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+        transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
         width: 100%;
       }
 
@@ -261,7 +237,7 @@
         text-decoration: none;
       }
 
-      /* ── Card CTA row ── */
+      /* ── Card actions ── */
       .c-card-actions {
         display: flex;
         flex-direction: column;
@@ -269,7 +245,6 @@
         margin-top: 1.75rem;
       }
 
-      /* ── Register link ── */
       .c-register {
         font-size: .875rem;
         text-align: center;
@@ -277,9 +252,9 @@
 
       /* ── Support footer ── */
       .c-support {
+        max-width: var(--max-w);
         text-align: center;
         width: 100%;
-        max-width: var(--max-w);
       }
 
       .c-support-btns {
@@ -291,25 +266,25 @@
       }
 
       .c-support-btn {
+        align-items: center;
         background: transparent;
         border: 1px solid var(--border);
         border-radius: var(--radius);
         color: var(--text-2);
         cursor: pointer;
+        display: inline-flex;
         font-size: .8125rem;
         font-weight: 500;
         height: 34px;
         padding: 0 .875rem;
         text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        transition: border-color 100ms ease, color 100ms ease, background 100ms ease;
+        transition: background 100ms ease, border-color 100ms ease, color 100ms ease;
       }
 
       .c-support-btn:hover {
+        background: rgba(45, 95, 122, .06);
         border-color: var(--btn-primary);
         color: var(--btn-primary);
-        background: var(--btn-outline-h);
         text-decoration: none;
       }
 
@@ -317,8 +292,8 @@
         color: var(--text-3);
         font-size: .8125rem;
         line-height: 1.6;
-        max-width: 42ch;
         margin: 0 auto;
+        max-width: 42ch;
       }
 
       /* ── Version ── */
@@ -357,17 +332,13 @@
             <!-- Password -->
             <div class="c-field">
               <label for="password" class="c-label">Password <span class="req">*</span></label>
-              <div class="c-input-wrap">
-                <input id="password" class="c-input c-input--pwd" type="password" placeholder="••••••••••••" autocomplete="current-password" required>
-                <button type="button" class="c-pwd-btn" id="pwdBtn" aria-label="Show password" aria-controls="password">
-                  <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                </button>
-              </div>
-              <div class="c-forgot">
-                <a href="#">Forgot your password?</a>
+              <input id="password" class="c-input" type="password" placeholder="••••••••••••" autocomplete="current-password" required>
+              <div class="c-pwd-meta">
+                <span class="c-show-wrap">
+                  <input type="checkbox" id="showPwd">
+                  <label for="showPwd" class="c-show-label">Show</label>
+                </span>
+                <a href="#" class="c-forgot">Forgot your password?</a>
               </div>
             </div>
 
@@ -399,18 +370,10 @@
 
   <script>
     (function () {
-      const btn = document.getElementById('pwdBtn');
+      const cb = document.getElementById('showPwd');
       const input = document.getElementById('password');
-      const icon = document.getElementById('eyeIcon');
-
-      const EYE = `<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>`;
-      const EYE_OFF = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`;
-
-      btn.addEventListener('click', function () {
-        const show = input.type === 'password';
-        input.type = show ? 'text' : 'password';
-        icon.innerHTML = show ? EYE_OFF : EYE;
-        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      cb.addEventListener('change', function () {
+        input.type = cb.checked ? 'text' : 'password';
         input.focus();
       });
     }());
