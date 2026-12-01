@@ -1,11 +1,421 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prototype: Angular OIDC login via Authentik v1 [DO-6031]</title>
+  <style>
+    @layer config, base, layouts, components;
+
+    @layer config {
+      :root {
+        --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+        /* Surface */
+        --bg: #eef0f3;
+        --surface: #ffffff;
+        --border: #d2d7dd;
+        --border-hover: #9aa5b1;
+        --border-focus: #2b6cb0;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 20px rgba(0, 0, 0, .07);
+
+        /* Text */
+        --text-1: #1a2332;
+        --text-2: #4a5568;
+        --text-3: #8795a1;
+
+        /* Action */
+        --link: #2b6cb0;
+        --btn-primary: #2d5f7a;
+        --btn-primary-h: #1f4f68;
+        --btn-outline-h: rgba(45, 95, 122, .07);
+
+        /* Feedback */
+        --req: #c53030;
+
+        /* Sizing */
+        --input-h: 44px;
+        --btn-h: 44px;
+        --radius: 6px;
+        --radius-card: 10px;
+        --max-w: 460px;
+      }
+    }
+
+    @layer base {
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        font-size: 100%;
+        -webkit-text-size-adjust: none;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text-2);
+        font-family: var(--font);
+        font-size: .9375rem;
+        line-height: 1.5;
+        min-height: 100dvh;
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+        text-underline-offset: .2ex;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--border-focus);
+        outline-offset: 2px;
+        border-radius: var(--radius);
+      }
+    }
+
+    @layer layouts {
+      .l-page {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+        padding: 2.5rem 1rem 2rem;
+        gap: 1.5rem;
+      }
+
+      .l-card {
+        width: 100%;
+        max-width: var(--max-w);
+      }
+    }
+
+    @layer components {
+
+      /* ── Logo ── */
+      .c-logo {
+        text-align: center;
+      }
+
+      .c-logo img {
+        height: 60px;
+        width: auto;
+      }
+
+      /* ── Card ── */
+      .c-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+        padding: 2.25rem 2rem;
+      }
+
+      .c-card-title {
+        color: var(--text-1);
+        font-size: 1.3125rem;
+        font-weight: 600;
+        letter-spacing: -.01em;
+        margin-bottom: 1.75rem;
+        text-align: center;
+      }
+
+      /* ── Fields ── */
+      .c-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 1.125rem;
+      }
+
+      .c-field {
+        display: flex;
+        flex-direction: column;
+        gap: .375rem;
+      }
+
+      .c-label {
+        color: var(--text-1);
+        font-size: .875rem;
+        font-weight: 500;
+      }
+
+      .c-label .req {
+        color: var(--req);
+        margin-left: 2px;
+      }
+
+      .c-input-wrap {
+        position: relative;
+      }
+
+      .c-input {
+        background: #fafbfc;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text-1);
+        height: var(--input-h);
+        padding: 0 .75rem;
+        transition: border-color 120ms ease, box-shadow 120ms ease;
+        width: 100%;
+      }
+
+      .c-input:hover {
+        border-color: var(--border-hover);
+      }
+
+      .c-input:focus {
+        border-color: var(--border-focus);
+        box-shadow: 0 0 0 3px rgba(43, 108, 176, .12);
+        outline: none;
+      }
+
+      .c-input::placeholder {
+        color: var(--text-3);
+      }
+
+      .c-input--pwd {
+        padding-right: 44px;
+      }
+
+      /* ── Password toggle ── */
+      .c-pwd-btn {
+        background: none;
+        border: none;
+        color: var(--text-3);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: var(--input-h);
+        padding: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 44px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+        transition: color 100ms ease;
+      }
+
+      .c-pwd-btn:hover {
+        color: var(--text-1);
+      }
+
+      .c-pwd-btn:focus-visible {
+        outline: 2px solid var(--border-focus);
+        outline-offset: -2px;
+      }
+
+      .c-pwd-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* ── Forgot link ── */
+      .c-forgot {
+        font-size: .8125rem;
+        margin-top: .25rem;
+        text-align: right;
+      }
+
+      /* ── Buttons ── */
+      .c-btn {
+        align-items: center;
+        border-radius: var(--radius);
+        cursor: pointer;
+        display: inline-flex;
+        font-size: .9375rem;
+        font-weight: 600;
+        height: var(--btn-h);
+        justify-content: center;
+        letter-spacing: .01em;
+        padding: 0 1.25rem;
+        text-decoration: none;
+        transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+        width: 100%;
+      }
+
+      .c-btn--primary {
+        background: var(--btn-primary);
+        border: 1px solid var(--btn-primary);
+        color: #fff;
+      }
+
+      .c-btn--primary:hover {
+        background: var(--btn-primary-h);
+        border-color: var(--btn-primary-h);
+        text-decoration: none;
+      }
+
+      /* ── Card CTA row ── */
+      .c-card-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1.75rem;
+      }
+
+      /* ── Register link ── */
+      .c-register {
+        font-size: .875rem;
+        text-align: center;
+      }
+
+      /* ── Support footer ── */
+      .c-support {
+        text-align: center;
+        width: 100%;
+        max-width: var(--max-w);
+      }
+
+      .c-support-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        justify-content: center;
+        margin-bottom: .875rem;
+      }
+
+      .c-support-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text-2);
+        cursor: pointer;
+        font-size: .8125rem;
+        font-weight: 500;
+        height: 34px;
+        padding: 0 .875rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: border-color 100ms ease, color 100ms ease, background 100ms ease;
+      }
+
+      .c-support-btn:hover {
+        border-color: var(--btn-primary);
+        color: var(--btn-primary);
+        background: var(--btn-outline-h);
+        text-decoration: none;
+      }
+
+      .c-support-text {
+        color: var(--text-3);
+        font-size: .8125rem;
+        line-height: 1.6;
+        max-width: 42ch;
+        margin: 0 auto;
+      }
+
+      /* ── Version ── */
+      .c-version {
+        color: var(--text-3);
+        font-size: .75rem;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: .02em;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <!-- scaffold -->
+  <div class="l-page">
+
+    <!-- Logo -->
+    <div class="c-logo">
+      <img src="https://app.icanotes.com/assets/img/icanotes_plus.png" alt="ICANotes+ — Behavioral Health EHR" height="56">
+    </div>
+
+    <!-- Login card -->
+    <div class="l-card">
+      <div class="c-card">
+        <h1 class="c-card-title">Login to ICANotes+</h1>
+
+        <form novalidate>
+          <div class="c-fields">
+
+            <!-- Email -->
+            <div class="c-field">
+              <label for="email" class="c-label">Email <span class="req">*</span></label>
+              <input id="email" class="c-input" type="email" placeholder="you@domain.com" autocomplete="username" required>
+            </div>
+
+            <!-- Password -->
+            <div class="c-field">
+              <label for="password" class="c-label">Password <span class="req">*</span></label>
+              <div class="c-input-wrap">
+                <input id="password" class="c-input c-input--pwd" type="password" placeholder="••••••••••••" autocomplete="current-password" required>
+                <button type="button" class="c-pwd-btn" id="pwdBtn" aria-label="Show password" aria-controls="password">
+                  <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <div class="c-forgot">
+                <a href="#">Forgot your password?</a>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="c-card-actions">
+            <button type="submit" class="c-btn c-btn--primary">Log In</button>
+            <div class="c-register">
+              <a href="#">Register for a 30 day free trial</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Support -->
+    <div class="c-support">
+      <div class="c-support-btns">
+        <a href="#" class="c-support-btn">Chat now</a>
+        <a href="#" class="c-support-btn">Training and Support Center</a>
+        <a href="#" class="c-support-btn">Submit a Ticket</a>
+      </div>
+      <p class="c-support-text">Need help? Our support team is available to assist you 24/7! Chat with support via the Chat Now button above, or call support at 443-203-5857.</p>
+    </div>
+
+    <span class="c-version">10.4.2</span>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('pwdBtn');
+      const input = document.getElementById('password');
+      const icon = document.getElementById('eyeIcon');
+
+      const EYE = `<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>`;
+      const EYE_OFF = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`;
+
+      btn.addEventListener('click', function () {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        icon.innerHTML = show ? EYE_OFF : EYE;
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        input.focus();
+      });
+    }());
+  </script>
+
 </body>
+
 </html>
