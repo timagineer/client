@@ -257,35 +257,17 @@
         width: 100%;
       }
 
-      .c-support-btns {
+      .c-support-links {
         display: flex;
         flex-wrap: wrap;
-        gap: .5rem;
+        gap: .25rem 1rem;
         justify-content: center;
         margin-bottom: .875rem;
       }
 
-      .c-support-btn {
-        align-items: center;
-        background: transparent;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        color: var(--text-2);
-        cursor: pointer;
-        display: inline-flex;
+      .c-support-links a,
+      .c-support-links button {
         font-size: .8125rem;
-        font-weight: 500;
-        height: 34px;
-        padding: 0 .875rem;
-        text-decoration: none;
-        transition: background 100ms ease, border-color 100ms ease, color 100ms ease;
-      }
-
-      .c-support-btn:hover {
-        background: rgba(45, 95, 122, .06);
-        border-color: var(--btn-primary);
-        color: var(--btn-primary);
-        text-decoration: none;
       }
 
       .c-support-text {
@@ -356,10 +338,10 @@
 
     <!-- Support -->
     <div class="c-support">
-      <div class="c-support-btns">
-        <a href="#" class="c-support-btn">Chat now</a>
-        <a href="#" class="c-support-btn">Training and Support Center</a>
-        <a href="#" class="c-support-btn">Submit a Ticket</a>
+      <div class="c-support-links">
+        <button type="button" onclick="window.open('https://www.snapengage.com/popout?locale=de&w=4beaf7c4-b5da-43f6-b148-abaf1da24a53','chat','width=400,height=500')" style="background:none;border:none;cursor:pointer;color:var(--link);font:inherit;font-size:.8125rem;padding:0;text-underline-offset:.2ex;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Chat now</button>
+        <a href="https://www.icanotes.com/support+plus/" target="_blank" rel="noopener">Training and Support Center</a>
+        <a href="https://icanotesplus.na1.teamsupport.com/createticket" target="_blank" rel="noopener">Submit a Ticket</a>
       </div>
       <p class="c-support-text">Need help? Our support team is available to assist you 24/7! Chat with support via the Chat Now button above, or call support at 443-203-5857.</p>
     </div>
