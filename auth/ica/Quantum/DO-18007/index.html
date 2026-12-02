@@ -14,107 +14,99 @@
 
         /* ══ PRIMITIVE TOKENS ══════════════════════ */
 
-        /* Color — White */
-        --white:         #ffffff;
-
-        /* Color — Red */
-        --red-500:       #c53030;
-
-        /* Color — Neutral (4 steps) */
-        --neutral-300:   oklch(85.422% 0.01092 227.56);
-        --neutral-500:   oklch(61.842% 0.02334 227.93);
-        --neutral-600:   oklch(54.259% 0.02011 227.92);
-        --neutral-700:   oklch(49.054% 0.01788 227.91);
-
-        /* Color — Petrol (7 steps) */
-        --petrol-50:     oklch(97.172% 0.00371 227.07);
-        --petrol-100:    oklch(94.326% 0.00747 227.13);
-        --petrol-400:    oklch(61.776% 0.05117 228.50);
-        --petrol-600:    oklch(46.282% 0.06996 231.20);
-        --petrol-700:    oklch(40.087% 0.07502 233.96);
-        --petrol-750:    oklch(38.722% 0.07207 233.86);
-        --petrol-800:    oklch(37.344% 0.06908 233.75);
-
-        /* Color — Lime (1 step) */
-        --lime-400:      oklch(71.140% 0.18076 128.61);
+        /* Color */
+        --white: #ffffff;
+        --neutral-300: oklch(85.422% 0.01092 227.56);
+        --neutral-500: oklch(61.842% 0.02334 227.93);
+        --neutral-600: oklch(54.259% 0.02011 227.92);
+        --neutral-700: oklch(49.054% 0.01788 227.91);
+        --petrol-50: oklch(97.172% 0.00371 227.07);
+        --petrol-100: oklch(94.326% 0.00747 227.13);
+        --petrol-400: oklch(61.776% 0.05117 228.50);
+        --petrol-600: oklch(46.282% 0.06996 231.20);
+        --petrol-700: oklch(40.087% 0.07502 233.96);
+        --petrol-750: oklch(38.722% 0.07207 233.86);
+        --petrol-800: oklch(37.344% 0.06908 233.75);
+        --lime-400: oklch(71.140% 0.18076 128.61);
+        --red-500: oklch(54.405% 0.18591 25.935);
 
         /* Typography */
-        --text-xs:         .75rem;
-        --text-sm:         .8125rem;
-        --text-md:         .875rem;
-        --text-base:       .9375rem;
-        --text-lg:         1.3125rem;
-        --weight-medium:   500;
+        --text-xs: .75rem;
+        --text-sm: .8125rem;
+        --text-md: .875rem;
+        --text-base: .9375rem;
+        --text-lg: 1.3125rem;
+        --weight-medium: 500;
         --weight-semibold: 600;
-        --leading-snug:    1.4;
+        --leading-snug: 1.4;
         --leading-relaxed: 1.6;
-        --leading-normal:  1.5;
+        --leading-normal: 1.5;
         --tracking-slight: .01em;
         --tracking-normal: .02em;
 
         /* ══ SEMANTIC TOKENS ════════════════════════ */
 
-        --color-bg:                     var(--petrol-50);
-        --color-surface:                var(--white);
-        --color-border:                 var(--neutral-300);
-        --color-border-hover:           var(--neutral-500);
-        --color-border-control:         var(--neutral-500);
-        --color-text-primary:           var(--neutral-700);
-        --color-text-secondary:         var(--neutral-600);
-        --color-brand-blue:             var(--petrol-600);
-        --color-brand-blue-mid:         var(--petrol-700);
-        --color-brand-blue-dark:        var(--petrol-750);
-        --color-brand-blue-tint:        var(--petrol-50);
+        --color-bg: var(--petrol-50);
+        --color-surface: var(--white);
+        --color-border: var(--neutral-300);
+        --color-border-hover: var(--neutral-500);
+        --color-border-control: var(--neutral-500);
+        --color-text-primary: var(--neutral-700);
+        --color-text-secondary: var(--neutral-600);
+        --color-brand-blue: var(--petrol-600);
+        --color-brand-blue-mid: var(--petrol-700);
+        --color-brand-blue-dark: var(--petrol-750);
+        --color-brand-blue-tint: var(--petrol-50);
         --color-brand-blue-tint-active: var(--petrol-100);
-        --color-focus-ring:             var(--petrol-400);
-        --color-accent:                 var(--lime-400);
-        --color-error:                  var(--red-500);
+        --color-focus-ring: var(--petrol-400);
+        --color-accent: var(--lime-400);
+        --color-error: var(--red-500);
 
         /* ══ COMPONENT TOKENS ═══════════════════════ */
 
         /* Page */
-        --page-bg:                  var(--color-bg);
+        --page-bg: var(--color-bg);
 
         /* Card */
-        --card-surface:             var(--color-surface);
-        --card-border:              var(--color-border);
+        --card-surface: var(--color-surface);
+        --card-border: var(--color-border);
 
         /* Input */
-        --input-surface:            var(--color-surface);
-        --input-border:             var(--color-border);
-        --input-border-hover:       var(--color-border-hover);
+        --input-surface: var(--color-surface);
+        --input-border: var(--color-border);
+        --input-border-hover: var(--color-border-hover);
 
         /* Button */
-        --btn-surface:              var(--color-brand-blue);
-        --btn-surface-hover:        var(--color-brand-blue-mid);
-        --btn-surface-active:       var(--color-brand-blue-dark);
-        --btn-fg:                   var(--color-surface);
-        --btn-ghost-hover:          var(--color-brand-blue-tint);
-        --btn-ghost-active:         var(--color-brand-blue-tint-active);
+        --btn-surface: var(--color-brand-blue);
+        --btn-surface-hover: var(--color-brand-blue-mid);
+        --btn-surface-active: var(--color-brand-blue-dark);
+        --btn-fg: var(--color-surface);
+        --btn-ghost-hover: var(--color-brand-blue-tint);
+        --btn-ghost-active: var(--color-brand-blue-tint-active);
 
         /* Link */
-        --link-color:               var(--color-brand-blue);
+        --link-color: var(--color-brand-blue);
 
         /* Checkbox */
-        --checkbox-border:          var(--color-border-control);
+        --checkbox-border: var(--color-border-control);
         --checkbox-surface-checked: var(--color-accent);
 
         /* Field */
-        --field-error-color:        var(--color-error);
+        --field-error-color: var(--color-error);
 
         /* Focus */
-        --focus-ring-color:         var(--color-focus-ring);
+        --focus-ring-color: var(--color-focus-ring);
 
         /* Shadow */
-        --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 20px rgba(0,0,0,.07);
+        --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 20px rgba(0, 0, 0, .07);
 
         /* Sizing */
-        --input-h:    44px;
-        --btn-h:      44px;
-        --radius-sm:  3px;
-        --radius:     4px;
-        --radius-card:8px;
-        --max-w:      420px;
+        --input-h: 44px;
+        --btn-h: 44px;
+        --radius-sm: 3px;
+        --radius: 4px;
+        --radius-card: 8px;
+        --max-w: 420px;
       }
     }
 
