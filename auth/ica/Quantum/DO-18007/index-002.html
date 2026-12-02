@@ -16,6 +16,8 @@
 
         /* Color */
         --white: #ffffff;
+        --neutral-100: oklch(96.806% 0.00237 227.43);
+        --neutral-200: oklch(93.587% 0.00476 227.46);
         --neutral-300: oklch(85.422% 0.01092 227.56);
         --neutral-500: oklch(61.842% 0.02334 227.93);
         --neutral-600: oklch(54.259% 0.02011 227.92);
@@ -85,6 +87,14 @@
         --btn-ghost-hover: var(--color-brand-blue-tint);
         --btn-ghost-active: var(--color-brand-blue-tint-active);
 
+        /* Outline Button */
+        --btn-outline-surface: var(--color-surface);
+        --btn-outline-surface-hover: var(--neutral-100);
+        --btn-outline-surface-active: var(--neutral-200);
+        --btn-outline-border: var(--color-border-control);
+        --btn-outline-fg: var(--color-text-primary);
+        --btn-outline-shadow: var(--shadow-btn);
+
         /* Link */
         --link-color: var(--color-brand-blue);
 
@@ -100,6 +110,10 @@
 
         /* Shadow */
         --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 20px rgba(0, 0, 0, .07);
+
+        /* Shadow */
+        --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 20px rgba(0, 0, 0, .07);
+        --shadow-btn: rgba(12, 12, 12, .09) 0px 1px 3px 0px;
 
         /* Sizing */
         --input-h: 44px;
@@ -509,9 +523,11 @@
       .c-support-links a,
       .c-support-links button {
         align-items: center;
-        border: 1px solid var(--checkbox-border);
+        background: var(--btn-outline-surface);
+        border: 1px solid var(--btn-outline-border);
         border-radius: var(--radius);
-        color: var(--link-color);
+        box-shadow: var(--btn-outline-shadow);
+        color: var(--btn-outline-fg);
         display: flex;
         font-weight: var(--weight-medium);
         height: 44px;
@@ -524,13 +540,13 @@
 
       .c-support-links a:hover,
       .c-support-links button:hover {
-        background: var(--btn-ghost-hover);
+        background: var(--btn-outline-surface-hover);
         text-decoration: none;
       }
 
       .c-support-links a:active,
       .c-support-links button:active {
-        background: var(--btn-ghost-active);
+        background: var(--btn-outline-surface-active);
         transform: scale(.99);
       }
     }
