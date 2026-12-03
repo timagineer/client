@@ -8,7 +8,7 @@
   <title>Prototype: Authentik log in page design/usability v4 [DO-18007]</title>
   <style>
     /* * {
-      outline: .5px deeppink dotted;
+      outline: 0.5px deeppink dotted;
     } */
 
     @font-face {
@@ -587,7 +587,7 @@
 </head>
 
 <body>
-  <div class="l-page">
+  <main class="l-page">
 
     <!-- Logo -->
     <div class="c-logo">
@@ -604,7 +604,7 @@
 
             <!-- Email -->
             <div class="c-field">
-              <label for="email" class="c-label">Email<span class="req">*</span></label>
+              <label for="email" class="c-label">Email<span class="req" aria-hidden="true">*</span></label>
               <div class="c-input-wrap">
                 <input id="email" class="c-input" type="email" placeholder="you@domain.com" autocomplete="username" aria-describedby="email-err" aria-invalid="false" required>
               </div>
@@ -613,7 +613,7 @@
 
             <!-- Password -->
             <div class="c-field">
-              <label for="password" class="c-label">Password<span class="req">*</span></label>
+              <label for="password" class="c-label">Password<span class="req" aria-hidden="true">*</span></label>
               <div class="c-input-wrap">
                 <input id="password" class="c-input" type="password" placeholder="" autocomplete="current-password" aria-describedby="password-err" aria-invalid="false" required>
               </div>
@@ -631,29 +631,29 @@
 
           <div class="c-card-actions">
             <button type="submit" class="c-btn c-btn--primary">Log In</button>
-            <div class="c-register">
+            <p class="c-register">
               <a href="https://www.icanotes.com/free-trial/">Start a 30-day free trial</a>
-            </div>
+            </p>
           </div>
         </form>
       </div>
     </div>
 
     <!-- Support -->
-    <div class="c-support">
-      <div class="c-support-links">
+    <footer class="c-support">
+      <nav class="c-support-links" aria-label="Support">
         <button type="button" class="c-support-chat" onclick="window.open('https://www.snapengage.com/popout?locale=de&w=4beaf7c4-b5da-43f6-b148-abaf1da24a53','chat','width=400,height=500')">Chat now</button>
         <span class="c-sep" aria-hidden="true">·</span>
         <a href="https://www.icanotes.com/support+plus/" target="_blank" rel="noopener">Support hub</a>
         <span class="c-sep" aria-hidden="true">·</span>
         <a href="https://icanotesplus.na1.teamsupport.com/createticket" target="_blank" rel="noopener">Create a ticket</a>
-      </div>
+      </nav>
       <p class="c-support-text">Call our support team 24/7 at <a href="tel:4432035857">443-203-5857</a></p>
-    </div>
+    </footer>
 
     <span class="c-version">10.5.0</span>
 
-  </div>
+  </main>
 
   <script>
     (function () {
