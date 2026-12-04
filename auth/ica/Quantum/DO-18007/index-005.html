@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototype: Authentik log in page v5 — WIP [DO-18007]</title>
+  <style>
+    * {
+      outline: 0.5px deeppink dotted;
+    }
+
+    @font-face {
+      font-family: 'Lato';
+      src: url('assets/fonts/lato-400.woff2') format('woff2');
+      font-weight: 400;
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: 'Lato';
+      src: url('assets/fonts/lato-500.woff2') format('woff2');
+      font-weight: 500;
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: 'Lato';
+      src: url('assets/fonts/lato-600.woff2') format('woff2');
+      font-weight: 600;
+      font-display: fallback;
+    }
+
+    @layer config, base, layout, component;
+
+    @layer config {
+      :root {
+        --font: 'Lato', system-ui, -apple-system, sans-serif;
+
+        /* ══ PRIMITIVE TOKENS ══════════════════════ */
+
+        /* Color */
+        --white: #ffffff;
+        --neutral-50: oklch(98.406% 0.00118 227.41);
+        --neutral-100: oklch(96.806% 0.00237 227.43);
+        --neutral-200: oklch(93.587% 0.00476 227.46);
+        --neutral-300: oklch(85.422% 0.01092 227.56);
+        --neutral-500: oklch(61.842% 0.02334 227.93);
+        --neutral-600: oklch(54.259% 0.02011 227.92);
+        --neutral-700: oklch(49.054% 0.01788 227.91);
+        --petrol-50: oklch(97.172% 0.00371 227.07);
+        --petrol-100: oklch(94.326% 0.00747 227.13);
+        --petrol-200: oklch(91.463% 0.01126 227.18);
+        --petrol-400: oklch(61.776% 0.05117 228.50);
+        --petrol-600: oklch(46.282% 0.06996 231.20);
+        --petrol-700: oklch(40.087% 0.07502 233.96);
+        --petrol-750: oklch(38.722% 0.07207 233.86);
+        --petrol-800: oklch(37.344% 0.06908 233.75);
+        --lime-400: oklch(71.140% 0.18076 128.61);
+        --red-500: oklch(54.405% 0.18591 25.935);
+
+        /* Typography */
+        --text-base: 1rem;
+        --text-xs: .75rem;
+        --text-sm: .875rem;
+        --text-md: 1.125rem;
+        --text-xl: 1.3125rem;
+        --weight-medium: 500;
+        --weight-semibold: 600;
+        --leading-snug: 1.4;
+        --leading-relaxed: 1.6;
+        --leading-normal: 1.5;
+        --tracking-slight: .01em;
+        --tracking-normal: .02em;
+
+        /* ══ SEMANTIC TOKENS ════════════════════════ */
+
+        --color-bg: var(--petrol-50);
+        --color-surface: var(--white);
+        --color-border: var(--neutral-300);
+        --color-border-hover: var(--neutral-500);
+        --color-border-control: var(--neutral-500);
+        --color-text-primary: var(--neutral-700);
+        --color-text-secondary: var(--neutral-600);
+        --color-brand-blue: var(--petrol-600);
+        --color-brand-blue-mid: var(--petrol-700);
+        --color-brand-blue-dark: var(--petrol-750);
+        --color-brand-blue-tint: var(--petrol-100);
+        --color-brand-blue-tint-active: var(--petrol-200);
+        --color-focus-ring: var(--petrol-400);
+        --color-accent: var(--lime-400);
+        --color-error: var(--red-500);
+
+        /* ══ COMPONENT TOKENS ═══════════════════════ */
+
+        /* Page */
+        --page-bg: var(--color-bg);
+
+        /* Card */
+        --card-surface: var(--color-surface);
+        --card-border: var(--color-border);
+
+        /* Input */
+        --input-surface: var(--neutral-50);
+        --input-border: var(--color-border);
+        --input-border-hover: var(--color-border-hover);
+
+        /* Button */
+        --btn-surface: var(--color-brand-blue);
+        --btn-surface-hover: var(--color-brand-blue-mid);
+        --btn-surface-active: var(--color-brand-blue-dark);
+        --btn-fg: var(--color-surface);
+        --btn-ghost-hover: var(--color-brand-blue-tint);
+        --btn-ghost-active: var(--color-brand-blue-tint-active);
+
+        /* Outline Button */
+        --btn-outline-surface: var(--color-surface);
+        --btn-outline-surface-hover: var(--neutral-100);
+        --btn-outline-surface-active: var(--neutral-200);
+        --btn-outline-border: var(--color-border-control);
+        --btn-outline-fg: var(--color-text-primary);
+        --btn-outline-shadow: var(--shadow-btn);
+
+        /* Link */
+        --link-color: var(--color-brand-blue);
+
+        /* Checkbox */
+        --checkbox-border: var(--color-border-control);
+        --checkbox-surface-checked: var(--color-accent);
+
+        /* Field */
+        --field-error-color: var(--color-error);
+
+        /* Focus */
+        --focus-ring-color: var(--color-focus-ring);
+
+        /* Shadow */
+        --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 20px rgba(0, 0, 0, .07);
+
+        /* Shadow */
+        --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 20px rgba(0, 0, 0, .07);
+        --shadow-btn: rgba(12, 12, 12, .09) 0px 1px 3px 0px;
+
+        /* Sizing */
+        --input-h: 44px;
+        --btn-h: 44px;
+        --radius-sm: 3px;
+        --radius: 4px;
+        --radius-card: 8px;
+        --max-w: 420px;
+      }
+    }
+
+    @layer base {
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        font-size: 100%;
+        -webkit-text-size-adjust: none;
+      }
+
+      body {
+        background: var(--page-bg);
+        color: var(--color-text-primary);
+        font-family: var(--font);
+        font-size: var(--text-base);
+        line-height: var(--leading-normal);
+        min-height: 100dvh;
+      }
+
+      a {
+        color: var(--link-color);
+        text-decoration: none;
+        text-underline-offset: .2ex;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus-ring-color);
+        outline-offset: 2px;
+        border-radius: var(--radius);
+      }
+    }
+
+    @layer layout {
+      .l-page {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        min-height: 100dvh;
+        padding: 2.5rem 1rem 1.125rem;
+      }
+
+      .l-card {
+        width: 100%;
+        max-width: var(--max-w);
+      }
+    }
+
+    @layer component {
+
+      /* ── Logo ── */
+      .c-logo-img {
+        display: block;
+        height: 56px;
+        width: auto;
+      }
+
+      /* ── Link focus — explicit in components to win cascade ── */
+      a:focus-visible {
+        outline: 3px solid var(--focus-ring-color);
+        outline-offset: 2px;
+      }
+
+      /* ── Card ── */
+      .c-card {
+        background: var(--card-surface);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+        padding: 2rem 2rem 2.25rem;
+      }
+
+      .c-card-title {
+        color: var(--color-text-primary);
+        font-size: var(--text-md);
+        font-weight: var(--weight-semibold);
+        letter-spacing: -.01em;
+        margin-bottom: 1.75rem;
+        text-align: center;
+      }
+
+      /* ── Fields ── */
+      .c-fields {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+      }
+
+      .c-field {
+        display: flex;
+        flex-direction: column;
+        gap: .375rem;
+        padding-bottom: 1.25rem;
+        position: relative;
+      }
+
+      .c-label {
+        color: var(--color-text-primary);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-medium);
+      }
+
+      .c-label .req {
+        color: var(--field-error-color);
+        margin-left: 3px;
+      }
+
+      .c-input {
+        background: var(--input-surface);
+        border: 1px solid var(--input-border);
+        border-radius: var(--radius);
+        color: var(--color-text-primary);
+        height: var(--input-h);
+        padding: 0 .75rem;
+        transition: border-color 120ms ease, box-shadow 180ms cubic-bezier(.25, .46, .45, .94);
+        width: 100%;
+      }
+
+      .c-input:hover {
+        border-color: var(--input-border-hover);
+      }
+
+      .c-input:focus {
+        border-color: var(--input-border-hover);
+      }
+
+      .c-input::placeholder {
+        color: var(--color-text-secondary);
+      }
+
+      /* ── Error state ── */
+      .c-input-wrap {
+        position: relative;
+      }
+
+      .c-input.error {
+        border-color: var(--field-error-color);
+        padding-right: 36px;
+      }
+
+      .c-input.error:focus {
+        border-color: var(--field-error-color);
+      }
+
+      .c-input-wrap:has(.c-input.error)::after {
+        content: '';
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C0392B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+        background-size: 16px 16px;
+        background-repeat: no-repeat;
+        pointer-events: none;
+        animation: errIconIn 120ms ease forwards;
+      }
+
+      @keyframes errIconIn {
+        from {
+          transform: translateY(-50%) scale(.75);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(-50%) scale(1);
+          opacity: 1;
+        }
+      }
+
+      .c-field-error {
+        bottom: 0;
+        color: var(--field-error-color);
+        font-size: var(--text-xs);
+        font-weight: var(--weight-medium);
+        left: 0;
+        letter-spacing: var(--tracking-slight);
+        line-height: var(--leading-snug);
+        opacity: 0;
+        position: absolute;
+        transition: opacity 120ms ease;
+      }
+
+      .c-field-error:not(:empty) {
+        opacity: 1;
+      }
+
+      /* ── Password meta row ── */
+      .c-pwd-meta {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        margin-top: .25rem;
+      }
+
+      .c-show-wrap {
+        align-items: center;
+        display: flex;
+        gap: .3125rem;
+      }
+
+      .c-show-wrap input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        background: var(--input-surface);
+        border: 1px solid var(--checkbox-border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        flex-shrink: 0;
+        height: 15px;
+        position: relative;
+        width: 15px;
+      }
+
+      .c-show-wrap input[type="checkbox"]:checked {
+        background: var(--checkbox-surface-checked);
+        border-color: var(--checkbox-border);
+      }
+
+      .c-show-wrap input[type="checkbox"]:checked::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+        background-size: 11px 11px;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+
+      .c-show-label {
+        color: var(--color-text-primary);
+        cursor: pointer;
+        font-size: var(--text-sm);
+        user-select: none;
+      }
+
+      .c-forgot {
+        font-size: var(--text-sm);
+      }
+
+      /* ── Buttons ── */
+      .c-btn {
+        align-items: center;
+        border-radius: var(--radius);
+        cursor: pointer;
+        display: inline-flex;
+        font-size: var(--text-base);
+        font-weight: var(--weight-semibold);
+        height: var(--btn-h);
+        justify-content: center;
+        letter-spacing: var(--tracking-slight);
+        padding: 0 1.25rem;
+        text-decoration: none;
+        transition: background 120ms ease, border-color 120ms ease, color 120ms ease, transform 80ms ease, box-shadow 180ms cubic-bezier(.25, .46, .45, .94);
+        width: 100%;
+      }
+
+      .c-btn--primary {
+        background: var(--btn-surface);
+        border: 1px solid var(--btn-surface);
+        color: var(--btn-fg);
+      }
+
+      .c-btn:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--page-bg), 0 0 0 5px var(--focus-ring-color);
+      }
+
+      .c-btn--primary:hover {
+        background: var(--btn-surface-hover);
+        border-color: var(--btn-surface-hover);
+        text-decoration: none;
+      }
+
+      .c-btn--primary:active {
+        background: var(--btn-surface-active);
+        border-color: var(--btn-surface-active);
+        transform: scale(.99);
+      }
+
+      /* ── Card actions ── */
+      .c-card-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        margin-top: 1.75rem;
+      }
+
+      .c-register {
+        font-size: var(--text-base);
+        text-align: center;
+      }
+
+      /* ── Support footer ── */
+      .c-support {
+        max-width: var(--max-w);
+        text-align: center;
+        width: 100%;
+      }
+
+      .c-support-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .25rem 1rem;
+        justify-content: center;
+        margin-bottom: .875rem;
+      }
+
+      .c-support-links a,
+      .c-support-links button {
+        font-size: var(--text-sm);
+      }
+
+      .c-support-links button {
+        background: none;
+        border: none;
+        color: var(--link-color);
+        cursor: pointer;
+        font: inherit;
+        font-size: var(--text-sm);
+        padding: 0;
+        text-underline-offset: .2ex;
+      }
+
+      .c-support-links button:hover {
+        text-decoration: underline;
+      }
+
+      .c-support-text {
+        color: var(--color-text-secondary);
+        font-size: var(--text-sm);
+        line-height: var(--leading-relaxed);
+        margin: 0 auto;
+        max-width: 42ch;
+      }
+
+      a[href^="tel"] {
+        white-space: nowrap;
+      }
+
+      /* ── Version ── */
+      .c-version {
+        color: var(--color-text-secondary);
+        font-size: var(--text-xs);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: var(--tracking-normal);
+        margin-top: auto;
+      }
+
+      /* ── Desktop dot separator ── */
+      .c-sep {
+        color: var(--color-text-secondary);
+        font-size: var(--text-sm);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      /* ── Mobile overrides ── */
+      @media (max-width: 480px) {
+        .l-page {
+          padding: 1.5rem .625rem .875rem;
+        }
+
+        .c-card {
+          padding: 1.5rem 1.25rem;
+        }
+
+        .c-show-long {
+          display: none;
+        }
+
+        .c-sep {
+          display: none;
+        }
+
+        .c-support-links {
+          flex-direction: column;
+          gap: .5rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .c-support-links a,
+        .c-support-links button {
+          align-items: center;
+          background: var(--btn-outline-surface);
+          border: 1px solid var(--btn-outline-border);
+          border-radius: var(--radius);
+          box-shadow: var(--btn-outline-shadow);
+          color: var(--btn-outline-fg);
+          display: flex;
+          font-weight: var(--weight-medium);
+          height: 44px;
+          justify-content: center;
+          padding: 0 1rem;
+          text-decoration: none;
+          transition: background 100ms ease, transform 80ms ease;
+          width: 100%;
+        }
+
+        .c-support-links a:hover,
+        .c-support-links button:hover {
+          background: var(--btn-outline-surface-hover);
+          text-decoration: none;
+        }
+
+        .c-support-links a:active,
+        .c-support-links button:active {
+          background: var(--btn-outline-surface-active);
+          transform: scale(.99);
+        }
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+  <main class="l-page">
+
+    <!-- Logo -->
+    <div class="c-logo">
+      <img src="assets/img/icanotes-plus.svg" alt="ICANotes+ — Behavioral Health EHR" class="c-logo-img">
+    </div>
+
+    <!-- Login card -->
+    <div class="l-card">
+      <div class="c-card">
+        <h1 class="c-card-title">Log in to ICANotes+</h1>
+
+        <form novalidate>
+          <div class="c-fields">
+
+            <!-- Email -->
+            <div class="c-field">
+              <label for="email" class="c-label">Email<span class="req" aria-hidden="true">*</span></label>
+              <div class="c-input-wrap">
+                <input id="email" class="c-input" type="email" placeholder="you@domain.com" autocomplete="username" aria-describedby="email-err" aria-invalid="false" required>
+              </div>
+              <p class="c-field-error" id="email-err" aria-live="polite"></p>
+            </div>
+
+            <!-- Password -->
+            <div class="c-field">
+              <label for="password" class="c-label">Password<span class="req" aria-hidden="true">*</span></label>
+              <div class="c-input-wrap">
+                <input id="password" class="c-input" type="password" placeholder="" autocomplete="current-password" aria-describedby="password-err" aria-invalid="false" required>
+              </div>
+              <div class="c-pwd-meta">
+                <span class="c-show-wrap">
+                  <input type="checkbox" id="showPwd">
+                  <label for="showPwd" class="c-show-label">Show password</label>
+                </span>
+                <a href="#" class="c-forgot" tabindex="0">Forgot password?</a>
+              </div>
+              <p class="c-field-error" id="password-err" aria-live="polite"></p>
+            </div>
+
+          </div>
+
+          <div class="c-card-actions">
+            <button type="submit" class="c-btn c-btn--primary">Log In</button>
+            <p class="c-register">
+              <a href="https://www.icanotes.com/free-trial/" tabindex="0">Start a 30-day free trial</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Support -->
+    <footer class="c-support">
+      <nav class="c-support-links" aria-label="Support">
+        <button type="button" class="c-support-chat" onclick="window.open('https://www.snapengage.com/popout?locale=de&w=4beaf7c4-b5da-43f6-b148-abaf1da24a53','chat','width=400,height=500')">Chat now</button>
+        <span class="c-sep" aria-hidden="true">·</span>
+        <a href="https://www.icanotes.com/support+plus/" target="_blank" rel="noopener" tabindex="0">Support hub</a>
+        <span class="c-sep" aria-hidden="true">·</span>
+        <a href="https://icanotesplus.na1.teamsupport.com/createticket" target="_blank" rel="noopener" tabindex="0">Create a ticket</a>
+      </nav>
+      <p class="c-support-text">Call our support team 24/7 at <a href="tel:4432035857" tabindex="0">443-203-5857</a></p>
+    </footer>
+
+    <span class="c-version">10.5.0</span>
+
+  </main>
+
+  <script>
+    (function () {
+      const cb = document.getElementById('showPwd');
+      const input = document.getElementById('password');
+      cb.addEventListener('change', function () {
+        input.type = cb.checked ? 'text' : 'password';
+      });
+    }());
+
+    (function () {
+      const form = document.querySelector('form');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+
+      const FIELDS = [
+        { input: email, errId: 'email-err', msg: 'Email is required' },
+        { input: password, errId: 'password-err', msg: 'Password is required' }
+      ];
+
+      function validate() {
+        let valid = true;
+        FIELDS.forEach(function ({ input, errId, msg }) {
+          const err = document.getElementById(errId);
+          const empty = !input.value.trim();
+          input.classList.toggle('error', empty);
+          input.setAttribute('aria-invalid', empty ? 'true' : 'false');
+          err.textContent = empty ? msg : '';
+          if (empty) valid = false;
+        });
+        return valid;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (validate()) {
+          /* proceed — wire to auth in production */
+        }
+      });
+
+      FIELDS.forEach(function ({ input, errId }) {
+        const err = document.getElementById(errId);
+        input.addEventListener('input', function () {
+          if (input.value.trim()) {
+            input.classList.remove('error');
+            input.setAttribute('aria-invalid', 'false');
+            err.textContent = '';
+          }
+        });
+      });
+    }());
+  </script>
+
+</body>
+
+</html>
