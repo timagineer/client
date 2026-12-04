@@ -3070,8 +3070,14 @@
     function showMore(btn) {
       var body = btn.closest('.activity-body');
       var more = body.querySelector('.activity-more-items');
-      if (more) more.removeAttribute('hidden');
-      btn.remove();
+      var expanded = more && !more.hasAttribute('hidden');
+      if (expanded) {
+        more.setAttribute('hidden', '');
+        btn.textContent = 'Show 16 more';
+      } else {
+        if (more) more.removeAttribute('hidden');
+        btn.textContent = 'Show less';
+      }
     }
 
     function toggleActivity(id) {
