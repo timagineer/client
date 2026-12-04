@@ -40,6 +40,12 @@
 
         /* ══ PRIMITIVE TOKENS ══════════════════════ */
 
+        /* Brand — logo */
+        --logo-w: 200px;
+        /* Figma: Default UI · no tagline · 200×43px canvas */
+        --logo-clear: 15px;
+        /* Minimum clear space on all sides per brand spec */
+
         /* Color */
         --white: #ffffff;
         --neutral-50: oklch(98.406% 0.00118 227.41);
@@ -219,8 +225,8 @@
       /* ── Logo ── */
       .c-logo-img {
         display: block;
-        height: 56px;
-        width: auto;
+        height: auto;
+        width: var(--logo-w);
       }
 
       /* ── Link focus — explicit in components to win cascade ── */
