@@ -2365,12 +2365,16 @@
     .activity-footer {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 7px;
       padding: 10px 12px;
       font-size: 11px;
       color: var(--neutral-40);
       border-top: 1px solid var(--neutral-90);
+    }
+
+    .activity-footer.has-show-less {
+      justify-content: space-between;
     }
 
     .activity-footer-sep {
@@ -3063,7 +3067,7 @@
       if (!body.querySelector('.activity-empty')) {
         var footer = document.createElement('div');
         footer.className = 'activity-footer';
-        footer.innerHTML = '<span></span><span>End of activity <span class="activity-footer-sep">·</span> <button class="activity-footer-top" onclick="this.closest(\'.activity-section\').querySelector(\'.activity-toggle\').scrollIntoView({behavior:\'smooth\',block:\'start\'})"><span class="activity-footer-top-text">Back to top</span> ↑</button></span>';
+        footer.innerHTML = '<span>End of activity <span class="activity-footer-sep">·</span> <button class="activity-footer-top" onclick="this.closest(\'.activity-section\').querySelector(\'.activity-toggle\').scrollIntoView({behavior:\'smooth\',block:\'start\'})"><span class="activity-footer-top-text">Back to top</span> ↑</button></span>';
         body.appendChild(footer);
       }
     }
@@ -3081,8 +3085,10 @@
         showLess.onclick = function () {
           more.setAttribute('hidden', '');
           showLess.remove();
+          footer.classList.remove('has-show-less');
         };
         footer.insertBefore(showLess, footer.firstChild);
+        footer.classList.add('has-show-less');
       }
     }
 
