@@ -15,21 +15,21 @@
       font-family: 'Lato';
       src: url('lato/lato-400.woff2') format('woff2');
       font-weight: 400;
-      font-display: swap;
+      font-display: fallback;
     }
 
     @font-face {
       font-family: 'Lato';
       src: url('lato/lato-500.woff2') format('woff2');
       font-weight: 500;
-      font-display: swap;
+      font-display: fallback;
     }
 
     @font-face {
       font-family: 'Lato';
       src: url('lato/lato-600.woff2') format('woff2');
       font-weight: 600;
-      font-display: swap;
+      font-display: fallback;
     }
 
     @layer config, base, layout, component;
@@ -447,140 +447,137 @@
         transform: scale(.99);
       }
 
-      text-decoration: none;
-    }
-
-    /* ── Card actions ── */
-    .c-card-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      margin-top: 1.75rem;
-    }
-
-    .c-register {
-      font-size: var(--text-base);
-      text-align: center;
-    }
-
-    /* ── Support footer ── */
-    .c-support {
-      max-width: var(--max-w);
-      text-align: center;
-      width: 100%;
-    }
-
-    .c-support-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .25rem 1rem;
-      justify-content: center;
-      margin-bottom: .875rem;
-    }
-
-    .c-support-links a,
-    .c-support-links button {
-      font-size: var(--text-sm);
-    }
-
-    .c-support-links button {
-      background: none;
-      border: none;
-      color: var(--link-color);
-      cursor: pointer;
-      font: inherit;
-      font-size: var(--text-sm);
-      padding: 0;
-      text-underline-offset: .2ex;
-    }
-
-    .c-support-links button:hover {
-      text-decoration: underline;
-    }
-
-    .c-support-text {
-      color: var(--color-text-secondary);
-      font-size: var(--text-sm);
-      line-height: var(--leading-relaxed);
-      margin: 0 auto;
-      max-width: 42ch;
-    }
-
-    a[href^="tel"] {
-      white-space: nowrap;
-    }
-
-    /* ── Version ── */
-    .c-version {
-      color: var(--color-text-secondary);
-      font-size: var(--text-xs);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: var(--tracking-normal);
-      margin-top: auto;
-    }
-
-    /* ── Desktop dot separator ── */
-    .c-sep {
-      color: var(--color-text-secondary);
-      font-size: var(--text-sm);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    /* ── Mobile overrides ── */
-    @media (max-width: 480px) {
-      .l-page {
-        padding: 1.5rem .625rem .875rem;
+      /* ── Card actions ── */
+      .c-card-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        margin-top: 1.75rem;
       }
 
-      .c-card {
-        padding: 1.5rem 1.25rem;
+      .c-register {
+        font-size: var(--text-base);
+        text-align: center;
       }
 
-      .c-show-long {
-        display: none;
-      }
-
-      .c-sep {
-        display: none;
+      /* ── Support footer ── */
+      .c-support {
+        max-width: var(--max-w);
+        text-align: center;
+        width: 100%;
       }
 
       .c-support-links {
-        flex-direction: column;
-        gap: .5rem;
-        margin-bottom: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .25rem 1rem;
+        justify-content: center;
+        margin-bottom: .875rem;
       }
 
       .c-support-links a,
       .c-support-links button {
-        align-items: center;
-        background: var(--btn-outline-surface);
-        border: 1px solid var(--btn-outline-border);
-        border-radius: var(--radius);
-        box-shadow: var(--btn-outline-shadow);
-        color: var(--btn-outline-fg);
-        display: flex;
-        font-weight: var(--weight-medium);
-        height: 44px;
-        justify-content: center;
-        padding: 0 1rem;
-        text-decoration: none;
-        transition: background 100ms ease, transform 80ms ease;
-        width: 100%;
+        font-size: var(--text-sm);
       }
 
-      .c-support-links a:hover,
+      .c-support-links button {
+        background: none;
+        border: none;
+        color: var(--link-color);
+        cursor: pointer;
+        font: inherit;
+        font-size: var(--text-sm);
+        padding: 0;
+        text-underline-offset: .2ex;
+      }
+
       .c-support-links button:hover {
-        background: var(--btn-outline-surface-hover);
-        text-decoration: none;
+        text-decoration: underline;
       }
 
-      .c-support-links a:active,
-      .c-support-links button:active {
-        background: var(--btn-outline-surface-active);
-        transform: scale(.99);
+      .c-support-text {
+        color: var(--color-text-secondary);
+        font-size: var(--text-sm);
+        line-height: var(--leading-relaxed);
+        margin: 0 auto;
+        max-width: 42ch;
       }
-    }
+
+      a[href^="tel"] {
+        white-space: nowrap;
+      }
+
+      /* ── Version ── */
+      .c-version {
+        color: var(--color-text-secondary);
+        font-size: var(--text-xs);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: var(--tracking-normal);
+        margin-top: auto;
+      }
+
+      /* ── Desktop dot separator ── */
+      .c-sep {
+        color: var(--color-text-secondary);
+        font-size: var(--text-sm);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      /* ── Mobile overrides ── */
+      @media (max-width: 480px) {
+        .l-page {
+          padding: 1.5rem .625rem .875rem;
+        }
+
+        .c-card {
+          padding: 1.5rem 1.25rem;
+        }
+
+        .c-show-long {
+          display: none;
+        }
+
+        .c-sep {
+          display: none;
+        }
+
+        .c-support-links {
+          flex-direction: column;
+          gap: .5rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .c-support-links a,
+        .c-support-links button {
+          align-items: center;
+          background: var(--btn-outline-surface);
+          border: 1px solid var(--btn-outline-border);
+          border-radius: var(--radius);
+          box-shadow: var(--btn-outline-shadow);
+          color: var(--btn-outline-fg);
+          display: flex;
+          font-weight: var(--weight-medium);
+          height: 44px;
+          justify-content: center;
+          padding: 0 1rem;
+          text-decoration: none;
+          transition: background 100ms ease, transform 80ms ease;
+          width: 100%;
+        }
+
+        .c-support-links a:hover,
+        .c-support-links button:hover {
+          background: var(--btn-outline-surface-hover);
+          text-decoration: none;
+        }
+
+        .c-support-links a:active,
+        .c-support-links button:active {
+          background: var(--btn-outline-surface-active);
+          transform: scale(.99);
+        }
+      }
 
     }
   </style>
@@ -622,7 +619,7 @@
                   <input type="checkbox" id="showPwd">
                   <label for="showPwd" class="c-show-label">Show password</label>
                 </span>
-                <a href="#" class="c-forgot">Forgot password?</a>
+                <a href="#" class="c-forgot" tabindex="0">Forgot password?</a>
               </div>
               <p class="c-field-error" id="password-err" aria-live="polite"></p>
             </div>
@@ -632,7 +629,7 @@
           <div class="c-card-actions">
             <button type="submit" class="c-btn c-btn--primary">Log In</button>
             <p class="c-register">
-              <a href="https://www.icanotes.com/free-trial/">Start a 30-day free trial</a>
+              <a href="https://www.icanotes.com/free-trial/" tabindex="0">Start a 30-day free trial</a>
             </p>
           </div>
         </form>
@@ -644,11 +641,11 @@
       <nav class="c-support-links" aria-label="Support">
         <button type="button" class="c-support-chat" onclick="window.open('https://www.snapengage.com/popout?locale=de&w=4beaf7c4-b5da-43f6-b148-abaf1da24a53','chat','width=400,height=500')">Chat now</button>
         <span class="c-sep" aria-hidden="true">·</span>
-        <a href="https://www.icanotes.com/support+plus/" target="_blank" rel="noopener">Support hub</a>
+        <a href="https://www.icanotes.com/support+plus/" target="_blank" rel="noopener" tabindex="0">Support hub</a>
         <span class="c-sep" aria-hidden="true">·</span>
-        <a href="https://icanotesplus.na1.teamsupport.com/createticket" target="_blank" rel="noopener">Create a ticket</a>
+        <a href="https://icanotesplus.na1.teamsupport.com/createticket" target="_blank" rel="noopener" tabindex="0">Create a ticket</a>
       </nav>
-      <p class="c-support-text">Call our support team 24/7 at <a href="tel:4432035857">443-203-5857</a></p>
+      <p class="c-support-text">Call our support team 24/7 at <a href="tel:4432035857" tabindex="0">443-203-5857</a></p>
     </footer>
 
     <span class="c-version">10.5.0</span>
