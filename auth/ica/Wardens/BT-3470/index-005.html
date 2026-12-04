@@ -2365,7 +2365,7 @@
     .activity-footer {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       gap: 7px;
       padding: 10px 12px;
       font-size: 11px;
@@ -2373,8 +2373,10 @@
       border-top: 1px solid var(--neutral-90);
     }
 
-    .activity-footer.has-show-less {
-      justify-content: space-between;
+    .activity-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .activity-footer-sep {
@@ -3067,28 +3069,27 @@
       if (!body.querySelector('.activity-empty')) {
         var footer = document.createElement('div');
         footer.className = 'activity-footer';
-        footer.innerHTML = '<span>End of activity <span class="activity-footer-sep">·</span> <button class="activity-footer-top" onclick="this.closest(\'.activity-section\').querySelector(\'.activity-toggle\').scrollIntoView({behavior:\'smooth\',block:\'start\'})"><span class="activity-footer-top-text">Back to top</span> ↑</button></span>';
+        var more = body.querySelector('.activity-more-items');
+        var leftHTML = '';
+        if (more) {
+          var count = more.querySelectorAll('.activity-item').length;
+          leftHTML = '<button class="activity-footer-top activity-show-more-btn"><span class="activity-footer-top-text">Show ' + count + ' more</span></button><span class="activity-footer-sep">·</span>';
+        }
+        leftHTML += '<button class="activity-footer-top" onclick="this.closest(\'.activity-section\').querySelector(\'.activity-toggle\').scrollIntoView({behavior:\'smooth\',block:\'start\'})"><span class="activity-footer-top-text">Back to top</span> ↑</button>';
+        footer.innerHTML = '<span class="activity-footer-left">' + leftHTML + '</span><span>End of activity</span>';
+        if (more) {
+          footer.querySelector('.activity-show-more-btn').onclick = function () {
+            var expanded = !more.hasAttribute('hidden');
+            if (expanded) {
+              more.setAttribute('hidden', '');
+              this.querySelector('.activity-footer-top-text').textContent = 'Show ' + count + ' more';
+            } else {
+              more.removeAttribute('hidden');
+              this.querySelector('.activity-footer-top-text').textContent = 'Show less';
+            }
+          };
+        }
         body.appendChild(footer);
-      }
-    }
-
-    function showMore(btn) {
-      var body = btn.closest('.activity-body');
-      var more = body.querySelector('.activity-more-items');
-      if (more) more.removeAttribute('hidden');
-      btn.remove();
-      var footer = body.querySelector('.activity-footer');
-      if (footer) {
-        var showLess = document.createElement('button');
-        showLess.className = 'activity-footer-top';
-        showLess.innerHTML = '<span class="activity-footer-top-text">Show less</span>';
-        showLess.onclick = function () {
-          more.setAttribute('hidden', '');
-          showLess.remove();
-          footer.classList.remove('has-show-less');
-        };
-        footer.insertBefore(showLess, footer.firstChild);
-        footer.classList.add('has-show-less');
       }
     }
 
@@ -3123,7 +3124,7 @@
     });
 
     var activityContent = {
-      'activity1': '<div class="activity-item"><div class="activity-meta">10/15/2026 2:14 PM · System</div><div class="activity-desc">ERA auto-posted $130.00 payment from Aetna (EFT #882741)</div></div><div class="activity-item"><div class="activity-meta">10/05/2026 9:30 AM · Dr. Sarah Martinez</div><div class="activity-desc">Claim resubmitted to Aetna<div class="activity-note">"Submitted after eligibility confirmed"</div></div></div><div class="activity-item"><div class="activity-meta">09/28/2026 4:15 PM · Jordan Torres</div><div class="activity-desc">$50.00 client payment posted</div></div><div class="activity-item"><div class="activity-meta">09/20/2026 11:00 AM · Dr. Sarah Martinez</div><div class="activity-desc">Charge of $180.00 entered</div></div><button class="activity-show-more" onclick="showMore(this)">Show 16 more</button><div class="activity-more-items" hidden><div class="activity-item"><div class="activity-meta">09/15/2026 11:22 AM · System</div><div class="activity-desc">Claim status updated: Pending additional info</div></div><div class="activity-item"><div class="activity-meta">09/10/2026 3:45 PM · Jordan Torres</div><div class="activity-desc">Insurance adjustment applied: $0.00</div></div><div class="activity-item"><div class="activity-meta">09/05/2026 9:00 AM · System</div><div class="activity-desc">Claim submitted to Aetna (initial submission)</div></div><div class="activity-item"><div class="activity-meta">09/01/2026 2:30 PM · Dr. Sarah Martinez</div><div class="activity-desc">Service line 90791 added: Psychiatric Diagnostic Evaluation</div></div><div class="activity-item"><div class="activity-meta">08/28/2026 10:15 AM · System</div><div class="activity-desc">Eligibility verified: Active Aetna PPO coverage confirmed</div></div><div class="activity-item"><div class="activity-meta">08/20/2026 3:00 PM · Jordan Torres</div><div class="activity-desc">Prior authorization #PA-44821 attached to claim</div></div><div class="activity-item"><div class="activity-meta">08/15/2026 11:30 AM · Dr. Sarah Martinez</div><div class="activity-desc">Diagnosis F32.1 added: Major depressive disorder, moderate</div></div><div class="activity-item"><div class="activity-meta">08/10/2026 9:00 AM · System</div><div class="activity-desc">ERA received: $0.00 — claim denied (missing information)</div></div><div class="activity-item"><div class="activity-meta">08/05/2026 2:45 PM · Jordan Torres</div><div class="activity-desc">Denial appeal submitted to Aetna</div></div><div class="activity-item"><div class="activity-meta">07/30/2026 11:00 AM · System</div><div class="activity-desc">Claim forwarded to secondary payer: Blue Cross</div></div><div class="activity-item"><div class="activity-meta">07/22/2026 9:30 AM · Dr. Sarah Martinez</div><div class="activity-desc">Service line 90837 added: Psychotherapy, 60 min</div></div><div class="activity-item"><div class="activity-meta">07/15/2026 4:00 PM · Jordan Torres</div><div class="activity-desc">Copay $30.00 collected at time of service</div></div><div class="activity-item"><div class="activity-meta">07/08/2026 10:00 AM · System</div><div class="activity-desc">Patient deductible met — full coverage active</div></div><div class="activity-item"><div class="activity-meta">06/30/2026 3:30 PM · Dr. Sarah Martinez</div><div class="activity-desc">Initial assessment completed</div></div><div class="activity-item"><div class="activity-meta">06/25/2026 11:00 AM · Jordan Torres</div><div class="activity-desc">Chart opened for billing</div></div><div class="activity-item"><div class="activity-meta">06/18/2026 9:00 AM · System</div><div class="activity-desc">Insurance verified: Aetna PPO, Group #A44821</div></div></div>',
+      'activity1': '<div class="activity-item"><div class="activity-meta">10/15/2026 2:14 PM · System</div><div class="activity-desc">ERA auto-posted $130.00 payment from Aetna (EFT #882741)</div></div><div class="activity-item"><div class="activity-meta">10/05/2026 9:30 AM · Dr. Sarah Martinez</div><div class="activity-desc">Claim resubmitted to Aetna<div class="activity-note">"Submitted after eligibility confirmed"</div></div></div><div class="activity-item"><div class="activity-meta">09/28/2026 4:15 PM · Jordan Torres</div><div class="activity-desc">$50.00 client payment posted</div></div><div class="activity-item"><div class="activity-meta">09/20/2026 11:00 AM · Dr. Sarah Martinez</div><div class="activity-desc">Charge of $180.00 entered</div></div><div class="activity-more-items" hidden><div class="activity-item"><div class="activity-meta">09/15/2026 11:22 AM · System</div><div class="activity-desc">Claim status updated: Pending additional info</div></div><div class="activity-item"><div class="activity-meta">09/10/2026 3:45 PM · Jordan Torres</div><div class="activity-desc">Insurance adjustment applied: $0.00</div></div><div class="activity-item"><div class="activity-meta">09/05/2026 9:00 AM · System</div><div class="activity-desc">Claim submitted to Aetna (initial submission)</div></div><div class="activity-item"><div class="activity-meta">09/01/2026 2:30 PM · Dr. Sarah Martinez</div><div class="activity-desc">Service line 90791 added: Psychiatric Diagnostic Evaluation</div></div><div class="activity-item"><div class="activity-meta">08/28/2026 10:15 AM · System</div><div class="activity-desc">Eligibility verified: Active Aetna PPO coverage confirmed</div></div><div class="activity-item"><div class="activity-meta">08/20/2026 3:00 PM · Jordan Torres</div><div class="activity-desc">Prior authorization #PA-44821 attached to claim</div></div><div class="activity-item"><div class="activity-meta">08/15/2026 11:30 AM · Dr. Sarah Martinez</div><div class="activity-desc">Diagnosis F32.1 added: Major depressive disorder, moderate</div></div><div class="activity-item"><div class="activity-meta">08/10/2026 9:00 AM · System</div><div class="activity-desc">ERA received: $0.00 — claim denied (missing information)</div></div><div class="activity-item"><div class="activity-meta">08/05/2026 2:45 PM · Jordan Torres</div><div class="activity-desc">Denial appeal submitted to Aetna</div></div><div class="activity-item"><div class="activity-meta">07/30/2026 11:00 AM · System</div><div class="activity-desc">Claim forwarded to secondary payer: Blue Cross</div></div><div class="activity-item"><div class="activity-meta">07/22/2026 9:30 AM · Dr. Sarah Martinez</div><div class="activity-desc">Service line 90837 added: Psychotherapy, 60 min</div></div><div class="activity-item"><div class="activity-meta">07/15/2026 4:00 PM · Jordan Torres</div><div class="activity-desc">Copay $30.00 collected at time of service</div></div><div class="activity-item"><div class="activity-meta">07/08/2026 10:00 AM · System</div><div class="activity-desc">Patient deductible met — full coverage active</div></div><div class="activity-item"><div class="activity-meta">06/30/2026 3:30 PM · Dr. Sarah Martinez</div><div class="activity-desc">Initial assessment completed</div></div><div class="activity-item"><div class="activity-meta">06/25/2026 11:00 AM · Jordan Torres</div><div class="activity-desc">Chart opened for billing</div></div><div class="activity-item"><div class="activity-meta">06/18/2026 9:00 AM · System</div><div class="activity-desc">Insurance verified: Aetna PPO, Group #A44821</div></div></div>',
       'activity2': '<div class="activity-empty">No activity yet. Claim activity, such as invoices and payments, will appear here.</div>',
       'activity3': '<div class="activity-item"><div class="activity-meta">08/01/2026 3:00 PM · System</div><div class="activity-desc">$150.00 insurance payment posted from Aetna</div></div><div class="activity-item"><div class="activity-meta">07/15/2026 10:00 AM · Dr. Sarah Martinez</div><div class="activity-desc">Claim submitted to Aetna</div></div><div class="activity-item"><div class="activity-meta">07/09/2026 9:00 AM · Dr. Sarah Martinez</div><div class="activity-desc">Charge of $150.00 entered</div></div>'
     };
