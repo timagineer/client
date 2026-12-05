@@ -7,9 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prototype: Log in page v5 [**-#####]</title>
   <style>
-    * {
+    /* * {
       outline: 0.5px cornflowerblue dotted;
-    }
+    } */
 
     @font-face {
       font-family: 'Lato';
@@ -197,7 +197,7 @@
 
       html {
         font-size: 100%;
-        -webkit-text-size-adjust: none;
+        -webkit-text-size-adjust: 100%;
       }
 
       body {
@@ -280,6 +280,10 @@
         text-align: center;
       }
 
+      .c-brand-plus {
+        font-style: italic;
+      }
+
       /* ── Fields ── */
       .c-fields {
         display: flex;
@@ -351,7 +355,7 @@
         transform: translateY(-50%);
         width: 16px;
         height: 16px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C0392B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c53030' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
         background-size: 16px 16px;
         background-repeat: no-repeat;
         pointer-events: none;
@@ -627,7 +631,7 @@
     <!-- Login card -->
     <div class="l-card">
       <div class="c-card">
-        <h1 class="c-card-title">Log in to ICANotes+</h1>
+        <h1 class="c-card-title">Log in to ICANotes<span class="c-brand-plus">+</span></h1>
 
         <form novalidate>
           <div class="c-fields">
@@ -672,7 +676,7 @@
     <!-- Support -->
     <footer class="c-support">
       <nav class="c-support-links" aria-label="Support">
-        <button type="button" class="c-support-chat" onclick="window.open('https://www.snapengage.com/popout?locale=de&w=4beaf7c4-b5da-43f6-b148-abaf1da24a53','chat','width=400,height=500')">Chat now</button>
+        <button type="button" class="c-support-chat" onclick="window.open('https://www.snapengage.com/popout?locale=en&w=4beaf7c4-b5da-43f6-b148-abaf1da24a53','chat','width=400,height=500','noopener')">Chat now</button>
         <span class="c-sep" aria-hidden="true">·</span>
         <a href="https://www.icanotes.com/support+plus/" target="_blank" rel="noopener" tabindex="0">Support hub</a>
         <span class="c-sep" aria-hidden="true">·</span>
