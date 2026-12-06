@@ -642,7 +642,7 @@
         cursor: pointer;
         padding: .25rem;
         position: fixed;
-        bottom: 1rem;
+        top: 1rem;
         right: 1rem;
         width: var(--size);
         height: var(--size);
@@ -670,8 +670,9 @@
         opacity: 0;
       }
 
+      /* Fallback: translate mask circle into view */
       :root[data-theme="dark"] .sun-and-moon .moon>circle {
-        cx: 17;
+        transform: translate(-7px);
       }
 
       @supports (cx: 1) {
