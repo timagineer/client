@@ -633,40 +633,66 @@
         margin-top: auto;
       }
 
-      /* ── Theme toggle (Argyle pattern) ── */
+      /* ── Theme toggle — Argyle GUI Challenges 2022, attributed ──
+         Easing tokens from Open Props (open-props.style), tune to taste */
+      :root {
+        --ease-3: cubic-bezier(.25, 0, .3, 1);
+        --ease-out-5: cubic-bezier(0, 0, 0, 1);
+        --ease-elastic-3: cubic-bezier(.5, 1.75, .75, 1.25);
+        --ease-elastic-4: cubic-bezier(.5, 2, .75, 1.25);
+      }
+
       .c-theme-toggle {
         --size: 1.75rem;
+        --icon-fill: var(--color-text-secondary);
+        --icon-fill-hover: var(--color-text-primary);
         background: none;
         border: none;
-        color: var(--color-text-secondary);
         cursor: pointer;
-        padding: .25rem;
+        padding: 0;
         position: fixed;
         top: 1rem;
         right: 1rem;
         width: var(--size);
         height: var(--size);
         border-radius: 50%;
-        opacity: .5;
-        transition: opacity 150ms ease;
+        touch-action: manipulation;
+        outline-offset: 5px;
       }
 
-      .c-theme-toggle:hover {
-        opacity: 1;
+      :root[data-theme="dark"] .c-theme-toggle {
+        --icon-fill: var(--petrol-t35);
+        --icon-fill-hover: var(--petrol-t55);
       }
 
       .c-theme-toggle svg {
         display: block;
         width: 100%;
         height: 100%;
+        stroke-linecap: round;
       }
 
-      /* Sun/moon — fix transform origin so scale/rotate anchors at element center not SVG origin */
       .sun-and-moon>:is(.moon, .sun, .sun-beams) {
         transform-origin: center center;
       }
 
-      /* Sun/moon icon states */
+      .sun-and-moon>:is(.moon, .sun) {
+        fill: var(--icon-fill);
+      }
+
+      .sun-and-moon>.sun-beams {
+        stroke: var(--icon-fill);
+        stroke-width: 2px;
+      }
+
+      .c-theme-toggle:is(:hover, :focus-visible) .sun-and-moon>:is(.moon, .sun) {
+        fill: var(--icon-fill-hover);
+      }
+
+      .c-theme-toggle:is(:hover, :focus-visible) .sun-and-moon>.sun-beams {
+        stroke: var(--icon-fill-hover);
+      }
+
       :root[data-theme="dark"] .sun-and-moon>.sun {
         transform: scale(1.75);
       }
@@ -675,34 +701,38 @@
         opacity: 0;
       }
 
-      /* Fallback: translate mask circle into view */
-      :root[data-theme="dark"] .sun-and-moon .moon>circle {
+      :root[data-theme="dark"] .sun-and-moon>.moon>circle {
         transform: translate(-7px);
       }
 
       @supports (cx: 1) {
-        :root[data-theme="dark"] .sun-and-moon .moon>circle {
-          transform: none;
+        :root[data-theme="dark"] .sun-and-moon>.moon>circle {
+          transform: translate(0);
           cx: 17;
         }
       }
 
       @media (prefers-reduced-motion: no-preference) {
         .sun-and-moon>.sun {
-          transition: transform .5s cubic-bezier(0.5, 1.25, 0.75, 1.25);
+          transition: transform .5s var(--ease-elastic-3);
         }
 
         .sun-and-moon>.sun-beams {
-          transition: transform .5s cubic-bezier(0.5, 1.5, 0.75, 1.25),
-            opacity .5s ease;
+          transition: transform .5s var(--ease-elastic-4), opacity .5s var(--ease-3);
         }
 
         .sun-and-moon .moon>circle {
-          transition: cx .25s ease-out;
+          transition: transform .25s var(--ease-out-5);
+        }
+
+        @supports (cx: 1) {
+          .sun-and-moon .moon>circle {
+            transition: cx .25s var(--ease-out-5);
+          }
         }
 
         :root[data-theme="dark"] .sun-and-moon>.sun {
-          transition-timing-function: ease;
+          transition-timing-function: var(--ease-3);
           transition-duration: .25s;
         }
 
@@ -711,7 +741,7 @@
           transition-duration: .15s;
         }
 
-        :root[data-theme="dark"] .sun-and-moon .moon>circle {
+        :root[data-theme="dark"] .sun-and-moon>.moon>circle {
           transition-delay: .25s;
           transition-duration: .5s;
         }
