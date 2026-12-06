@@ -674,6 +674,43 @@
         cx: 17;
       }
 
+      @supports (cx: 1) {
+        :root[data-theme="dark"] .sun-and-moon .moon>circle {
+          transform: none;
+          cx: 17;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .sun-and-moon>.sun {
+          transition: transform .5s cubic-bezier(0.5, 1.25, 0.75, 1.25);
+        }
+
+        .sun-and-moon>.sun-beams {
+          transition: transform .5s cubic-bezier(0.5, 1.5, 0.75, 1.25),
+            opacity .5s ease;
+        }
+
+        .sun-and-moon .moon>circle {
+          transition: cx .25s ease-out;
+        }
+
+        :root[data-theme="dark"] .sun-and-moon>.sun {
+          transition-timing-function: ease;
+          transition-duration: .25s;
+        }
+
+        :root[data-theme="dark"] .sun-and-moon>.sun-beams {
+          transform: rotate(-25deg);
+          transition-duration: .15s;
+        }
+
+        :root[data-theme="dark"] .sun-and-moon .moon>circle {
+          transition-delay: .25s;
+          transition-duration: .5s;
+        }
+      }
+
       /* ── Desktop dot separator ── */
       .c-sep {
         color: var(--color-text-secondary);
