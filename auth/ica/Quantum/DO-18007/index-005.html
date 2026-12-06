@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Prototype: Log in page v5 [**-#####]</title>
 
-  <!-- Argyle pattern: set theme before paint to avoid flash -->
+  <!-- Argyle theme init — commented out until dark theme is ready
   <script>
     (function () {
       const stored = localStorage.getItem('ica-theme');
@@ -16,6 +16,7 @@
       document.documentElement.setAttribute('data-theme', pref);
     })();
   </script>
+  -->
 
   <style>
     * {
@@ -907,7 +908,8 @@
       });
     }());
 
-    // ── Theme toggle — Argyle pattern ────────────────────────────
+    // ── Theme toggle — Argyle pattern (commented out until dark theme is ready)
+    /* ── uncomment when app shell topbar toggle is built ──────────
     (function () {
       const storageKey = 'ica-theme';
       const btn = document.getElementById('theme-toggle');
@@ -935,6 +937,7 @@
 
       setTheme(getPreference());
     }());
+    ── */
   </script>
 
 </body>
