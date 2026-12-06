@@ -661,6 +661,11 @@
         height: 100%;
       }
 
+      /* Sun/moon — fix transform origin so scale/rotate anchors at element center not SVG origin */
+      .sun-and-moon>:is(.moon, .sun, .sun-beams) {
+        transform-origin: center center;
+      }
+
       /* Sun/moon icon states */
       :root[data-theme="dark"] .sun-and-moon>.sun {
         transform: scale(1.75);
