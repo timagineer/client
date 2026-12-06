@@ -677,7 +677,7 @@
         transform-origin: center center;
       }
 
-      .sun-and-moon>:is(.moon, .sun) {
+      .sun-and-moon>circle.sun {
         fill: var(--icon-fill);
       }
 
@@ -686,7 +686,7 @@
         stroke-width: 2px;
       }
 
-      .c-theme-toggle:is(:hover, :focus-visible) .sun-and-moon>:is(.moon, .sun) {
+      .c-theme-toggle:is(:hover, :focus-visible) .sun-and-moon>circle.sun {
         fill: var(--icon-fill-hover);
       }
 
