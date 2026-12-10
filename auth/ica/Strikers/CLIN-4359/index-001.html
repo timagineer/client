@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototype: Telehealth booking link [CLIN-4359]</title>
+  <style>
+    :root {
+      --petrol-0: oklch(0.96166 0.01999 233.85);
+      --petrol-1: oklch(0.90752 0.04662 230.24);
+      --petrol-2: oklch(0.85321 0.07341 232.05);
+      --petrol-3: oklch(0.79970 0.09930 232.49);
+      --petrol-4: oklch(0.74675 0.12166 234.20);
+      --petrol-5: oklch(0.69524 0.11415 234.34);
+      --petrol-6: oklch(0.64277 0.10650 234.50);
+      --petrol-7: oklch(0.59211 0.09920 234.40);
+      --petrol-8: oklch(0.54068 0.09127 234.55);
+      --petrol-9: oklch(0.48724 0.08603 234.49);
+      --petrol-10: oklch(0.43571 0.08088 234.25);
+      --petrol-11: oklch(0.38305 0.07511 234.33);
+      --petrol-12: oklch(0.33206 0.06959 234.10);
+      --slate-0: oklch(0.98237 0.00446 214.33);
+      --slate-1: oklch(0.92048 0.00858 225.09);
+      --slate-2: oklch(0.86037 0.01224 223.54);
+      --slate-3: oklch(0.79926 0.01602 222.73);
+      --slate-4: oklch(0.73736 0.02059 225.82);
+      --slate-5: oklch(0.67499 0.02445 229.28);
+      --slate-6: oklch(0.61504 0.02415 226.38);
+      --slate-7: oklch(0.55401 0.02224 221.10);
+      --slate-8: oklch(0.49277 0.02070 223.92);
+      --slate-9: oklch(0.43245 0.01768 218.29);
+      --slate-10: oklch(0.36992 0.01710 219.98);
+      --slate-11: oklch(0.30904 0.01464 217.88);
+      --slate-12: oklch(0.24831 0.01336 212.73);
+      --lime-0: oklch(0.97874 0.03392 128.85);
+      --lime-1: oklch(0.92470 0.06911 125.45);
+      --lime-2: oklch(0.87119 0.10368 124.94);
+      --lime-3: oklch(0.81776 0.13620 125.69);
+      --lime-4: oklch(0.76537 0.16393 126.80);
+      --lime-5: oklch(0.71205 0.17992 128.37);
+      --lime-6: oklch(0.65700 0.16786 128.55);
+      --lime-7: oklch(0.61113 0.15505 128.45);
+      --lime-8: oklch(0.56207 0.14286 128.62);
+      --lime-9: oklch(0.51192 0.13040 128.82);
+      --lime-10: oklch(0.46118 0.11708 128.63);
+      --lime-11: oklch(0.41180 0.10491 128.70);
+      --lime-12: oklch(0.36085 0.09283 128.73);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      background: var(--slate-0);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+
+    /* ── Panel ── */
+    .panel {
+      width: 400px;
+      min-height: 100vh;
+      background: #fff;
+      border-left: 1px solid var(--slate-2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid var(--slate-1);
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--slate-9);
+    }
+
+    .panel-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .wire-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--slate-1);
+      border-radius: 6px;
+      background: var(--slate-0);
+    }
+
+    /* ── Scroll body ── */
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 80px;
+    }
+
+    /* ── Wire sections ── */
+    .wire-section {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--slate-1);
+    }
+
+    .wire-label {
+      font-size: 11px;
+      color: var(--slate-7);
+      margin-bottom: 6px;
+    }
+
+    .wire-block {
+      height: 14px;
+      background: var(--slate-1);
+      border-radius: 3px;
+      width: 60%;
+    }
+
+    .wire-block-lg {
+      width: 75%;
+    }
+
+    .wire-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .wire-input {
+      height: 36px;
+      background: var(--slate-0);
+      border: 1px solid var(--slate-1);
+      border-radius: 6px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .wire-select {
+      height: 36px;
+      background: var(--slate-0);
+      border: 1px solid var(--slate-1);
+      border-radius: 6px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .wire-textarea {
+      height: 72px;
+      background: var(--slate-0);
+      border: 1px solid var(--slate-1);
+      border-radius: 6px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .wire-pill {
+      display: inline-block;
+      height: 28px;
+      width: 130px;
+      background: var(--slate-1);
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    .wire-status-box {
+      background: var(--slate-0);
+      border-radius: 6px;
+      height: 36px;
+      margin-top: 4px;
+    }
+
+    /* ── LIVE section ── */
+    .live-section {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--slate-1);
+    }
+
+    .field-label {
+      font-size: 12px;
+      color: var(--slate-6);
+      margin-bottom: 4px;
+    }
+
+    .field-contact-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .field-value {
+      font-size: 14px;
+      color: #111827;
+    }
+
+    .waiting-room-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--petrol-8);
+      text-decoration: underline;
+      outline: none;
+    }
+    .waiting-room-link:focus-visible {
+      outline: 3px solid var(--petrol-7);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    .waiting-room-link:hover {
+      text-decoration: underline;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-input {
+      flex: 1;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--slate-2);
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: ui-monospace, Menlo, monospace;
+      color: #374151;
+      background: var(--slate-0);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      outline: none;
+      cursor: default;
+    }
+
+    .link-input:hover {
+      border-color: var(--slate-6);
+    }
+    .link-input:focus {
+      background: #fff;
+      outline: 3px solid var(--petrol-7);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    .copy-btn:focus-visible {
+      outline: 3px solid var(--petrol-7);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--slate-2);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      color: var(--slate-6);
+      position: relative;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--slate-6);
+      color: #374151;
+      background: #f3f4f6;
+    }
+
+    .copy-btn:active {
+      border-color: var(--slate-6);
+      color: var(--slate-12);
+      background: var(--slate-1);
+      transform: scale(.99);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--slate-4);
+      color: #374151;
+      background: #f3f4f6;
+    }
+
+    .copy-btn::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      font-size: 11px;
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+      padding: 3px 7px;
+      border-radius: 4px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .15s;
+    }
+
+    .copy-btn:hover::after {
+      opacity: 1;
+    }
+
+    .copy-btn.copied::after {
+      opacity: 0;
+    }
+
+    .icon-copy,
+    .icon-check {
+      display: block;
+    }
+
+    .copy-btn.copied .icon-copy {
+      display: none;
+    }
+
+    .copy-btn:not(.copied) .icon-check {
+      display: none;
+    }
+
+    /* ── Footer ── */
+    .panel-footer {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 400px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      background: #fff;
+      border-top: 1px solid var(--slate-1);
+      border-left: 1px solid var(--slate-2);
+    }
+
+    .btn-cancel {
+      padding: 8px 18px;
+      border: 1px solid var(--slate-2);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 13px;
+      color: var(--slate-9);
+      cursor: pointer;
+      outline: none;
+    }
+    .btn-cancel:hover {
+      border-color: var(--slate-6);
+    }
+    .btn-cancel:focus-visible {
+      outline: 3px solid var(--petrol-7);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    .btn-save {
+      padding: 8px 18px;
+      border: none;
+      border-radius: 6px;
+      background: var(--petrol-8);
+      font-size: 13px;
+      color: #fff;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="panel">
+
+    <div class="panel-header">
+      <span class="panel-title">Session Details</span>
+      <div class="panel-actions">
+        <div class="wire-btn"></div>
+        <div class="wire-btn"></div>
+        <div class="wire-btn"></div>
+      </div>
+    </div>
+
+    <div class="panel-body">
+
+      <!-- Date card wire -->
+      <div class="wire-section">
+        <div style="height:auto;background:var(--lime-0);border:1px solid var(--lime-2);border-radius:8px;padding:12px;display:flex;gap:12px;">
+          <!-- Date col -->
+          <div style="flex-shrink:0;display:flex;flex-direction:column;gap:4px;">
+            <div style="width:28px;height:32px;background:var(--slate-2);border-radius:3px;"></div>
+            <div style="width:44px;height:10px;background:var(--slate-1);border-radius:2px;margin-top:4px;"></div>
+            <div style="width:44px;height:10px;background:var(--slate-1);border-radius:2px;"></div>
+          </div>
+          <!-- Right col -->
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+            <div style="width:75%;height:14px;background:var(--slate-2);border-radius:3px;"></div>
+            <div style="width:55%;height:10px;background:var(--slate-1);border-radius:2px;"></div>
+            <div style="width:65%;height:10px;background:var(--slate-1);border-radius:2px;"></div>
+            <div style="width:50%;height:10px;background:var(--slate-1);border-radius:2px;"></div>
+            <div style="width:100%;height:20px;background:var(--lime-3);border-radius:4px;margin-top:4px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client -->
+      <div class="wire-section">
+        <div class="wire-label">Client</div>
+        <div style="display:flex;gap:6px;">
+          <div class="wire-block" style="background:var(--petrol-8);width:52px;"></div>
+          <div class="wire-block" style="background:var(--petrol-8);width:38px;"></div>
+        </div>
+      </div>
+
+      <!-- Clinician -->
+      <div class="wire-section">
+        <div class="wire-label">Clinician</div>
+        <div class="wire-block wire-block-lg"></div>
+      </div>
+
+      <!-- Insurance -->
+      <div class="wire-section">
+        <div class="wire-label">Insurance Information</div>
+        <div class="wire-pill"></div>
+      </div>
+
+      <!-- Appointment Type Name -->
+      <div class="wire-section">
+        <div class="wire-label">Appointment Type Name</div>
+        <div class="wire-block wire-block-lg"></div>
+      </div>
+
+      <!-- Contact Type + Waiting Room — LIVE -->
+      <div class="live-section">
+        <div class="field-label">Contact Type</div>
+        <div class="field-contact-top">
+          <div class="field-value">Telehealth</div>
+          <a class="waiting-room-link" href="#" onclick="return false">Waiting Room</a>
+        </div>
+        <div class="link-row">
+          <input class="link-input" id="linkInput" type="text" readonly value="https://telehealth.icanotes.com/room/join/abc123xyz-def456uvw-ghi789rst-jkl012mno" />
+          <button class="copy-btn" id="copyBtn" data-tip="Copy link" aria-label="Copy waiting room link">
+            <svg class="icon-copy" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <svg class="icon-check" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="wire-section">
+        <div class="wire-label">Location</div>
+        <div class="wire-block" style="width:110px"></div>
+      </div>
+
+      <!-- Date / Time / Duration -->
+      <div class="wire-section">
+        <div class="wire-row">
+          <div style="flex:1">
+            <div class="wire-label">Date</div>
+            <div class="wire-input"></div>
+          </div>
+          <div style="flex:1">
+            <div class="wire-label">Time</div>
+            <div class="wire-input"></div>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <div class="wire-label">Duration</div>
+          <div class="wire-input" style="width:48%"></div>
+        </div>
+      </div>
+
+      <!-- Chart Note / Notes -->
+      <div class="wire-section">
+        <div class="wire-label">Chart Note</div>
+        <div class="wire-select"></div>
+        <div class="wire-label" style="margin-top:12px">Appointment Notes</div>
+        <div class="wire-label" style="margin-top:12px">Patient Calendar Notes</div>
+        <div class="wire-textarea"></div>
+      </div>
+
+      <!-- Status -->
+      <div class="wire-section">
+        <div class="wire-label">Status</div>
+        <div class="wire-status-box"></div>
+      </div>
+
+    </div>
+
+    <div class="panel-footer">
+      <button class="btn-cancel">Cancel</button>
+      <button class="btn-save">Save Appointment</button>
+    </div>
+
+  </div>
+
+  <script>
+    const btn = document.getElementById('copyBtn');
+    const input = document.getElementById('linkInput');
+    let timer;
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(input.value).catch(() => {
+        input.select(); document.execCommand('copy');
+      });
+      btn.classList.add('copied');
+      btn.setAttribute('data-tip', 'Copied!');
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.setAttribute('data-tip', 'Copy link');
+      }, 2000);
+    });
+  </script>
+</body>
+
+</html>
