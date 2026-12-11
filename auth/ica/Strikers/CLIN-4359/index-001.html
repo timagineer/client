@@ -211,7 +211,12 @@
       font-weight: 500;
       color: var(--petrol-8);
       text-decoration: underline;
+      text-decoration-color: currentColor;
+      text-underline-offset: 0.15em;
       outline: none;
+      transition: color 120ms ease,
+        text-decoration-color 120ms ease,
+        text-underline-offset 120ms ease-in-out;
     }
 
     .waiting-room-link:focus-visible {
@@ -221,7 +226,9 @@
     }
 
     .waiting-room-link:hover {
-      text-decoration: underline;
+      color: var(--petrol-10);
+      text-decoration-color: var(--petrol-6);
+      text-underline-offset: 0.25em;
     }
 
     .link-row {
