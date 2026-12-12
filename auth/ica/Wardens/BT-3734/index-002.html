@@ -2798,6 +2798,7 @@
       top: 50%;
       transform: translateY(-50%);
       font-size: 13px;
+      line-height: 1;
       color: var(--neutral-50);
       pointer-events: none;
     }
@@ -2992,6 +2993,7 @@
       color: var(--neutral-20);
       font-weight: 600;
     }
+
     /* v002: balance col rules */
     .balance-col {
       flex: 1;
@@ -3022,14 +3024,32 @@
       color: hsl(38, 70%, 26%);
     }
 
-    .balance-box--current .balance-col-head { color: hsl(209, 65%, 38%); }
-    .balance-box--current .balance-col-vals { color: var(--chip-scheduled-fg); }
-    .balance-box--new .balance-col-head { color: hsl(38, 65%, 34%); }
-    .balance-box--new .balance-col-vals { color: hsl(38, 70%, 26%); }
+    .balance-box--current .balance-col-head {
+      color: hsl(209, 65%, 38%);
+    }
+
+    .balance-box--current .balance-col-vals {
+      color: var(--chip-scheduled-fg);
+    }
+
+    .balance-box--new .balance-col-head {
+      color: hsl(38, 65%, 34%);
+    }
+
+    .balance-box--new .balance-col-vals {
+      color: hsl(38, 70%, 26%);
+    }
 
     @keyframes balanceIn {
-      from { opacity: 0; transform: translateY(3px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
 
@@ -3043,7 +3063,9 @@
       animation: balanceIn 180ms cubic-bezier(0.25, 0.6, 0.5, 1) forwards;
     }
 
-    .balance-impact.visible { display: flex; }
+    .balance-impact.visible {
+      display: flex;
+    }
 
     .balance-box {
       flex: 1;
@@ -3077,7 +3099,6 @@
       color: var(--neutral-55);
       padding: 0 2px;
     }
-
   </style>
   <!-- <link rel="stylesheet" href="color.css"> -->
 
