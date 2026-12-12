@@ -2859,6 +2859,7 @@
       justify-content: flex-end;
       gap: 10px;
       padding: 16px 20px;
+      border-top: 1px solid var(--neutral-85);
     }
 
     .modal-footer .btn {
@@ -4337,12 +4338,14 @@
           </div>
         </div>
 
-        <!-- Notes — last -->
-        <div class="modal-field" style="margin-top:13.5px;">
-          <label class="modal-field-label" for="tdNotes">Notes</label>
-          <textarea class="modal-field-textarea" id="tdNotes" placeholder="Add a note…"></textarea>
-        </div>
+      </div><!-- /balance-section -->
+
+      <!-- Notes — last -->
+      <div class="modal-field" style="margin-top:13.5px;">
+        <label class="modal-field-label" for="tdNotes">Notes</label>
+        <textarea class="modal-field-textarea" id="tdNotes" placeholder="Add a note…"></textarea>
       </div>
+
       <div class="modal-footer">
         <button class="btn" onclick="closeModal()">Cancel</button>
         <button class="btn btn-primary" id="saveBtn" onclick="saveModal()">Save</button>
