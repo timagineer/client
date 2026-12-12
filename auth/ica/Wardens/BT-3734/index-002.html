@@ -119,6 +119,13 @@
 
       /* ── Timing tokens ── */
       --t: 60ms;
+      /* ── Easing tokens ── */
+      /* Option B: Slightly More Confident (steeper initial) */
+      --ica-ease-out-b: cubic-bezier(0.25, 0.6, 0.5, 1);
+      --ica-ease-in-out-b: cubic-bezier(0.4, 0.0, 0.5, 0.95);
+      /* Option C: Warmer/Softer (gentler throughout) */
+      --ica-ease-out-c: cubic-bezier(0.45, 0.5, 0.6, 1);
+      --ica-ease-in-out-c: cubic-bezier(0.5, 0.1, 0.5, 0.9);
       --t-2: calc(var(--t) * 2);
       --t-3: calc(var(--t) * 3);
       --t-4: calc(var(--t) * 4);
@@ -586,7 +593,7 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
       color: var(--neutral-30);
       cursor: pointer;
-      transition: background 120ms ease, background-image 120ms ease,
+      transition: background var(--t-2) ease, background-image var(--t-2) ease,
         border-color 120ms ease, color 120ms ease,
         box-shadow 120ms ease;
     }
@@ -726,13 +733,13 @@
       opacity: 0;
       transform: scale(0.97) translateY(-4px);
       transform-origin: top right;
-      transition: opacity 120ms cubic-bezier(0.22, 0.88, 0.44, 1), transform 120ms cubic-bezier(0.22, 0.88, 0.44, 1);
+      transition: opacity var(--t-2) ease-out, transform var(--t-2) ease-out;
     }
 
     .row-action-menu.open {
       opacity: 1;
       transform: scale(1) translateY(0);
-      transition: opacity 180ms cubic-bezier(0.22, 0.88, 0.44, 1), transform 180ms cubic-bezier(0.22, 0.88, 0.44, 1);
+      transition: opacity var(--t-3) ease-out, transform var(--t-3) ease-out;
     }
 
     .row-action-menu hr {
@@ -1064,13 +1071,13 @@
       z-index: 300;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 180ms ease, visibility 180ms;
+      transition: opacity var(--t-3) ease, visibility var(--t-3);
     }
 
     .share-backdrop.open {
       opacity: 1;
       visibility: visible;
-      transition: opacity 240ms ease, visibility 240ms;
+      transition: opacity var(--t-4) ease, visibility var(--t-4);
     }
 
     .share-modal {
@@ -1086,14 +1093,14 @@
       opacity: 0;
       visibility: hidden;
       transform: scale(0.97) translateY(8px);
-      transition: opacity 180ms cubic-bezier(0.22, 0.88, 0.44, 1), transform 180ms cubic-bezier(0.22, 0.88, 0.44, 1), visibility 180ms;
+      transition: opacity var(--t-3) ease-out, transform var(--t-3) ease-out, visibility var(--t-3);
     }
 
     .share-backdrop.open .share-modal {
       opacity: 1;
       visibility: visible;
       transform: none;
-      transition: opacity 240ms cubic-bezier(0.22, 0.88, 0.44, 1), transform 240ms cubic-bezier(0.22, 0.88, 0.44, 1), visibility 240ms;
+      transition: opacity var(--t-4) ease-out, transform var(--t-4) ease-out, visibility var(--t-4);
     }
 
     .share-modal-head {
@@ -1230,7 +1237,7 @@
       border-radius: 8px;
       padding: 16px;
       cursor: pointer;
-      transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
+      transition: border-color var(--t-2), box-shadow var(--t-2), background var(--t-2);
     }
 
     .share-method-card:hover {
@@ -1253,7 +1260,7 @@
       border-radius: 8px;
       color: var(--neutral-40);
       margin-bottom: 12px;
-      transition: background 0.12s, color 0.12s;
+      transition: background var(--t-2), color var(--t-2);
     }
 
     .share-method-card.selected .share-method-icon {
@@ -1500,7 +1507,7 @@
       padding: 9px 12px;
       margin-bottom: 6px;
       cursor: pointer;
-      transition: border-color 100ms ease, background 100ms ease;
+      transition: border-color var(--t-2) ease, background var(--t-2) ease;
     }
 
     .contact-row:last-of-type {
@@ -1747,7 +1754,7 @@
 
     .contacts-refresh-note.show {
       display: block;
-      animation: fadeNote 2.5s ease forwards;
+      animation: fadeNote 2.5s ease-out forwards;
     }
 
     @keyframes fadeNote {
@@ -1794,7 +1801,7 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background 100ms ease, border-color 100ms ease;
+      transition: background var(--t-2) ease, border-color var(--t-2) ease;
     }
 
     .btn-record-consent:hover {
@@ -2175,7 +2182,7 @@
       display: flex;
       align-items: center;
       flex-shrink: 0;
-      transition: transform 120ms cubic-bezier(0.22, 0.88, 0.44, 1), color var(--t-2) ease;
+      transition: transform var(--t-2) var(--ica-ease-in-out-b), color var(--t-2) ease;
     }
 
     .section-caret svg {
@@ -2304,7 +2311,7 @@
       display: inline-flex;
       align-items: center;
       color: var(--neutral-55);
-      transition: transform 120ms cubic-bezier(0.22, 0.88, 0.44, 1), color 120ms ease;
+      transition: transform var(--t-2) var(--ica-ease-in-out-b), color var(--t-2) ease;
     }
 
     .enc-caret svg {
@@ -2473,7 +2480,7 @@
       z-index: 500;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 200ms ease, visibility 200ms;
+      transition: opacity var(--t-3) ease, visibility var(--t-3);
     }
 
     .modal-backdrop.open {
@@ -2497,7 +2504,7 @@
       flex-direction: column;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+      transition: opacity var(--t-3) ease-out, transform var(--t-3) ease-out, visibility var(--t-3);
     }
 
     .modal.open {
@@ -2933,7 +2940,7 @@
       border-radius: 6px;
       margin-top: 6px;
       font-size: 12px;
-      animation: balanceIn 180ms cubic-bezier(0.25, 0.6, 0.5, 1) forwards;
+      animation: balanceIn var(--t-3) var(--ica-ease-out-b) forwards;
     }
 
     .balance-impact.visible {
@@ -3112,7 +3119,7 @@
       background-size: 16px 16px;
       background-repeat: no-repeat;
       pointer-events: none;
-      animation: errIconIn 180ms ease forwards;
+      animation: errIconIn var(--t-3) ease-out forwards;
     }
 
     @keyframes errIconIn {
@@ -3179,7 +3186,7 @@
       display: flex;
       align-items: center;
       color: var(--neutral-55);
-      transition: transform 120ms cubic-bezier(0.22, 0.88, 0.44, 1), color var(--t-2) ease;
+      transition: transform var(--t-2) var(--ica-ease-in-out-b), color var(--t-2) ease;
     }
 
     .activity-toggle-caret svg {
@@ -3384,7 +3391,7 @@
       border-radius: 6px;
       background: none;
       border: none;
-      animation: balanceIn 180ms cubic-bezier(0.25, 0.6, 0.5, 1) forwards;
+      animation: balanceIn var(--t-3) var(--ica-ease-out-b) forwards;
     }
 
     .balance-impact.visible {
