@@ -34,6 +34,47 @@
       --neutral-90: oklch(0.9542 0.0045 233.07);
       --neutral-95: oklch(0.9772 0.0008 232.96);
 
+      /* ── Brand ramps (WIP) ── */
+      --petrol-0: oklch(0.96166 0.01999 233.85);
+      --petrol-1: oklch(0.90752 0.04662 230.24);
+      --petrol-2: oklch(0.85321 0.07341 232.05);
+      --petrol-3: oklch(0.79970 0.09930 232.49);
+      --petrol-4: oklch(0.74675 0.12166 234.20);
+      --petrol-5: oklch(0.69524 0.11415 234.34);
+      --petrol-6: oklch(0.64277 0.10650 234.50);
+      --petrol-7: oklch(0.59211 0.09920 234.40);
+      --petrol-8: oklch(0.54068 0.09127 234.55);
+      --petrol-9: oklch(0.48724 0.08603 234.49);
+      --petrol-10: oklch(0.43571 0.08088 234.25);
+      --petrol-11: oklch(0.38305 0.07511 234.33);
+      --petrol-12: oklch(0.33206 0.06959 234.10);
+      --slate-0: oklch(0.98237 0.00446 214.33);
+      --slate-1: oklch(0.92048 0.00858 225.09);
+      --slate-2: oklch(0.86037 0.01224 223.54);
+      --slate-3: oklch(0.79926 0.01602 222.73);
+      --slate-4: oklch(0.73736 0.02059 225.82);
+      --slate-5: oklch(0.67499 0.02445 229.28);
+      --slate-6: oklch(0.61504 0.02415 226.38);
+      --slate-7: oklch(0.55401 0.02224 221.10);
+      --slate-8: oklch(0.49277 0.02070 223.92);
+      --slate-9: oklch(0.43245 0.01768 218.29);
+      --slate-10: oklch(0.36992 0.01710 219.98);
+      --slate-11: oklch(0.30904 0.01464 217.88);
+      --slate-12: oklch(0.24831 0.01336 212.73);
+      --lime-0: oklch(0.97874 0.03392 128.85);
+      --lime-1: oklch(0.92470 0.06911 125.45);
+      --lime-2: oklch(0.87119 0.10368 124.94);
+      --lime-3: oklch(0.81776 0.13620 125.69);
+      --lime-4: oklch(0.76537 0.16393 126.80);
+      --lime-5: oklch(0.71205 0.17992 128.37);
+      --lime-6: oklch(0.65700 0.16786 128.55);
+      --lime-7: oklch(0.61113 0.15505 128.45);
+      --lime-8: oklch(0.56207 0.14286 128.62);
+      --lime-9: oklch(0.51192 0.13040 128.82);
+      --lime-10: oklch(0.46118 0.11708 128.63);
+      --lime-11: oklch(0.41180 0.10491 128.70);
+      --lime-12: oklch(0.36085 0.09283 128.73);
+
       --border-btn: var(--neutral-70);
       --border-light: var(--neutral-75);
 
@@ -58,7 +99,12 @@
       --chip-absent-fg: hsl(0, 70%, 34%);
       --chip-absent-border: hsl(0, 50%, 85%);
 
-      --rad: 6px;
+      --rad: 4px;
+      --accent: var(--petrol-7);
+      --accent-hover: var(--petrol-8);
+      --status-green: oklch(0.5005 0.1631 143.29);
+      --status-red: oklch(0.5141 0.2047 23.40);
+      --field-error-color: oklch(54.405% 0.18591 25.935);
       --sp-2: 8px;
       --sp-3: 12px;
       --sp-4: 16px;
@@ -519,7 +565,7 @@
       color: var(--neutral-30);
     }
 
-    /* Buttons — exact copy from CLIN-3386 */
+    /* Buttons — Nord-inspired: border-strong + drop shadow + gradient depth */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -532,15 +578,30 @@
       border: 1px solid var(--border-btn);
       border-radius: var(--rad);
       background: #fff;
-      color: var(--neutral-45);
+      background-image: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.012) 100%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+      color: var(--slate-9);
       cursor: pointer;
-      transition: background 0.1s, border-color 0.1s, color 0.1s;
+      transition: background 120ms ease, background-image 120ms ease,
+        border-color 120ms ease, color 120ms ease,
+        box-shadow 120ms ease;
     }
 
     .btn:hover {
       background: var(--neutral-95);
+      background-image: none;
       border-color: var(--neutral-55);
       color: var(--neutral-15);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn:active {
+      background: var(--neutral-90);
+      background-image: none;
+      border-color: var(--neutral-55);
+      color: var(--neutral-15);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
+      transform: scale(0.99);
     }
 
     .btn:not(.btn-icon) svg {
@@ -584,20 +645,26 @@
     }
 
     .btn-primary {
-      background: var(--primary-50);
-      border-color: var(--primary-50);
+      background: var(--petrol-7);
+      background-image: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.06) 100%);
+      border-color: var(--petrol-8);
+      box-shadow: none;
       color: #fff;
     }
 
     .btn-primary:hover {
-      background: var(--primary-30);
-      border-color: var(--primary-30);
+      background: var(--petrol-8);
+      background-image: none;
+      border-color: var(--petrol-9);
+      box-shadow: none;
       color: #fff;
     }
 
     .btn-primary:active {
-      background: var(--primary-20);
-      border-color: var(--primary-20);
+      background: var(--petrol-9);
+      background-image: none;
+      border-color: var(--petrol-10);
+      box-shadow: none;
       color: #fff;
     }
 
@@ -2040,13 +2107,14 @@
     }
 
 
-    /* ── Accordion open state — neutral (best practice) ── */
-    .section-card.open {
-      border-left: 2px solid var(--primary-50);
-    }
-
+    /* ── Accordion open state ── */
     .section-card.open>.section-header {
       background: var(--neutral-95);
+    }
+
+    .encounter-row.open>td:first-child,
+    .enc-detail-row.open>td {
+      box-shadow: inset 2px 0 0 var(--primary-50);
     }
 
 
@@ -2232,7 +2300,6 @@
 
     .encounter-row.open .enc-caret {
       transform: rotate(90deg);
-      color: var(--primary-30);
     }
 
     .enc-detail-row {
@@ -2245,8 +2312,7 @@
 
     .enc-detail-row td {
       padding: 0;
-      background: oklch(0.970 0.010 258);
-      border-bottom: 2px solid oklch(0.89 0.032 258);
+      background: #fff;
     }
 
     .enc-detail-inner {
@@ -2286,7 +2352,788 @@
       margin-bottom: var(--sp-3);
     }
 
-    /* ── Activity & Notes ── */
+    /* ── Transactions table ── */
+    .txn-table-wrap {
+      margin-bottom: var(--sp-3);
+      border: 1px solid var(--border-light);
+      border-radius: var(--rad);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .txn-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .txn-table thead tr {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .txn-table th {
+      padding: 7px 12px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--neutral-40);
+      white-space: nowrap;
+      background: #fff;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .txn-table th.num,
+    .txn-table td.num {
+      text-align: right;
+    }
+
+    .txn-table tbody tr {
+      border-bottom: 1px solid var(--border-light);
+      background: #fff;
+    }
+
+    .txn-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .txn-table td {
+      padding: 8px 12px;
+      color: var(--neutral-20);
+      background: #fff;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .txn-type {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--neutral-30);
+    }
+
+    .txn-payer-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background: hsl(218, 55%, 45%);
+      color: #fff;
+      margin-left: 4px;
+    }
+
+    .txn-actions {
+      display: flex;
+      gap: 5px;
+      justify-content: flex-end;
+    }
+
+    .txn-actions .btn {
+      width: 64px;
+      justify-content: center;
+      height: 28px;
+      font-size: 12px;
+      padding: 0 8px;
+    }
+
+    .btn-icon {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+    }
+
+    .btn-icon svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ── Edit Transaction modal — BT-3523 style ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: 500;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 200ms ease, visibility 200ms;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.97);
+      width: 640px;
+      max-width: calc(100vw - 48px);
+      max-height: calc(100vh - 48px);
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      z-index: 501;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+    }
+
+    .modal.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .modal-backdrop,
+      .modal {
+        transition: none;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--neutral-85);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--petrol-8);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .modal-header-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .modal-subtitle {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--neutral-50);
+      margin: 0;
+    }
+
+    .modal-meta {
+      font-size: 11px;
+      color: var(--neutral-55);
+      margin: 2px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 6px;
+    }
+
+    .modal-meta-sep {
+      color: var(--neutral-70);
+    }
+
+    .modal-field-ro-meta {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--neutral-45);
+      font-family: ui-monospace, Menlo, monospace;
+      letter-spacing: 0.01em;
+    }
+
+    .modal-close {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neutral-50);
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .modal-close svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .modal-close:hover {
+      background: var(--neutral-90);
+      color: var(--neutral-30);
+    }
+
+    .modal-body {
+      padding: 12px 20px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-impact-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      background: hsl(45, 100%, 93%);
+      border: 1px solid hsl(45, 65%, 78%);
+      border-radius: 6px;
+      margin: 0 0 16px;
+    }
+
+    .modal-impact-banner.visible {
+      display: flex;
+    }
+
+    .modal-impact-banner svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: hsl(38, 85%, 35%);
+    }
+
+    .modal-impact-banner-text {
+      font-size: 13px;
+      color: hsl(38, 85%, 28%);
+      line-height: 1.4;
+    }
+
+    .modal-impact-banner-text div+div {
+      margin-top: 4px;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .modal-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .modal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+    }
+
+    .modal-field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--neutral-40);
+    }
+
+    .modal-field-input,
+    .modal-field-select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--neutral-70);
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--neutral-20);
+      /* exit speed */
+      transition: border-color 120ms ease, outline-color 120ms ease;
+    }
+
+    .modal-field-input:focus {
+      outline: 3px solid var(--petrol-7);
+      outline-offset: 2px;
+      box-shadow: none;
+      border-color: var(--neutral-70);
+    }
+
+    .modal-field-input:hover:not(:focus) {
+      border-color: var(--neutral-45);
+    }
+
+    .modal-field-input::placeholder {
+      color: var(--neutral-60);
+    }
+
+    .modal-field-select {
+      padding: 9px 36px 9px 10px;
+      background: #fff url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .modal-field-select:focus {
+      outline: 3px solid var(--petrol-7);
+      outline-offset: 2px;
+      box-shadow: none;
+      border-color: var(--neutral-70);
+    }
+
+    .modal-field-select:hover:not(:focus) {
+      border-color: var(--neutral-45);
+    }
+
+    .modal-field-ro {
+      font-size: 13px;
+      color: var(--neutral-20);
+      padding: 9px 10px;
+      background: var(--neutral-90);
+      border: 1px solid var(--neutral-80);
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .modal-field-amount {
+      position: relative;
+    }
+
+    .modal-field-amount .modal-field-input {
+      padding-left: 20px;
+    }
+
+    .modal-field-amount::before {
+      content: '$';
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--neutral-50);
+      pointer-events: none;
+    }
+
+    .modal-date-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .modal-date-icon {
+      position: absolute;
+      right: 8px;
+      width: 14px;
+      height: 14px;
+      color: var(--neutral-50);
+      pointer-events: none;
+    }
+
+    .modal-field-input[type="date"] {
+      padding-right: 28px;
+    }
+
+    .modal-field-input[type="date"]::-webkit-calendar-picker-indicator {
+      opacity: 0;
+      position: absolute;
+      right: 0;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .modal-section-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--neutral-50);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 20px 0 10px;
+    }
+
+    .modal-table-wrap {
+      border: 1px solid var(--neutral-80);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .modal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .modal-table thead {
+      background: var(--neutral-95);
+    }
+
+    .modal-table th {
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--neutral-40);
+      border-bottom: 1px solid var(--neutral-80);
+      white-space: nowrap;
+    }
+
+    .modal-table td {
+      padding: 10px;
+      color: var(--neutral-30);
+      border-bottom: 1px solid var(--neutral-85);
+    }
+
+    .modal-table tbody tr:last-child td {
+      border-bottom: none !important;
+    }
+
+    .modal-table .numeric {
+      text-align: right;
+    }
+
+    .modal-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0 2px;
+    }
+
+    .modal-pager-btns {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .modal-page-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid var(--neutral-75);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--neutral-40);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-family: inherit;
+    }
+
+    .modal-page-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .modal-page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .modal-page-btn.active {
+      background: var(--neutral-90);
+      border-color: var(--neutral-60);
+      color: var(--neutral-20);
+    }
+
+    .modal-pager-count {
+      font-size: 12px;
+      color: var(--neutral-50);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--neutral-85);
+    }
+
+    .modal-footer .btn {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    /* ── Balance banners ── */
+    .balance-section {
+      margin-top: 16px;
+    }
+
+    .balance-context {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--neutral-95);
+      border: 1px solid var(--neutral-85);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .balance-context-code {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      background: #fff;
+      border: 1px solid var(--neutral-75);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--neutral-30);
+      flex-shrink: 0;
+    }
+
+    .balance-context-name {
+      flex: 1;
+      color: var(--neutral-20);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .balance-context-meta {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--neutral-40);
+      flex-shrink: 0;
+    }
+
+    .balance-context-meta strong {
+      color: var(--neutral-20);
+      font-weight: 600;
+    }
+
+    .balance-impact {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px 24px;
+      background: hsl(45, 100%, 93%);
+      border: 1px solid hsl(45, 65%, 78%);
+      border-radius: 6px;
+      margin-top: 6px;
+      font-size: 12px;
+      animation: balanceIn 180ms cubic-bezier(0.25, 0.6, 0.5, 1) forwards;
+    }
+
+    .balance-impact.visible {
+      display: flex;
+    }
+
+    @keyframes balanceIn {
+      from {
+        opacity: 0;
+        transform: translateY(3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .balance-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: hsl(38, 85%, 35%);
+      flex-shrink: 0;
+    }
+
+    .balance-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .balance-col-head {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: hsl(38, 65%, 34%);
+    }
+
+    .balance-col-vals {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: hsl(38, 70%, 26%);
+      font-weight: 500;
+    }
+
+    .balance-arrow {
+      color: hsl(38, 55%, 44%);
+      font-size: 22px;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    /* Service code context chip */
+    .modal-service-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--neutral-95);
+      border: 1px solid var(--neutral-85);
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .modal-service-chip-code {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      background: #fff;
+      border: 1px solid var(--neutral-75);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--neutral-30);
+      flex-shrink: 0;
+    }
+
+    .modal-service-chip-name {
+      flex: 1;
+      color: var(--neutral-20);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .modal-service-chip-meta {
+      display: flex;
+      gap: 16px;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--neutral-40);
+    }
+
+    .modal-service-chip-meta strong {
+      color: var(--neutral-20);
+      font-weight: 600;
+    }
+
+    .modal-service-chip-meta .bal {
+      color: hsl(140, 55%, 30%);
+      font-weight: 600;
+    }
+
+    /* 3-column form row */
+    .modal-form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Notes textarea */
+    .modal-field-textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--neutral-70);
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--neutral-20);
+      resize: vertical;
+      min-height: 68px;
+      transition: border-color 180ms ease, outline-color 180ms ease;
+    }
+
+    .modal-field-textarea:focus {
+      outline: 3px solid var(--petrol-7);
+      outline-offset: 2px;
+      box-shadow: none;
+      border-color: var(--neutral-70);
+    }
+
+    .modal-field-textarea:hover:not(:focus) {
+      border-color: var(--neutral-45);
+    }
+
+    /* ── Field error state (DO-18007 pattern) ── */
+    .modal-field-input.error,
+    .modal-field-select.error {
+      border-color: var(--field-error-color);
+      /* enter speed */
+      transition: border-color 180ms ease, outline-color 180ms ease;
+    }
+
+    .modal-field-input.error:focus {
+      outline: 3px solid var(--field-error-color);
+      outline-offset: 2px;
+      box-shadow: none;
+      border-color: var(--field-error-color);
+    }
+
+    /* Error icon injected into the amount wrapper */
+    .modal-field-amount:has(.modal-field-input.error)::after {
+      content: '';
+      position: absolute;
+      right: 36px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c53030' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+      background-size: 16px 16px;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      animation: errIconIn 180ms ease forwards;
+    }
+
+    @keyframes errIconIn {
+      from {
+        transform: translateY(-50%) scale(.75);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(-50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-field-error {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--field-error-color);
+      margin: 0;
+      opacity: 0;
+      transition: opacity 120ms ease;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+    }
+
+    .modal-field-error:empty {
+      display: none;
+    }
+
+    .modal-field-error:not(:empty) {
+      opacity: 1;
+    }
+
+    .modal-field-textarea::placeholder {
+      color: var(--neutral-60);
+    }
+
     .activity-section {
       border: 1px solid var(--neutral-85);
       border-radius: var(--rad);
@@ -2512,9 +3359,6 @@
 </head>
 
 <body>
-
-  <!-- Toast container -->
-  <div class="toast-container" id="toastContainer"></div>
 
   <div class="app-shell">
 
@@ -2798,6 +3642,91 @@
                             </tbody>
                           </table>
                           <div class="enc-actions"><button class="btn btn-primary">Add Transaction</button></div>
+
+                          <!-- Transactions table -->
+                          <div class="txn-table-wrap">
+                            <table class="txn-table">
+                              <thead>
+                                <tr>
+                                  <th>Date</th>
+                                  <th>Payer</th>
+                                  <th>Type</th>
+                                  <th>Source</th>
+                                  <th class="num">Ref Number</th>
+                                  <th class="num">Amount</th>
+                                  <th>Adj. Code</th>
+                                  <th></th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>
+                                    <div class="wire-text" style="width:68px;"></div>
+                                  </td>
+                                  <td>
+                                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                                      <div class="wire-text" style="width:90px;"></div>
+                                      <div class="wire-chip-sm" style="width:44px;height:16px;border-radius:3px;background:oklch(0.82 0.08 145);"></div>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div class="wire-text" style="width:110px;"></div>
+                                  </td>
+                                  <td>
+                                    <div class="wire-text" style="width:36px;"></div>
+                                  </td>
+                                  <td>
+                                    <div class="wire-text" style="width:48px;"></div>
+                                  </td>
+                                  <td class="num">
+                                    <div class="wire-text" style="width:36px;margin-left:auto;"></div>
+                                  </td>
+                                  <td>
+                                    <div class="wire-text" style="width:28px;"></div>
+                                  </td>
+                                  <td>
+                                    <div class="txn-actions">
+                                      <button class="btn" onclick="openEditModal('payment')">Details</button>
+                                      <button class="btn">Refund</button>
+                                    </div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>
+                                    <div class="wire-text" style="width:68px;"></div>
+                                  </td>
+                                  <td>
+                                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                                      <div class="wire-text" style="width:90px;"></div>
+                                      <div class="wire-chip-sm" style="width:44px;height:16px;border-radius:3px;background:oklch(0.82 0.08 145);"></div>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div class="wire-text" style="width:110px;"></div>
+                                  </td>
+                                  <td>
+                                    <div class="wire-text" style="width:36px;"></div>
+                                  </td>
+                                  <td>
+                                    <div class="wire-text" style="width:48px;"></div>
+                                  </td>
+                                  <td class="num">
+                                    <div class="wire-text" style="width:36px;margin-left:auto;"></div>
+                                  </td>
+                                  <td>
+                                    <div class="wire-text" style="width:44px;"></div>
+                                  </td>
+                                  <td>
+                                    <div class="txn-actions">
+                                      <button class="btn" onclick="openEditModal('adjustment')">Details</button>
+                                      <button class="btn">Reverse</button>
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+
                           <div class="activity-section open" id="activity1">
                             <div class="activity-toggle" onclick="toggleActivity('activity1')">
                               <span class="activity-toggle-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -2807,37 +3736,36 @@
                             </div>
                             <div class="activity-body scrollable" id="activity1-body">
                               <div class="activity-item">
-                                <div class="activity-meta">10/15/2026 2:14 PM · System</div>
-                                <div class="activity-desc">ERA auto-posted $130.00 payment from Aetna (EFT #882741)</div>
-                              </div>
-                              <div class="activity-item">
-                                <div class="activity-meta">10/05/2026 9:30 AM · Dr. Sarah Martinez</div>
-                                <div class="activity-desc">Claim resubmitted to Aetna<div class="activity-note">"Submitted after eligibility confirmed"</div>
+                                <div class="activity-meta">
+                                  <div class="wire-text" style="width:140px;height:9px;"></div>
+                                </div>
+                                <div class="activity-desc">
+                                  <div class="wire-text" style="width:85%;height:11px;margin-top:4px;"></div>
                                 </div>
                               </div>
                               <div class="activity-item">
-                                <div class="activity-meta">09/28/2026 4:15 PM · Jordan Torres</div>
-                                <div class="activity-desc">$50.00 client payment posted</div>
+                                <div class="activity-meta">
+                                  <div class="wire-text" style="width:120px;height:9px;"></div>
+                                </div>
+                                <div class="activity-desc">
+                                  <div class="wire-text" style="width:70%;height:11px;margin-top:4px;"></div>
+                                </div>
                               </div>
                               <div class="activity-item">
-                                <div class="activity-meta">09/15/2026 11:22 AM · System</div>
-                                <div class="activity-desc">Claim status updated: Pending additional info</div>
+                                <div class="activity-meta">
+                                  <div class="wire-text" style="width:130px;height:9px;"></div>
+                                </div>
+                                <div class="activity-desc">
+                                  <div class="wire-text" style="width:60%;height:11px;margin-top:4px;"></div>
+                                </div>
                               </div>
                               <div class="activity-item">
-                                <div class="activity-meta">09/10/2026 3:45 PM · Jordan Torres</div>
-                                <div class="activity-desc">Insurance adjustment applied: $0.00</div>
-                              </div>
-                              <div class="activity-item">
-                                <div class="activity-meta">09/05/2026 9:00 AM · System</div>
-                                <div class="activity-desc">Claim submitted to Aetna (initial submission)</div>
-                              </div>
-                              <div class="activity-item">
-                                <div class="activity-meta">09/01/2026 2:30 PM · Dr. Sarah Martinez</div>
-                                <div class="activity-desc">Service line 90791 added: Psychiatric Diagnostic Evaluation</div>
-                              </div>
-                              <div class="activity-item">
-                                <div class="activity-meta">09/20/2026 11:00 AM · Dr. Sarah Martinez</div>
-                                <div class="activity-desc">Charge of $180.00 entered</div>
+                                <div class="activity-meta">
+                                  <div class="wire-text" style="width:140px;height:9px;"></div>
+                                </div>
+                                <div class="activity-desc">
+                                  <div class="wire-text" style="width:75%;height:11px;margin-top:4px;"></div>
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -2845,7 +3773,7 @@
                       </td>
                     </tr>
                     <!-- Encounter 2 — collapsed -->
-                    <tr class="encounter-row" onclick="toggleEncounter('enc2')">
+                    <tr class="encounter-row" style="cursor:default;">
                       <td><span class="enc-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m9 18 6-6-6-6" />
                           </svg></span></td>
@@ -2915,12 +3843,20 @@
                             </div>
                             <div class="activity-body" id="activity2-body">
                               <div class="activity-item">
-                                <div class="activity-meta">09/01/2026 10:00 AM · System</div>
-                                <div class="activity-desc">$120.00 insurance payment posted from Aetna</div>
+                                <div class="activity-meta">
+                                  <div class="wire-text" style="width:140px;height:9px;"></div>
+                                </div>
+                                <div class="activity-desc">
+                                  <div class="wire-text" style="width:80%;height:11px;margin-top:4px;"></div>
+                                </div>
                               </div>
                               <div class="activity-item">
-                                <div class="activity-meta">08/14/2026 9:00 AM · Dr. Sarah Martinez</div>
-                                <div class="activity-desc">Charge of $150.00 entered</div>
+                                <div class="activity-meta">
+                                  <div class="wire-text" style="width:120px;height:9px;"></div>
+                                </div>
+                                <div class="activity-desc">
+                                  <div class="wire-text" style="width:65%;height:11px;margin-top:4px;"></div>
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -2928,7 +3864,7 @@
                       </td>
                     </tr>
                     <!-- Encounter 3 — collapsed -->
-                    <tr class="encounter-row" onclick="toggleEncounter('enc3')">
+                    <tr class="encounter-row" style="cursor:default;">
                       <td><span class="enc-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m9 18 6-6-6-6" />
                           </svg></span></td>
@@ -2996,18 +3932,30 @@
                                 </svg></span>
                               <span class="activity-label">Activity Log</span>
                             </div>
-                            <div class="activity-body" id="activity3-body">ass="activity-body">
+                            <div class="activity-body" id="activity3-body">
                               <div class="activity-item">
-                                <div class="activity-meta">08/01/2026 3:00 PM · System</div>
-                                <div class="activity-desc">$150.00 insurance payment posted from Aetna</div>
+                                <div class="activity-meta">
+                                  <div class="wire-text" style="width:140px;height:9px;"></div>
+                                </div>
+                                <div class="activity-desc">
+                                  <div class="wire-text" style="width:75%;height:11px;margin-top:4px;"></div>
+                                </div>
                               </div>
                               <div class="activity-item">
-                                <div class="activity-meta">07/15/2026 10:00 AM · Dr. Sarah Martinez</div>
-                                <div class="activity-desc">Claim submitted to Aetna</div>
+                                <div class="activity-meta">
+                                  <div class="wire-text" style="width:130px;height:9px;"></div>
+                                </div>
+                                <div class="activity-desc">
+                                  <div class="wire-text" style="width:60%;height:11px;margin-top:4px;"></div>
+                                </div>
                               </div>
                               <div class="activity-item">
-                                <div class="activity-meta">07/09/2026 9:00 AM · Dr. Sarah Martinez</div>
-                                <div class="activity-desc">Charge of $150.00 entered</div>
+                                <div class="activity-meta">
+                                  <div class="wire-text" style="width:120px;height:9px;"></div>
+                                </div>
+                                <div class="activity-desc">
+                                  <div class="wire-text" style="width:55%;height:11px;margin-top:4px;"></div>
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -3069,26 +4017,7 @@
       if (!body.querySelector('.activity-empty')) {
         var footer = document.createElement('div');
         footer.className = 'activity-footer';
-        var more = body.querySelector('.activity-more-items');
-        var leftHTML = '';
-        if (more) {
-          var count = more.querySelectorAll('.activity-item').length;
-          leftHTML = '<button class="activity-footer-top activity-show-more-btn"><span class="activity-footer-top-text">Show ' + count + ' more</span></button><span class="activity-footer-sep">·</span>';
-        }
-        leftHTML += '<button class="activity-footer-top" onclick="this.closest(\'.activity-section\').querySelector(\'.activity-toggle\').scrollIntoView({behavior:\'smooth\',block:\'start\'})"><span class="activity-footer-top-text">Back to top</span> ↑</button>';
-        footer.innerHTML = '<span class="activity-footer-left">' + leftHTML + '</span><span>End of activity</span>';
-        if (more) {
-          footer.querySelector('.activity-show-more-btn').onclick = function () {
-            var expanded = !more.hasAttribute('hidden');
-            if (expanded) {
-              more.setAttribute('hidden', '');
-              this.querySelector('.activity-footer-top-text').textContent = 'Show ' + count + ' more';
-            } else {
-              more.removeAttribute('hidden');
-              this.querySelector('.activity-footer-top-text').textContent = 'Show less';
-            }
-          };
-        }
+        footer.innerHTML = '<span class="activity-footer-left"><div class="wire-text" style="width:80px;height:9px;display:inline-block;vertical-align:middle;"></div></span><div class="wire-text" style="width:60px;height:9px;display:inline-block;vertical-align:middle;"></div>';
         body.appendChild(footer);
       }
     }
@@ -3123,12 +4052,300 @@
       });
     });
 
+    var wireItem = '<div class="activity-item"><div class="activity-meta"><div class="wire-text" style="width:140px;height:9px;"></div></div><div class="activity-desc"><div class="wire-text" style="width:80%;height:11px;margin-top:4px;"></div></div></div>';
     var activityContent = {
-      'activity1': '<div class="activity-item"><div class="activity-meta">10/15/2026 2:14 PM · System</div><div class="activity-desc">ERA auto-posted $130.00 payment from Aetna (EFT #882741)</div></div><div class="activity-item"><div class="activity-meta">10/05/2026 9:30 AM · Dr. Sarah Martinez</div><div class="activity-desc">Claim resubmitted to Aetna<div class="activity-note">"Submitted after eligibility confirmed"</div></div></div><div class="activity-item"><div class="activity-meta">09/28/2026 4:15 PM · Jordan Torres</div><div class="activity-desc">$50.00 client payment posted</div></div><div class="activity-item"><div class="activity-meta">09/20/2026 11:00 AM · Dr. Sarah Martinez</div><div class="activity-desc">Charge of $180.00 entered</div></div><div class="activity-more-items" hidden><div class="activity-item"><div class="activity-meta">09/15/2026 11:22 AM · System</div><div class="activity-desc">Claim status updated: Pending additional info</div></div><div class="activity-item"><div class="activity-meta">09/10/2026 3:45 PM · Jordan Torres</div><div class="activity-desc">Insurance adjustment applied: $0.00</div></div><div class="activity-item"><div class="activity-meta">09/05/2026 9:00 AM · System</div><div class="activity-desc">Claim submitted to Aetna (initial submission)</div></div><div class="activity-item"><div class="activity-meta">09/01/2026 2:30 PM · Dr. Sarah Martinez</div><div class="activity-desc">Service line 90791 added: Psychiatric Diagnostic Evaluation</div></div><div class="activity-item"><div class="activity-meta">08/28/2026 10:15 AM · System</div><div class="activity-desc">Eligibility verified: Active Aetna PPO coverage confirmed</div></div><div class="activity-item"><div class="activity-meta">08/20/2026 3:00 PM · Jordan Torres</div><div class="activity-desc">Prior authorization #PA-44821 attached to claim</div></div><div class="activity-item"><div class="activity-meta">08/15/2026 11:30 AM · Dr. Sarah Martinez</div><div class="activity-desc">Diagnosis F32.1 added: Major depressive disorder, moderate</div></div><div class="activity-item"><div class="activity-meta">08/10/2026 9:00 AM · System</div><div class="activity-desc">ERA received: $0.00 — claim denied (missing information)</div></div><div class="activity-item"><div class="activity-meta">08/05/2026 2:45 PM · Jordan Torres</div><div class="activity-desc">Denial appeal submitted to Aetna</div></div><div class="activity-item"><div class="activity-meta">07/30/2026 11:00 AM · System</div><div class="activity-desc">Claim forwarded to secondary payer: Blue Cross</div></div><div class="activity-item"><div class="activity-meta">07/22/2026 9:30 AM · Dr. Sarah Martinez</div><div class="activity-desc">Service line 90837 added: Psychotherapy, 60 min</div></div><div class="activity-item"><div class="activity-meta">07/15/2026 4:00 PM · Jordan Torres</div><div class="activity-desc">Copay $30.00 collected at time of service</div></div><div class="activity-item"><div class="activity-meta">07/08/2026 10:00 AM · System</div><div class="activity-desc">Patient deductible met — full coverage active</div></div><div class="activity-item"><div class="activity-meta">06/30/2026 3:30 PM · Dr. Sarah Martinez</div><div class="activity-desc">Initial assessment completed</div></div><div class="activity-item"><div class="activity-meta">06/25/2026 11:00 AM · Jordan Torres</div><div class="activity-desc">Chart opened for billing</div></div><div class="activity-item"><div class="activity-meta">06/18/2026 9:00 AM · System</div><div class="activity-desc">Insurance verified: Aetna PPO, Group #A44821</div></div></div>',
-      'activity2': '<div class="activity-empty">No activity yet. Claim activity, such as invoices and payments, will appear here.</div>',
-      'activity3': '<div class="activity-item"><div class="activity-meta">08/01/2026 3:00 PM · System</div><div class="activity-desc">$150.00 insurance payment posted from Aetna</div></div><div class="activity-item"><div class="activity-meta">07/15/2026 10:00 AM · Dr. Sarah Martinez</div><div class="activity-desc">Claim submitted to Aetna</div></div><div class="activity-item"><div class="activity-meta">07/09/2026 9:00 AM · Dr. Sarah Martinez</div><div class="activity-desc">Charge of $150.00 entered</div></div>'
+      'activity1': wireItem + wireItem.replace('140px', '120px').replace('80%', '65%') + wireItem.replace('140px', '130px').replace('80%', '75%') + wireItem.replace('140px', '110px').replace('80%', '55%'),
+      'activity2': wireItem + wireItem.replace('140px', '120px').replace('80%', '60%'),
+      'activity3': wireItem + wireItem.replace('140px', '130px').replace('80%', '70%') + wireItem.replace('140px', '115px').replace('80%', '50%')
     };
     var activityLoaded = {};
+  </script>
+
+  <!-- Edit Transaction modal -->
+  <!-- Modal backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+
+  <!-- Edit Transaction modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-header">
+      <div class="modal-header-text">
+        <h2 class="modal-title" id="editModalTitle">View Transaction</h2>
+        <p class="modal-subtitle" id="editModalSubtitle">Jordan Ellis · 09/14/1988</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+
+      <div class="modal-impact-banner" id="impactBanner" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+          <path d="M12 9v4" />
+          <path d="M12 17h.01" />
+        </svg>
+        <span class="modal-impact-banner-text" id="impactBannerText"></span>
+      </div>
+
+      <!-- Service code context chip -->
+      <div class="modal-service-chip">
+        <span class="modal-service-chip-code">90791</span>
+        <span class="modal-service-chip-name" title="Psychiatric Diagnostic Evaluation">Psychiatric Diagnostic Evaluation</span>
+        <div class="modal-service-chip-meta">
+          <span>DOS: <strong>12/19/2025</strong></span>
+          <span>Charge: <strong>$575.50</strong></span>
+          <span>Bal: <strong class="bal">$100.00</strong></span>
+        </div>
+      </div>
+
+      <div class="modal-form">
+
+        <!-- Row 1: Type | Amount -->
+        <div class="modal-form-row">
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdType">Transaction type</label>
+            <select class="modal-field-select" id="tdType">
+              <option value="Client Adjustment">Client Adjustment</option>
+              <option value="Client Payment">Client Payment</option>
+              <option value="Insurance Adjustment">Insurance Adjustment</option>
+              <option value="Insurance Payment" selected>Insurance Payment</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdAmount">Amount</label>
+            <div class="modal-field-amount">
+              <input type="number" class="modal-field-input" id="tdAmount" value="5.00" step="0.01" min="0" aria-describedby="tdAmountError" aria-invalid="false">
+              <p class="modal-field-error" id="tdAmountError" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Date | Posted Date -->
+        <div class="modal-form-row">
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdPaymentDate">Date</label>
+            <div class="modal-date-field">
+              <input type="date" class="modal-field-input" id="tdPaymentDate" value="2025-12-19">
+              <svg class="modal-date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2v4" />
+                <path d="M16 2v4" />
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M3 10h18" />
+              </svg>
+            </div>
+          </div>
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdPostedDate">Posted Date</label>
+            <div class="modal-date-field">
+              <input type="date" class="modal-field-input" id="tdPostedDate" value="2026-12-10">
+              <svg class="modal-date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2v4" />
+                <path d="M16 2v4" />
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M3 10h18" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Code | Ref # | Source (3-col) -->
+        <div class="modal-form-row-3">
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdCode">Transaction code</label>
+            <select class="modal-field-select" id="tdCode">
+              <option value="Account Payment" selected>Account Payment</option>
+              <option value="Appeal Payment">Appeal Payment</option>
+              <option value="ERA Correction">ERA Correction</option>
+              <option value="Manual EOB Posting">Manual EOB Posting</option>
+              <option value="Reconsideration Payment">Reconsideration Payment</option>
+              <option value="Secondary/Tertiary Payment">Secondary/Tertiary Payment</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdRefNum">Reference number</label>
+            <input type="text" class="modal-field-input" id="tdRefNum" value="ERA-20261210-8847" placeholder="Reference Number">
+          </div>
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdSource">Source</label>
+            <select class="modal-field-select" id="tdSource">
+              <option value="Cash">Cash</option>
+              <option value="Check">Check</option>
+              <option value="Credit Card" selected>Credit Card</option>
+              <option value="EFT">EFT</option>
+              <option value="Denial">Denial</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 4: Insurance | Next Responsibility -->
+        <div class="modal-form-row">
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdInsurance">Insurance</label>
+            <select class="modal-field-select" id="tdInsurance">
+              <option value="extra-healthy-primary" selected>Extra Healthy Insurance (Primary) — MEM-984726105</option>
+              <option value="blue-cross-secondary">Blue Cross (Secondary) — MEM-112837645</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdNextResp">Next Responsibility</label>
+            <select class="modal-field-select" id="tdNextResp">
+              <option value="client" selected>Client</option>
+              <option value="extra-healthy-primary">Extra Healthy Insurance (Primary)</option>
+              <option value="blue-cross-secondary">Blue Cross (Secondary)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 5: Group Code | Reason Code (adjustment only) -->
+        <div class="modal-form-row" id="adjRow" style="display:none;">
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdGroupCode">Group Code</label>
+            <select class="modal-field-select" id="tdGroupCode">
+              <option value="CO" selected>CO – Contractual Obligations</option>
+              <option value="CR">CR – Corrections and Reversals</option>
+              <option value="OA">OA – Other Adjustments</option>
+              <option value="PI">PI – Payer Initiated Reductions</option>
+              <option value="PR">PR – Patient Responsibility</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label class="modal-field-label" for="tdReasonCode">Reason Code</label>
+            <input type="text" class="modal-field-input" id="tdReasonCode" value="CO-TOO" placeholder="e.g. CO-45">
+          </div>
+        </div>
+
+        <!-- Row 6 Notes moved to after Applied-to section -->
+
+      </div><!-- /modal-form -->
+
+      <!-- Applied to: balance banner -->
+      <div class="balance-section">
+
+        <!-- Amber balance banner — always visible, updates live -->
+        <div class="balance-impact visible" id="balanceImpact">
+          <div class="balance-col">
+            <div class="balance-col-head">Current balance</div>
+            <div class="balance-col-vals">
+              <span>Insurance: <strong id="curIns">$100.00</strong></span>
+              <span>Client: <strong id="curClient">$0.00</strong></span>
+            </div>
+          </div>
+          <div class="balance-arrow">→</div>
+          <div class="balance-col">
+            <div class="balance-col-head">New balance</div>
+            <div class="balance-col-vals">
+              <span>Insurance: <strong id="newIns">$100.00</strong></span>
+              <span>Client: <strong id="newClient">$0.00</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes — last -->
+      <div class="modal-field" style="margin-top:16px;">
+        <label class="modal-field-label" for="tdNotes">Notes</label>
+        <textarea class="modal-field-textarea" id="tdNotes" placeholder="Add a note…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="saveModal()">Save</button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const editModal = document.getElementById('editModal');
+
+    function openEditModal(type) {
+      const isAdj = type === 'adjustment';
+      const typeSelect = document.getElementById('tdType');
+      typeSelect.value = isAdj ? 'Insurance Adjustment' : 'Insurance Payment';
+      document.getElementById('adjRow').style.display = isAdj ? '' : 'none';
+      document.getElementById('editModalTitle').textContent = 'View Transaction';
+      document.getElementById('tdPostedDate').value = '2026-12-10';
+      modalBackdrop.classList.add('open');
+      editModal.classList.add('open');
+    }
+
+    // Transaction type switch → show/hide adjustment fields + swap transaction codes
+    var paymentCodes = ['Account Payment', 'Appeal Payment', 'ERA Correction', 'Manual EOB Posting', 'Reconsideration Payment', 'Secondary/Tertiary Payment'];
+    var adjustmentCodes = ['Contractual Adjustment', 'Corrected Adjustment', 'Recoupment/Take-back', 'Sequestration', 'Withhold/Capitation Adjustment'];
+
+    document.getElementById('tdType').addEventListener('change', function () {
+      var isAdj = this.value === 'Insurance Adjustment';
+      document.getElementById('adjRow').style.display = isAdj ? '' : 'none';
+      var codeSelect = document.getElementById('tdCode');
+      var codes = isAdj ? adjustmentCodes : paymentCodes;
+      codeSelect.innerHTML = codes.map(function (c, i) {
+        return '<option value="' + c + '"' + (i === 0 ? ' selected' : '') + '>' + c + '</option>';
+      }).join('');
+    });
+    document.getElementById('editModal').querySelectorAll('input, select, textarea').forEach(function (el) {
+      el.addEventListener('change', function () {
+        document.getElementById('editModalTitle').textContent = 'Edit Transaction';
+      });
+    });
+
+    // Amount validation + smart balance banner
+    var CURRENT_BALANCE = 100.00;
+    var CURRENT_BAL_INS = 100.00;
+    var CURRENT_BAL_CLIENT = 0.00;
+
+    document.getElementById('tdAmount').addEventListener('input', function () {
+      var input = this;
+      var errorEl = document.getElementById('tdAmountError');
+      var val = parseFloat(input.value);
+      var isInvalid = false;
+      var msg = '';
+
+      if (isNaN(val) || val <= 0) {
+        isInvalid = true;
+        msg = 'Amount must be greater than zero.';
+      } else if (val > CURRENT_BALANCE) {
+        isInvalid = true;
+        var over = (val - CURRENT_BALANCE).toFixed(2);
+        msg = 'Amount exceeds current balance by $' + over + '.';
+      }
+
+      input.classList.toggle('error', isInvalid);
+      input.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+      errorEl.textContent = msg;
+
+      // Update balance banner live
+      var newIns = (!isNaN(val) && val > 0)
+        ? Math.max(0, CURRENT_BAL_INS - val).toFixed(2)
+        : CURRENT_BAL_INS.toFixed(2);
+      document.getElementById('newIns').textContent = '$' + newIns;
+      document.getElementById('newClient').textContent = '$' + CURRENT_BAL_CLIENT.toFixed(2);
+    });
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      editModal.classList.remove('open');
+    }
+
+    function saveModal() {
+      closeModal();
+      showToast('Transaction updated successfully.');
+    }
+
+    modalBackdrop.addEventListener('click', closeModal);
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast success';
+      toast.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 6 9 17l-5-5"/></svg>' + msg;
+      container.appendChild(toast);
+      setTimeout(() => { toast.classList.add('leaving'); setTimeout(() => toast.remove(), 200); }, 2500);
+    }
   </script>
 </body>
 
