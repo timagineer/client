@@ -7276,8 +7276,10 @@
     });
 
     function closeModal() {
+      document.querySelector('.app-shell').inert = false;
       modalBackdrop.classList.remove('open');
       editModal.classList.remove('open');
+      if (lastFocusTrigger) lastFocusTrigger.focus();
     }
 
     function saveModal() {
