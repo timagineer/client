@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prototype: Edit transaction modal [BT-3734]</title>
+  <title>Prototype: Edit Transaction modal v1 [BT-3734]</title>
   <style>
     /* ── Tokens (source: CLIN-3386) ── */
     :root {
@@ -2912,7 +2912,6 @@
     .balance-impact {
       display: none;
       align-items: center;
-      justify-content: center;
       gap: 20px;
       padding: 12px 24px;
       background: hsl(45, 100%, 93%);
@@ -2949,9 +2948,16 @@
     }
 
     .balance-col {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .balance-col-block {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 3px;
     }
 
     .balance-col-head {
@@ -4228,18 +4234,22 @@
         <!-- Amber balance banner — always visible, updates live -->
         <div class="balance-impact visible" id="balanceImpact">
           <div class="balance-col">
-            <div class="balance-col-head">Current balance</div>
-            <div class="balance-col-vals">
-              <span>Insurance: <strong id="curIns">$100.00</strong></span>
-              <span>Client: <strong id="curClient">$0.00</strong></span>
+            <div class="balance-col-block">
+              <div class="balance-col-head">Current balance</div>
+              <div class="balance-col-vals">
+                <span>Insurance: <strong id="curIns">$100.00</strong></span>
+                <span>Client: <strong id="curClient">$0.00</strong></span>
+              </div>
             </div>
           </div>
           <div class="balance-arrow">→</div>
           <div class="balance-col">
-            <div class="balance-col-head">New balance</div>
-            <div class="balance-col-vals">
-              <span>Insurance: <strong id="newIns">$100.00</strong></span>
-              <span>Client: <strong id="newClient">$0.00</strong></span>
+            <div class="balance-col-block">
+              <div class="balance-col-head">New balance</div>
+              <div class="balance-col-vals">
+                <span>Insurance: <strong id="newIns">$100.00</strong></span>
+                <span>Client: <strong id="newClient">$0.00</strong></span>
+              </div>
             </div>
           </div>
         </div>

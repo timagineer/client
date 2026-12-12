@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prototype: Edit transaction modal v2 — two-box balance [BT-3734]</title>
+  <title>Prototype: Edit Transaction modal v2 [BT-3734]</title>
   <style>
     /* ── Tokens (source: CLIN-3386) ── */
     :root {
@@ -2918,49 +2918,54 @@
       border-radius: 6px;
       overflow: hidden;
       animation: balanceIn 180ms cubic-bezier(0.25, 0.6, 0.5, 1) forwards;
+      background: none;
     }
 
-    .balance-impact.visible { display: flex; }
+    .balance-impact.visible {
+      display: flex;
+    }
+
+    .balance-impact {
+      gap: 8px;
+      /* between boxes */
+    }
 
     .balance-box {
       flex: 1;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      gap: 4px;
+      align-items: center;
       padding: 12px 16px;
-      text-align: center;
+      border-radius: 6px;
+    }
+
+    .balance-box-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .balance-box--current {
-      background: hsl(218, 55%, 93%);
-      border: 1px solid hsl(218, 45%, 80%);
-      border-right: none;
-      border-radius: 6px 0 0 6px;
+      background: var(--chip-scheduled-bg);
+      border: 1px solid var(--chip-scheduled-border);
     }
 
     .balance-box--new {
       background: hsl(45, 100%, 93%);
       border: 1px solid hsl(45, 65%, 78%);
-      border-left: none;
-      border-radius: 0 6px 6px 0;
     }
 
     .balance-box-arrow {
       display: flex;
       align-items: center;
-      background: linear-gradient(to right, hsl(218, 55%, 93%), hsl(45, 100%, 93%));
-      border-top: 1px solid hsl(38, 20%, 84%);
-      border-bottom: 1px solid hsl(38, 20%, 84%);
-      padding: 0 4px;
       flex-shrink: 0;
-      font-size: 20px;
-      color: hsl(38, 55%, 44%);
-    }ta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prototype: Edit transaction modal v2 — two-box balance [BT-3734]</title>
-  <style>
+      font-size: 22px;
+      color: var(--neutral-45);
+      padding: 0 2px;
+    }
+
+    ta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Prototype: Edit Transaction modal v2 [BT-3734]</title><style>
+
     /* ── Tokens (source: CLIN-3386) ── */
     :root {
       /* Color palette — exact from CLIN-3386 / BT-3435 */
@@ -5864,24 +5869,6 @@
       font-weight: 600;
     }
 
-    .balance-impact {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      padding: 12px 24px;
-      background: hsl(45, 100%, 93%);
-      border: 1px solid hsl(45, 65%, 78%);
-      border-radius: 6px;
-      margin-top: 6px;
-      font-size: 12px;
-      animation: balanceIn 180ms cubic-bezier(0.25, 0.6, 0.5, 1) forwards;
-    }
-
-    .balance-impact.visible {
-      display: flex;
-    }
-
     @keyframes balanceIn {
       from {
         opacity: 0;
@@ -5925,10 +5912,21 @@
       font-weight: 500;
     }
 
-    .balance-box--current .balance-col-head { color: hsl(218, 55%, 32%); }
-    .balance-box--current .balance-col-vals { color: hsl(218, 55%, 24%); }
-    .balance-box--new .balance-col-head { color: hsl(38, 65%, 34%); }
-    .balance-box--new .balance-col-vals { color: hsl(38, 70%, 26%); }
+    .balance-box--current .balance-col-head {
+      color: hsl(209, 65%, 38%);
+    }
+
+    .balance-box--current .balance-col-vals {
+      color: var(--chip-scheduled-fg);
+    }
+
+    .balance-box--new .balance-col-head {
+      color: hsl(38, 65%, 34%);
+    }
+
+    .balance-box--new .balance-col-vals {
+      color: hsl(38, 70%, 26%);
+    }
 
     .balance-arrow {
       color: hsl(38, 55%, 44%);
@@ -7188,18 +7186,22 @@
         <!-- Amber balance banner — always visible, updates live -->
         <div class="balance-impact visible" id="balanceImpact">
           <div class="balance-box balance-box--current">
-            <div class="balance-col-head">Current balance</div>
-            <div class="balance-col-vals" style="flex-direction:column;gap:2px;align-items:center;">
-              <span>Insurance: <strong id="curIns">$100.00</strong></span>
-              <span>Client: <strong id="curClient">$0.00</strong></span>
+            <div class="balance-box-block">
+              <div class="balance-col-head">Current balance</div>
+              <div class="balance-col-vals">
+                <span>Insurance: <strong id="curIns">$100.00</strong></span>
+                <span>Client: <strong id="curClient">$0.00</strong></span>
+              </div>
             </div>
           </div>
           <div class="balance-box-arrow">→</div>
           <div class="balance-box balance-box--new">
-            <div class="balance-col-head">New balance</div>
-            <div class="balance-col-vals" style="flex-direction:column;gap:2px;align-items:center;">
-              <span>Insurance: <strong id="newIns">$100.00</strong></span>
-              <span>Client: <strong id="newClient">$0.00</strong></span>
+            <div class="balance-box-block">
+              <div class="balance-col-head">New balance</div>
+              <div class="balance-col-vals">
+                <span>Insurance: <strong id="newIns">$100.00</strong></span>
+                <span>Client: <strong id="newClient">$0.00</strong></span>
+              </div>
             </div>
           </div>
         </div>
