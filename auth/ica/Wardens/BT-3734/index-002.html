@@ -944,11 +944,11 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       max-width: 320px;
       pointer-events: auto;
-      animation: toastIn var(--t-5) cubic-bezier(0.33, 1, 0.68, 1) both;
+      animation: toastIn var(--t-5) ease-out both;
     }
 
     .toast.leaving {
-      animation: toastOut var(--t-3) cubic-bezier(0.33, 1, 0.68, 1) both;
+      animation: toastOut var(--t-3) ease-out both;
     }
 
     .toast.success {
