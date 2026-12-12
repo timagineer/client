@@ -868,12 +868,12 @@
 
     .page-btn:hover:not(:disabled) {
       background: var(--neutral-95);
-      border-color: var(--neutral-60);
+      border-color: var(--neutral-55);
     }
 
     .page-btn.active {
       background: var(--neutral-90);
-      border-color: var(--neutral-60);
+      border-color: var(--neutral-55);
       color: var(--neutral-25);
     }
 
@@ -1500,7 +1500,7 @@
     }
 
     .contact-row:hover:not(:has(input:checked)) {
-      border-color: var(--neutral-60);
+      border-color: var(--neutral-55);
     }
 
     .contact-check {
@@ -1785,7 +1785,7 @@
 
     .btn-record-consent:hover {
       background: var(--neutral-95);
-      border-color: var(--neutral-60);
+      border-color: var(--neutral-55);
     }
 
     .btn-record-consent:focus-visible {
@@ -1810,7 +1810,7 @@
 
     .contact-row--disabled .contact-val,
     .contact-row--disabled .contact-meta {
-      color: var(--neutral-60);
+      color: var(--neutral-55);
     }
 
     /* Focus-visible ring on card */
@@ -2157,7 +2157,7 @@
     }
 
     .section-caret {
-      color: var(--neutral-60);
+      color: var(--neutral-55);
       display: flex;
       align-items: center;
       flex-shrink: 0;
@@ -2289,7 +2289,7 @@
     .enc-caret {
       display: inline-flex;
       align-items: center;
-      color: var(--neutral-60);
+      color: var(--neutral-55);
       transition: transform 120ms cubic-bezier(0.22, 0.88, 0.44, 1), color 120ms ease;
     }
 
@@ -2548,7 +2548,7 @@
       margin-top: 3px;
       font-size: 11px;
       font-weight: 400;
-      color: var(--neutral-60);
+      color: var(--neutral-55);
       font-family: ui-monospace, Menlo, monospace;
       letter-spacing: 0.01em;
     }
@@ -2664,11 +2664,11 @@
     }
 
     .modal-field-input:hover:not(:focus) {
-      border-color: var(--neutral-60);
+      border-color: var(--neutral-55);
     }
 
     .modal-field-input::placeholder {
-      color: var(--neutral-60);
+      color: var(--neutral-55);
     }
 
     .modal-field-select {
@@ -2686,7 +2686,7 @@
     }
 
     .modal-field-select:hover:not(:focus) {
-      border-color: var(--neutral-60);
+      border-color: var(--neutral-55);
     }
 
     .modal-field-ro {
@@ -2835,7 +2835,7 @@
 
     .modal-page-btn.active {
       background: var(--neutral-90);
-      border-color: var(--neutral-60);
+      border-color: var(--neutral-55);
       color: var(--neutral-20);
     }
 
@@ -2977,8 +2977,7 @@
     }
 
     .balance-arrow {
-      color: hsl(38, 55%, 44%);
-      font-size: 22px;
+      color: var(--neutral-55);
       flex-shrink: 0;
       align-self: center;
     }
@@ -3067,7 +3066,7 @@
     }
 
     .modal-field-textarea:hover:not(:focus) {
-      border-color: var(--neutral-60);
+      border-color: var(--neutral-55);
     }
 
     /* ── Field error state (DO-18007 pattern) ── */
@@ -3137,7 +3136,7 @@
     }
 
     .modal-field-textarea::placeholder {
-      color: var(--neutral-60);
+      color: var(--neutral-55);
     }
 
     .activity-section {
@@ -3164,7 +3163,7 @@
     .activity-toggle-caret {
       display: flex;
       align-items: center;
-      color: var(--neutral-60);
+      color: var(--neutral-55);
       transition: transform 120ms cubic-bezier(0.22, 0.88, 0.44, 1), color 120ms ease;
     }
 
@@ -4242,7 +4241,10 @@
               </div>
             </div>
           </div>
-          <div class="balance-arrow"><svg class="balance-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+          <div class="balance-arrow"><svg class="balance-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg></div>
           <div class="balance-col">
             <div class="balance-col-block">
               <div class="balance-col-head">New balance</div>
