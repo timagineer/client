@@ -9,11 +9,6 @@
     /* ── Tokens (source: CLIN-3386) ── */
     :root {
       /* Color palette — exact from CLIN-3386 / BT-3435 */
-      --primary-20: oklch(33.5% 0.077 258.7);
-      --primary-25: oklch(38.052% 0.0888 258.539);
-      --primary-30: oklch(43.332% 0.10422 258.384);
-      --primary-50: oklch(49.153% 0.12057 258.167);
-      --secondary-60: oklch(0.7169 0.2209 128.71);
       --neutral-05: oklch(0.1698 0.0008 234.96);
       --neutral-10: oklch(0.2044 0.0073 234.85);
       --neutral-15: oklch(0.2484 0.0122 234.74);
@@ -194,14 +189,14 @@
     .wire-logo-mark {
       width: 32px;
       height: 18px;
-      background: var(--primary-50);
+      background: var(--petrol-8);
       border-radius: var(--rad);
     }
 
     .wire-logo-text {
       width: 48px;
       height: 18px;
-      background: var(--secondary-60);
+      background: var(--lime-5);
       border-radius: var(--rad);
     }
 
@@ -685,7 +680,7 @@
     .btn-link {
       background: none;
       border: none;
-      color: var(--primary-30);
+      color: var(--petrol-9);
       cursor: pointer;
       font-family: inherit;
       font-size: 13px;
@@ -841,7 +836,7 @@
 
     .table-search:focus {
       outline: none;
-      border-color: var(--primary-30);
+      border-color: var(--petrol-9);
     }
 
     /* Pagination */
@@ -1233,8 +1228,8 @@
     }
 
     .share-method-card.selected {
-      border-color: var(--primary-50);
-      box-shadow: 0 0 0 1px var(--primary-50);
+      border-color: var(--petrol-8);
+      box-shadow: 0 0 0 1px var(--petrol-8);
       background: hsl(218, 80%, 98%);
     }
 
@@ -1253,7 +1248,7 @@
 
     .share-method-card.selected .share-method-icon {
       background: oklch(92% 0.04 258);
-      color: var(--primary-30);
+      color: var(--petrol-9);
     }
 
     .share-method-name {
@@ -1285,7 +1280,7 @@
     }
 
     .share-method-feat svg {
-      color: var(--secondary-60);
+      color: var(--lime-5);
       flex-shrink: 0;
     }
 
@@ -1503,9 +1498,9 @@
     }
 
     .contact-row:has(input:checked) {
-      border-color: var(--primary-50);
+      border-color: var(--petrol-8);
       background: hsl(218, 80%, 98%);
-      box-shadow: inset 0 0 0 1px var(--primary-50);
+      box-shadow: inset 0 0 0 1px var(--petrol-8);
     }
 
     .contact-row:hover:not(:has(input:checked)) {
@@ -1559,8 +1554,8 @@
     }
 
     .contact-check input[type=checkbox]:checked {
-      background: var(--secondary-60);
-      border-color: var(--secondary-60);
+      background: var(--lime-5);
+      border-color: var(--lime-5);
     }
 
     .contact-check input[type=checkbox]:checked::after {
@@ -1574,7 +1569,7 @@
     }
 
     .contact-check input[type=checkbox]:focus-visible {
-      outline: 2px solid var(--primary-50);
+      outline: 2px solid var(--petrol-8);
       outline-offset: 2px;
     }
 
@@ -1601,7 +1596,7 @@
       padding: 1px 6px;
       border-radius: 4px;
       background: hsl(218, 80%, 94%);
-      color: var(--primary-30);
+      color: var(--petrol-9);
       border: 1px solid hsl(218, 60%, 82%);
       white-space: nowrap;
       flex-shrink: 0;
@@ -1664,8 +1659,8 @@
 
     .btn-consent {
       display: none;
-      background: var(--primary-50);
-      border: 1px solid var(--primary-50);
+      background: var(--petrol-8);
+      border: 1px solid var(--petrol-8);
       color: #fff;
       font-size: 12px;
       height: 28px;
@@ -1678,8 +1673,8 @@
     }
 
     .btn-consent:hover {
-      background: var(--primary-30);
-      border-color: var(--primary-30);
+      background: var(--petrol-9);
+      border-color: var(--petrol-9);
     }
 
     .contact-group-sep {
@@ -1690,7 +1685,7 @@
 
     .contact-edit-link {
       font-size: 12px;
-      color: var(--primary-30);
+      color: var(--petrol-9);
       text-decoration: none;
       display: block;
       text-align: right;
@@ -1721,7 +1716,7 @@
     }
 
     .btn-tertiary:focus-visible {
-      outline: 2px solid var(--primary-50);
+      outline: 2px solid var(--petrol-8);
       outline-offset: 2px;
     }
 
@@ -1798,7 +1793,7 @@
     }
 
     .btn-record-consent:focus-visible {
-      outline: 2px solid var(--primary-50);
+      outline: 2px solid var(--petrol-8);
       outline-offset: 2px;
     }
 
@@ -1824,7 +1819,7 @@
 
     /* Focus-visible ring on card */
     .contact-row:focus-within {
-      outline: 2px solid var(--primary-50);
+      outline: 2px solid var(--petrol-8);
       outline-offset: 1px;
     }
 
@@ -1996,8 +1991,8 @@
     }
 
     .review-ack input[type=checkbox]:checked {
-      background: var(--secondary-60);
-      border-color: var(--secondary-60);
+      background: var(--lime-5);
+      border-color: var(--lime-5);
     }
 
     .review-ack input[type=checkbox]:checked::after {
@@ -2123,7 +2118,7 @@
 
     .encounter-row.open>td:first-child,
     .enc-detail-row.open>td {
-      box-shadow: inset 2px 0 0 var(--primary-50);
+      box-shadow: inset 2px 0 0 var(--petrol-8);
     }
 
 
@@ -2180,7 +2175,7 @@
 
     .section-card.open .section-caret {
       transform: rotate(90deg);
-      color: var(--primary-30);
+      color: var(--petrol-9);
     }
 
     .section-label {
@@ -2977,11 +2972,6 @@
     /* ── Tokens (source: CLIN-3386) ── */
     :root {
       /* Color palette — exact from CLIN-3386 / BT-3435 */
-      --primary-20: oklch(33.5% 0.077 258.7);
-      --primary-25: oklch(38.052% 0.0888 258.539);
-      --primary-30: oklch(43.332% 0.10422 258.384);
-      --primary-50: oklch(49.153% 0.12057 258.167);
-      --secondary-60: oklch(0.7169 0.2209 128.71);
       --neutral-05: oklch(0.1698 0.0008 234.96);
       --neutral-10: oklch(0.2044 0.0073 234.85);
       --neutral-15: oklch(0.2484 0.0122 234.74);
@@ -3162,14 +3152,14 @@
     .wire-logo-mark {
       width: 32px;
       height: 18px;
-      background: var(--primary-50);
+      background: var(--petrol-8);
       border-radius: var(--rad);
     }
 
     .wire-logo-text {
       width: 48px;
       height: 18px;
-      background: var(--secondary-60);
+      background: var(--lime-5);
       border-radius: var(--rad);
     }
 
@@ -3653,7 +3643,7 @@
     .btn-link {
       background: none;
       border: none;
-      color: var(--primary-30);
+      color: var(--petrol-9);
       cursor: pointer;
       font-family: inherit;
       font-size: 13px;
@@ -3809,7 +3799,7 @@
 
     .table-search:focus {
       outline: none;
-      border-color: var(--primary-30);
+      border-color: var(--petrol-9);
     }
 
     /* Pagination */
@@ -4201,8 +4191,8 @@
     }
 
     .share-method-card.selected {
-      border-color: var(--primary-50);
-      box-shadow: 0 0 0 1px var(--primary-50);
+      border-color: var(--petrol-8);
+      box-shadow: 0 0 0 1px var(--petrol-8);
       background: hsl(218, 80%, 98%);
     }
 
@@ -4221,7 +4211,7 @@
 
     .share-method-card.selected .share-method-icon {
       background: oklch(92% 0.04 258);
-      color: var(--primary-30);
+      color: var(--petrol-9);
     }
 
     .share-method-name {
@@ -4253,7 +4243,7 @@
     }
 
     .share-method-feat svg {
-      color: var(--secondary-60);
+      color: var(--lime-5);
       flex-shrink: 0;
     }
 
@@ -4471,9 +4461,9 @@
     }
 
     .contact-row:has(input:checked) {
-      border-color: var(--primary-50);
+      border-color: var(--petrol-8);
       background: hsl(218, 80%, 98%);
-      box-shadow: inset 0 0 0 1px var(--primary-50);
+      box-shadow: inset 0 0 0 1px var(--petrol-8);
     }
 
     .contact-row:hover:not(:has(input:checked)) {
@@ -4527,8 +4517,8 @@
     }
 
     .contact-check input[type=checkbox]:checked {
-      background: var(--secondary-60);
-      border-color: var(--secondary-60);
+      background: var(--lime-5);
+      border-color: var(--lime-5);
     }
 
     .contact-check input[type=checkbox]:checked::after {
@@ -4542,7 +4532,7 @@
     }
 
     .contact-check input[type=checkbox]:focus-visible {
-      outline: 2px solid var(--primary-50);
+      outline: 2px solid var(--petrol-8);
       outline-offset: 2px;
     }
 
@@ -4569,7 +4559,7 @@
       padding: 1px 6px;
       border-radius: 4px;
       background: hsl(218, 80%, 94%);
-      color: var(--primary-30);
+      color: var(--petrol-9);
       border: 1px solid hsl(218, 60%, 82%);
       white-space: nowrap;
       flex-shrink: 0;
@@ -4632,8 +4622,8 @@
 
     .btn-consent {
       display: none;
-      background: var(--primary-50);
-      border: 1px solid var(--primary-50);
+      background: var(--petrol-8);
+      border: 1px solid var(--petrol-8);
       color: #fff;
       font-size: 12px;
       height: 28px;
@@ -4646,8 +4636,8 @@
     }
 
     .btn-consent:hover {
-      background: var(--primary-30);
-      border-color: var(--primary-30);
+      background: var(--petrol-9);
+      border-color: var(--petrol-9);
     }
 
     .contact-group-sep {
@@ -4658,7 +4648,7 @@
 
     .contact-edit-link {
       font-size: 12px;
-      color: var(--primary-30);
+      color: var(--petrol-9);
       text-decoration: none;
       display: block;
       text-align: right;
@@ -4689,7 +4679,7 @@
     }
 
     .btn-tertiary:focus-visible {
-      outline: 2px solid var(--primary-50);
+      outline: 2px solid var(--petrol-8);
       outline-offset: 2px;
     }
 
@@ -4766,7 +4756,7 @@
     }
 
     .btn-record-consent:focus-visible {
-      outline: 2px solid var(--primary-50);
+      outline: 2px solid var(--petrol-8);
       outline-offset: 2px;
     }
 
@@ -4792,7 +4782,7 @@
 
     /* Focus-visible ring on card */
     .contact-row:focus-within {
-      outline: 2px solid var(--primary-50);
+      outline: 2px solid var(--petrol-8);
       outline-offset: 1px;
     }
 
@@ -4964,8 +4954,8 @@
     }
 
     .review-ack input[type=checkbox]:checked {
-      background: var(--secondary-60);
-      border-color: var(--secondary-60);
+      background: var(--lime-5);
+      border-color: var(--lime-5);
     }
 
     .review-ack input[type=checkbox]:checked::after {
@@ -5091,7 +5081,7 @@
 
     .encounter-row.open>td:first-child,
     .enc-detail-row.open>td {
-      box-shadow: inset 2px 0 0 var(--primary-50);
+      box-shadow: inset 2px 0 0 var(--petrol-8);
     }
 
 
@@ -5148,7 +5138,7 @@
 
     .section-card.open .section-caret {
       transform: rotate(90deg);
-      color: var(--primary-30);
+      color: var(--petrol-9);
     }
 
     .section-label {
@@ -6143,7 +6133,7 @@
 
     .activity-section.open .activity-toggle-caret {
       transform: rotate(90deg);
-      color: var(--primary-30);
+      color: var(--petrol-9);
     }
 
     .activity-label {
@@ -6210,7 +6200,7 @@
       cursor: pointer;
       font-size: 11px;
       font-family: inherit;
-      color: var(--primary-30);
+      color: var(--petrol-9);
       padding: 0;
     }
 
@@ -6279,7 +6269,7 @@
       background: none;
       border: none;
       border-top: 1px solid var(--neutral-90);
-      color: var(--primary-30);
+      color: var(--petrol-9);
       cursor: pointer;
       font: inherit;
       font-size: 11px;
