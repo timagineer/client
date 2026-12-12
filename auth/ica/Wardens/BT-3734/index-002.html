@@ -7208,6 +7208,8 @@
     const modalBackdrop = document.getElementById('modalBackdrop');
     const editModal = document.getElementById('editModal');
 
+    var lastFocusTrigger = null;
+
     function openEditModal(type) {
       const isAdj = type === 'adjustment';
       const typeSelect = document.getElementById('tdType');
@@ -7215,12 +7217,17 @@
       document.getElementById('adjRow').style.display = isAdj ? '' : 'none';
       document.getElementById('editModalTitle').textContent = 'View Transaction';
       document.getElementById('tdPostedDate').value = '2026-12-10';
-      // initialize balance banner with default amount
       var defaultAmt = parseFloat(document.getElementById('tdAmount').value);
       document.getElementById('newIns').textContent = '$' + Math.max(0, CURRENT_BAL_INS - defaultAmt).toFixed(2);
       document.getElementById('newClient').textContent = '$' + CURRENT_BAL_CLIENT.toFixed(2);
+      lastFocusTrigger = document.activeElement;
+      document.querySelector('.app-shell').inert = true;
       modalBackdrop.classList.add('open');
       editModal.classList.add('open');
+      setTimeout(function() {
+        var first = editModal.querySelector('button, input, select, textarea');
+        if (first) first.focus();
+      }, 50);
     }
 
     // Transaction type switch → show/hide adjustment fields + swap transaction codes
