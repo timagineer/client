@@ -4346,106 +4346,108 @@
         <textarea class="modal-field-textarea" id="tdNotes" placeholder="Add a note…"></textarea>
       </div>
 
-      <div class="modal-footer">
-        <button class="btn" onclick="closeModal()">Cancel</button>
-        <button class="btn btn-primary" id="saveBtn" onclick="saveModal()">Save</button>
-      </div>
+    </div><!-- /modal-body -->
+
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="saveModal()">Save</button>
     </div>
+  </div>
 
-    <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer"></div>
 
-    <script>
-      const modalBackdrop = document.getElementById('modalBackdrop');
-      const editModal = document.getElementById('editModal');
+  <script>
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const editModal = document.getElementById('editModal');
 
-      function openEditModal(type) {
-        const isAdj = type === 'adjustment';
-        const typeSelect = document.getElementById('tdType');
-        typeSelect.value = isAdj ? 'Insurance Adjustment' : 'Insurance Payment';
-        document.getElementById('adjRow').style.display = isAdj ? '' : 'none';
-        document.getElementById('editModalTitle').textContent = 'View Transaction';
-        document.getElementById('tdPostedDate').value = '2026-12-10';
-        // initialize balance banner with default amount
-        var defaultAmt = parseFloat(document.getElementById('tdAmount').value);
-        document.getElementById('newIns').textContent = '$' + Math.max(0, CURRENT_BAL_INS - defaultAmt).toFixed(2);
-        document.getElementById('newClient').textContent = '$' + CURRENT_BAL_CLIENT.toFixed(2);
-        modalBackdrop.classList.add('open');
-        editModal.classList.add('open');
-      }
+    function openEditModal(type) {
+      const isAdj = type === 'adjustment';
+      const typeSelect = document.getElementById('tdType');
+      typeSelect.value = isAdj ? 'Insurance Adjustment' : 'Insurance Payment';
+      document.getElementById('adjRow').style.display = isAdj ? '' : 'none';
+      document.getElementById('editModalTitle').textContent = 'View Transaction';
+      document.getElementById('tdPostedDate').value = '2026-12-10';
+      // initialize balance banner with default amount
+      var defaultAmt = parseFloat(document.getElementById('tdAmount').value);
+      document.getElementById('newIns').textContent = '$' + Math.max(0, CURRENT_BAL_INS - defaultAmt).toFixed(2);
+      document.getElementById('newClient').textContent = '$' + CURRENT_BAL_CLIENT.toFixed(2);
+      modalBackdrop.classList.add('open');
+      editModal.classList.add('open');
+    }
 
-      // Transaction type switch → show/hide adjustment fields + swap transaction codes
-      var paymentCodes = ['Account Payment', 'Appeal Payment', 'ERA Correction', 'Manual EOB Posting', 'Reconsideration Payment', 'Secondary/Tertiary Payment'];
-      var adjustmentCodes = ['Contractual Adjustment', 'Corrected Adjustment', 'Recoupment/Take-back', 'Sequestration', 'Withhold/Capitation Adjustment'];
+    // Transaction type switch → show/hide adjustment fields + swap transaction codes
+    var paymentCodes = ['Account Payment', 'Appeal Payment', 'ERA Correction', 'Manual EOB Posting', 'Reconsideration Payment', 'Secondary/Tertiary Payment'];
+    var adjustmentCodes = ['Contractual Adjustment', 'Corrected Adjustment', 'Recoupment/Take-back', 'Sequestration', 'Withhold/Capitation Adjustment'];
 
-      document.getElementById('tdType').addEventListener('change', function () {
-        var isAdj = this.value === 'Insurance Adjustment';
-        document.getElementById('adjRow').style.display = isAdj ? '' : 'none';
-        var codeSelect = document.getElementById('tdCode');
-        var codes = isAdj ? adjustmentCodes : paymentCodes;
-        codeSelect.innerHTML = codes.map(function (c, i) {
-          return '<option value="' + c + '"' + (i === 0 ? ' selected' : '') + '>' + c + '</option>';
-        }).join('');
+    document.getElementById('tdType').addEventListener('change', function () {
+      var isAdj = this.value === 'Insurance Adjustment';
+      document.getElementById('adjRow').style.display = isAdj ? '' : 'none';
+      var codeSelect = document.getElementById('tdCode');
+      var codes = isAdj ? adjustmentCodes : paymentCodes;
+      codeSelect.innerHTML = codes.map(function (c, i) {
+        return '<option value="' + c + '"' + (i === 0 ? ' selected' : '') + '>' + c + '</option>';
+      }).join('');
+    });
+    document.getElementById('editModal').querySelectorAll('input, select, textarea').forEach(function (el) {
+      el.addEventListener('change', function () {
+        document.getElementById('editModalTitle').textContent = 'Edit Transaction';
       });
-      document.getElementById('editModal').querySelectorAll('input, select, textarea').forEach(function (el) {
-        el.addEventListener('change', function () {
-          document.getElementById('editModalTitle').textContent = 'Edit Transaction';
-        });
-      });
+    });
 
-      // Amount validation + smart balance banner
-      var CURRENT_BALANCE = 100.00;
-      var CURRENT_BAL_INS = 100.00;
-      var CURRENT_BAL_CLIENT = 0.00;
+    // Amount validation + smart balance banner
+    var CURRENT_BALANCE = 100.00;
+    var CURRENT_BAL_INS = 100.00;
+    var CURRENT_BAL_CLIENT = 0.00;
 
-      document.getElementById('tdAmount').addEventListener('input', function () {
-        var input = this;
-        var errorEl = document.getElementById('tdAmountError');
-        var val = parseFloat(input.value);
-        var isInvalid = false;
-        var msg = '';
+    document.getElementById('tdAmount').addEventListener('input', function () {
+      var input = this;
+      var errorEl = document.getElementById('tdAmountError');
+      var val = parseFloat(input.value);
+      var isInvalid = false;
+      var msg = '';
 
-        if (isNaN(val) || val <= 0) {
-          isInvalid = true;
-          msg = 'Amount must be greater than zero.';
-        } else if (val > CURRENT_BALANCE) {
-          isInvalid = true;
-          var over = (val - CURRENT_BALANCE).toFixed(2);
-          msg = 'Amount exceeds current balance by $' + over + '.';
-        }
-
-        input.classList.toggle('error', isInvalid);
-        input.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
-        errorEl.textContent = msg;
-
-        // Update balance banner live
-        var newIns = (!isNaN(val) && val > 0)
-          ? Math.max(0, CURRENT_BAL_INS - val).toFixed(2)
-          : CURRENT_BAL_INS.toFixed(2);
-        document.getElementById('newIns').textContent = '$' + newIns;
-        document.getElementById('newClient').textContent = '$' + CURRENT_BAL_CLIENT.toFixed(2);
-      });
-
-      function closeModal() {
-        modalBackdrop.classList.remove('open');
-        editModal.classList.remove('open');
+      if (isNaN(val) || val <= 0) {
+        isInvalid = true;
+        msg = 'Amount must be greater than zero.';
+      } else if (val > CURRENT_BALANCE) {
+        isInvalid = true;
+        var over = (val - CURRENT_BALANCE).toFixed(2);
+        msg = 'Amount exceeds current balance by $' + over + '.';
       }
 
-      function saveModal() {
-        closeModal();
-        showToast('Transaction updated successfully.');
-      }
+      input.classList.toggle('error', isInvalid);
+      input.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+      errorEl.textContent = msg;
 
-      modalBackdrop.addEventListener('click', closeModal);
+      // Update balance banner live
+      var newIns = (!isNaN(val) && val > 0)
+        ? Math.max(0, CURRENT_BAL_INS - val).toFixed(2)
+        : CURRENT_BAL_INS.toFixed(2);
+      document.getElementById('newIns').textContent = '$' + newIns;
+      document.getElementById('newClient').textContent = '$' + CURRENT_BAL_CLIENT.toFixed(2);
+    });
 
-      function showToast(msg) {
-        const container = document.getElementById('toastContainer');
-        const toast = document.createElement('div');
-        toast.className = 'toast success';
-        toast.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 6 9 17l-5-5"/></svg>' + msg;
-        container.appendChild(toast);
-        setTimeout(() => { toast.classList.add('leaving'); setTimeout(() => toast.remove(), 200); }, 2500);
-      }
-    </script>
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      editModal.classList.remove('open');
+    }
+
+    function saveModal() {
+      closeModal();
+      showToast('Transaction updated successfully.');
+    }
+
+    modalBackdrop.addEventListener('click', closeModal);
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast success';
+      toast.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 6 9 17l-5-5"/></svg>' + msg;
+      container.appendChild(toast);
+      setTimeout(() => { toast.classList.add('leaving'); setTimeout(() => toast.remove(), 200); }, 2500);
+    }
+  </script>
 </body>
 
 </html>
