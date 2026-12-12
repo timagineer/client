@@ -26,6 +26,7 @@
       --neutral-85: oklch(0.9234 0.0081 233.18);
       --neutral-90: oklch(0.9542 0.0045 233.07);
       --neutral-95: oklch(0.9772 0.0008 232.96);
+      --white: oklch(100% 0.00011 271.152);
       --petrol-0: oklch(0.96166 0.01999 233.85);
       --petrol-1: oklch(0.90752 0.04662 230.24);
       --petrol-2: oklch(0.85321 0.07341 232.05);
@@ -52,7 +53,6 @@
       --lime-10: oklch(0.46118 0.11708 128.63);
       --lime-11: oklch(0.41180 0.10491 128.70);
       --lime-12: oklch(0.36085 0.09283 128.73);
-      /* ── Primitive ramps ── */
       --blue-1: oklch(93.071% 0.03533 246.962);
       --blue-2: oklch(85.191% 0.04837 247.479);
       --blue-9: oklch(41.407% 0.11822 252.513);
@@ -79,9 +79,9 @@
       --success-border: var(--green-3);
       --success-fg: var(--green-9);
       --success: var(--green-8);
-      --subtle-bg:     var(--neutral-90);
+      --subtle-bg: var(--neutral-90);
       --subtle-border: var(--neutral-75);
-      --subtle-fg:     var(--neutral-30);
+      --subtle-fg: var(--neutral-30);
       --border-btn: var(--neutral-70);
       --border-light: var(--neutral-75);
       --danger-bg: var(--red-0);
@@ -108,10 +108,10 @@
       --status-green: var(--success);
       --status-red: var(--danger);
       --field-error-color: var(--error);
-
-      --rad: 4px;
       --accent: var(--petrol-7);
       --accent-hover: var(--petrol-8);
+
+      --rad: 4px;
       --sp-2: 8px;
       --sp-3: 12px;
       --sp-4: 16px;
@@ -119,17 +119,13 @@
       /* ── Timing tokens ── */
       --t: 60ms;
       --t-2: calc(var(--t) * 2);
-      /* 120ms */
       --t-3: calc(var(--t) * 3);
-      /* 180ms */
       --t-4: calc(var(--t) * 4);
-      /* 240ms */
       --t-5: calc(var(--t) * 5);
-      /* 300ms */
       --t-6: calc(var(--t) * 6);
-      /* 360ms */
       --t-7: calc(var(--t) * 7);
-      /* 420ms */
+      --t-8: calc(var(--t) * 8);
+      --t-9: calc(var(--t) * 9);
 
       /* ── Page entry ── */
       --voila: fadeIn var(--t-4) ease var(--t-6) backwards;
@@ -162,7 +158,7 @@
       font-size: 13px;
       line-height: 1.5;
       color: var(--neutral-20);
-      background: oklch(0.965 0.006 234);
+      background: var(--neutral-95);
       animation: var(--voila);
     }
 
@@ -352,7 +348,7 @@
       display: flex;
       gap: 2px;
       padding: var(--sp-2) var(--sp-4) 0;
-      background: oklch(0.965 0.006 234);
+      background: var(--neutral-95);
       border-bottom: 1px solid var(--border-light);
       flex-shrink: 0;
     }
@@ -4450,7 +4446,7 @@
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
       toast.className = 'toast success';
-      toast.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 6 9 17l-5-5"/></svg>' + msg;
+      toast.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>' + msg;
       container.appendChild(toast);
       setTimeout(() => { toast.classList.add('leaving'); setTimeout(() => toast.remove(), 200); }, 2500);
     }
