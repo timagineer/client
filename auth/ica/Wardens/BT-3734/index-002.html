@@ -2959,7 +2959,7 @@
       display: flex;
       align-items: center;
       flex-shrink: 0;
-      color: var(--neutral-60);
+      color: var(--neutral-55);
       padding: 0 2px;
     }
 
@@ -5928,8 +5928,7 @@
     }
 
     .balance-arrow {
-      color: hsl(38, 55%, 44%);
-      font-size: 22px;
+      color: var(--neutral-55);
       flex-shrink: 0;
       align-self: center;
     }
@@ -7193,7 +7192,10 @@
               </div>
             </div>
           </div>
-          <div class="balance-box-arrow">→</div>
+          <div class="balance-box-arrow"><svg class="balance-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg></div>
           <div class="balance-box balance-box--new">
             <div class="balance-box-block">
               <div class="balance-col-head">New balance</div>
