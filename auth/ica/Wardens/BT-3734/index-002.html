@@ -3026,6 +3026,18 @@
     }
 
 
+    /* ── Balance impact banner ── */
+    .balance-impact {
+      display: none;
+      align-items: stretch;
+      gap: 8px;
+      margin-top: 28px;
+      border-radius: 6px;
+      animation: balanceIn 180ms cubic-bezier(0.25, 0.6, 0.5, 1) forwards;
+    }
+
+    .balance-impact.visible { display: flex; }
+
     .balance-box {
       flex: 1;
       display: flex;
