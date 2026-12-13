@@ -3003,9 +3003,10 @@
 
     /* Service code context chip */
     .modal-service-chip {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1.618fr 1fr;
       align-items: center;
-      gap: var(--space-10);
+      gap: var(--space-16);
       padding: var(--space-10) var(--space-14);
       background: var(--slate-95);
       border: 1px solid var(--slate-85);
@@ -3014,7 +3015,12 @@
       margin-bottom: 13.5px;
       font-size: var(--text-13);
     }
-
+    .chip-service {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-8);
+      min-width: 0;
+    }
     .modal-service-chip-code {
       display: inline-flex;
       align-items: center;
@@ -3026,37 +3032,39 @@
       font-weight: 600;
       color: var(--slate-30);
       flex-shrink: 0;
+      margin-top: 2px;
     }
-
     .modal-service-chip-name {
-      flex: 1;
       color: var(--slate-20);
       font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.25;
       min-width: 0;
     }
-
-    .modal-service-chip-meta {
+    .chip-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+    .chip-meta-col {
       display: flex;
-      gap: var(--space-16);
-      flex-shrink: 0;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .chip-meta-label {
+      font-size: var(--text-11);
+      font-weight: 500;
+      color: var(--slate-50);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .chip-meta-val {
       font-size: var(--text-12);
-      color: var(--slate-40);
-    }
-
-    .modal-service-chip-meta strong {
+      font-weight: 600;
       color: var(--slate-20);
-      font-weight: 600;
     }
-
-    .modal-service-chip-meta .bal {
+    .chip-meta-val.bal {
       color: hsl(140, 55%, 30%);
-      font-weight: 600;
     }
-
-    /* 3-column form row */
     .modal-form-row-3 {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -4193,12 +4201,23 @@
 
       <!-- Service code context chip -->
       <div class="modal-service-chip">
-        <span class="modal-service-chip-code">90791</span>
-        <span class="modal-service-chip-name" title="Psychiatric Diagnostic Evaluation">Psychiatric Diagnostic Evaluation</span>
-        <div class="modal-service-chip-meta">
-          <span>DOS: <strong>12/18/2026</strong></span>
-          <span>Charge: <strong>$575.50</strong></span>
-          <span>Bal: <strong class="bal">$100.00</strong></span>
+        <div class="chip-service">
+          <span class="modal-service-chip-code">90791</span>
+          <span class="modal-service-chip-name">Psychiatric Diagnostic Evaluation</span>
+        </div>
+        <div class="chip-meta-grid">
+          <div class="chip-meta-col">
+            <span class="chip-meta-label">DOS</span>
+            <span class="chip-meta-val">12/18/2026</span>
+          </div>
+          <div class="chip-meta-col">
+            <span class="chip-meta-label">Charge</span>
+            <span class="chip-meta-val">$575.50</span>
+          </div>
+          <div class="chip-meta-col">
+            <span class="chip-meta-label">Balance</span>
+            <span class="chip-meta-val bal">$100.00</span>
+          </div>
         </div>
       </div>
 
