@@ -2498,7 +2498,7 @@
       z-index: 500;
       opacity: 0;
       visibility: hidden;
-      transition: opacity var(--t-3) ease, visibility var(--t-3);
+      transition: opacity var(--t-3) ease-out, visibility var(--t-3);
     }
 
     .modal-backdrop.open {
@@ -2522,13 +2522,16 @@
       flex-direction: column;
       opacity: 0;
       visibility: hidden;
-      transition: opacity var(--t-3) ease-out, transform var(--t-3) ease-out, visibility var(--t-3);
+      /* exit — faster */
+      transition: opacity var(--t-2) var(--ica-ease-out-b), transform var(--t-2) var(--ica-ease-out-b), visibility var(--t-2);
     }
 
     .modal.open {
       opacity: 1;
       visibility: visible;
       transform: translate(-50%, -50%) scale(1);
+      /* enter — slightly longer */
+      transition: opacity var(--t-4) var(--ica-ease-out-b), transform var(--t-4) var(--ica-ease-out-b), visibility var(--t-4);
     }
 
     @media (prefers-reduced-motion: reduce) {
