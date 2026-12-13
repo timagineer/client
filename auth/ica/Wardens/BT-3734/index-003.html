@@ -4246,7 +4246,7 @@
         <!-- Row 2: Date | Posted Date -->
         <div class="modal-form-row">
           <div class="modal-field">
-            <label class="modal-field-label" for="tdPaymentDate">Date</label>
+            <label class="modal-field-label" for="tdPaymentDate">Transaction date</label>
             <div class="modal-date-field">
               <input type="date" class="modal-field-input" id="tdPaymentDate" value="2025-12-19">
               <svg class="modal-date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4260,7 +4260,7 @@
           <div class="modal-field">
             <label class="modal-field-label" for="tdPostedDate">Posted Date</label>
             <div class="modal-date-field">
-              <input type="date" class="modal-field-input" id="tdPostedDate" value="2026-12-10">
+              <input type="date" class="modal-field-input" id="tdPostedDate" value="2025-12-23">
               <svg class="modal-date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M8 2v4" />
                 <path d="M16 2v4" />
@@ -4286,7 +4286,7 @@
           </div>
           <div class="modal-field">
             <label class="modal-field-label" for="tdRefNum">Reference number</label>
-            <input type="text" class="modal-field-input" id="tdRefNum" value="ERA-20261210-8847" placeholder="Reference Number">
+            <input type="text" class="modal-field-input" id="tdRefNum" value="ERA-20251223-8847" placeholder="Reference Number">
           </div>
           <div class="modal-field">
             <label class="modal-field-label" for="tdSource">Source</label>
@@ -4399,7 +4399,7 @@
       typeSelect.value = isAdj ? 'Insurance Adjustment' : 'Insurance Payment';
       document.getElementById('adjRow').style.display = isAdj ? '' : 'none';
       document.getElementById('editModalTitle').textContent = 'View Transaction';
-      document.getElementById('tdPostedDate').value = '2026-12-10';
+      document.getElementById('tdPostedDate').value = '2025-12-23';
       // initialize balance banner with default amount
       var defaultAmt = parseFloat(document.getElementById('tdAmount').value);
       document.getElementById('newIns').textContent = '$' + Math.max(0, CURRENT_BAL_INS - defaultAmt).toFixed(2);
