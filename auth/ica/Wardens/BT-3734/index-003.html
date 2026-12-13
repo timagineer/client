@@ -87,10 +87,8 @@
       --danger: var(--red-8);
       --error: var(--red-7);
       --subtle-bg: var(--neutral-90);
-      --subtle-border: var(--border-light);
+      --subtle-border: var(--neutral-75);
       --subtle-fg: var(--neutral-30);
-      --border-btn: var(--neutral-70);
-      --border-light: var(--neutral-75);
       /* ── Component tokens ── */
       --status-green: var(--success);
       --status-red: var(--danger);
@@ -98,7 +96,6 @@
       --accent: var(--petrol-7);
       --accent-hover: var(--petrol-8);
 
-      --rad: 4px;
       /* ── Spacing scale (2px grid) ── */
       --space-2: 2px;
       --space-4: 4px;
@@ -112,6 +109,7 @@
       --space-20: 20px;
       --space-24: 24px;
       --space-32: 32px;
+      --rad: var(--space-4);
       /* ── Type scale ── */
       --text-10: 10px;
       --text-11: 11px;
@@ -195,7 +193,7 @@
       justify-content: space-between;
       padding: var(--space-8) var(--space-16);
       background: var(--white);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--neutral-75);
       height: 48px;
       flex-shrink: 0;
     }
@@ -258,7 +256,7 @@
     .shell-sidebar {
       width: 80px;
       background: var(--white);
-      border-right: 1px solid var(--border-light);
+      border-right: 1px solid var(--neutral-75);
       padding: var(--space-12) var(--space-8);
       display: flex;
       flex-direction: column;
@@ -299,7 +297,7 @@
       gap: var(--space-8);
       padding: var(--space-8) var(--space-12);
       background: var(--white);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--neutral-75);
       flex-shrink: 0;
     }
 
@@ -316,7 +314,7 @@
       flex-direction: column;
       gap: var(--space-4);
       padding-right: var(--space-8);
-      border-right: 1px solid var(--border-light);
+      border-right: 1px solid var(--neutral-75);
     }
 
     .context-row {
@@ -360,7 +358,7 @@
       gap: var(--space-2);
       padding: var(--space-8) var(--space-16) 0;
       background: var(--page-bg);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--neutral-75);
       flex-shrink: 0;
     }
 
@@ -384,7 +382,7 @@
       position: relative;
       z-index: 1;
       margin-bottom: -1px;
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--neutral-75);
       border-bottom: none;
       display: flex;
       align-items: center;
@@ -419,7 +417,7 @@
       gap: var(--space-12);
       padding: var(--space-12) 0;
       background: var(--white);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--neutral-75);
     }
 
     .table-toolbar-spacer {
@@ -589,7 +587,7 @@
       font-size: var(--text-13);
       height: 32px;
       padding: 0 var(--space-12);
-      border: 1px solid var(--border-btn);
+      border: 1px solid var(--neutral-70);
       border-radius: var(--rad);
       background: var(--white);
       background-image: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.012) 100%);
@@ -635,7 +633,7 @@
 
     .btn-outline {
       background: var(--white);
-      border-color: var(--border-btn);
+      border-color: var(--neutral-70);
       color: var(--neutral-20);
       box-shadow: rgba(12, 12, 12, 0.09) 0px 1px 3px 0px;
     }
@@ -726,7 +724,7 @@
       inset: auto;
       margin: 0;
       background: var(--white);
-      border: 1px solid var(--border-btn);
+      border: 1px solid var(--neutral-70);
       border-radius: var(--rad);
       padding: var(--space-4);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
@@ -1236,7 +1234,7 @@
     }
 
     .share-method-card {
-      border: 1.5px solid var(--border-btn);
+      border: 1.5px solid var(--neutral-70);
       border-radius: 8px;
       padding: var(--space-16);
       cursor: pointer;
@@ -1505,7 +1503,7 @@
     }
 
     .contact-row {
-      border: 1.5px solid var(--border-btn);
+      border: 1.5px solid var(--neutral-70);
       border-radius: var(--rad);
       padding: 9px var(--space-12);
       margin-bottom: var(--space-6);
@@ -2379,7 +2377,7 @@
     /* ── Transactions table ── */
     .txn-table-wrap {
       margin-bottom: var(--space-12);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--neutral-75);
       border-radius: var(--rad);
       overflow: hidden;
       background: var(--white);
@@ -2393,7 +2391,7 @@
     }
 
     .txn-table thead tr {
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--neutral-75);
     }
 
     .txn-table th {
@@ -2414,7 +2412,7 @@
     }
 
     .txn-table tbody tr {
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--neutral-75);
       background: var(--white);
     }
 
@@ -2433,7 +2431,7 @@
     .txn-type {
       display: inline-block;
       padding: var(--space-2) var(--space-8);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--neutral-75);
       border-radius: 4px;
       font-size: var(--text-12);
       color: var(--neutral-30);
