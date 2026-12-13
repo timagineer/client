@@ -80,19 +80,15 @@
       --fg-success: var(--green-9);
       --bg-success: var(--green-1);
       --bd-success: var(--green-3);
-      --success: var(--green-8);
       --fg-attention: var(--amber-9);
       --bg-attention: var(--amber-0);
       --bd-attention: var(--amber-2);
       --fg-danger: var(--red-9);
       --bg-danger: var(--red-0);
       --bd-danger: var(--red-2);
+      --success: var(--green-8);
       --danger: var(--red-8);
       --error: var(--red-7);
-      /* ── Component tokens ── */
-      --status-green: var(--success);
-      --status-red: var(--danger);
-      --field-error-color: var(--error);
       --accent: var(--petrol-7);
       --accent-hover: var(--petrol-8);
       /* ── Spacing scale (2px grid) ── */
@@ -3095,16 +3091,16 @@
     /* ── Field error state (DO-18007 pattern) ── */
     .modal-field-input.error,
     .modal-field-select.error {
-      border-color: var(--field-error-color);
+      border-color: var(--error);
       /* enter speed */
       transition: border-color 180ms ease, outline-color 180ms ease;
     }
 
     .modal-field-input.error:focus {
-      outline: 3px solid var(--field-error-color);
+      outline: 3px solid var(--error);
       outline-offset: 2px;
       box-shadow: none;
-      border-color: var(--field-error-color);
+      border-color: var(--error);
     }
 
     /* Error icon injected into the amount wrapper */
@@ -3141,7 +3137,7 @@
       left: 0;
       font-size: var(--text-11);
       font-weight: 500;
-      color: var(--field-error-color);
+      color: var(--error);
       margin: 0;
       opacity: 0;
       transition: opacity 120ms ease;
