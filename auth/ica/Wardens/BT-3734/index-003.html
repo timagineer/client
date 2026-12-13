@@ -3017,19 +3017,23 @@
     .chip-service {
       flex: 1;
       display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
+      align-items: center;
+      gap: var(--space-10);
       min-width: 0;
+      overflow: hidden;
     }
-
     .modal-service-chip-code {
-      font-size: var(--text-11);
-      font-weight: 500;
-      color: var(--slate-50);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-2) var(--space-8);
+      background: var(--white);
+      border: 1px solid var(--slate-75);
+      border-radius: 4px;
+      font-size: var(--text-12);
+      font-weight: 600;
+      color: var(--slate-30);
+      flex-shrink: 0;
     }
-
     .modal-service-chip-name {
       font-size: var(--text-13);
       font-weight: 500;
@@ -3037,6 +3041,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .chip-meta-grid {
