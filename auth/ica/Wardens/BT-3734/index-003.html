@@ -3417,31 +3417,30 @@
     }
 
     .balance-impact.visible {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
     }
-
     .balance-box {
       display: flex;
-      justify-content: center;
       align-items: center;
       padding: var(--space-12) var(--space-16);
       border-radius: 6px;
     }
-
     .balance-box-block {
       display: flex;
       flex-direction: column;
       gap: var(--space-2);
     }
-
     .balance-box--current {
       background: var(--chip-scheduled-bg);
       border: 1px solid var(--chip-scheduled-border);
+      justify-content: flex-end;
     }
-
     .balance-box--new {
       background: hsl(45, 100%, 93%);
       border: 1px solid hsl(45, 65%, 78%);
+      justify-content: flex-start;
     }
 
     .balance-box--current .balance-col-head {
