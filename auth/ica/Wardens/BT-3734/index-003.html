@@ -71,6 +71,8 @@
       --red-9: oklch(43.127% 0.15628 26.83);
       /* ── Semantic aliases ── */
       --page: var(--slate-93);
+      --accent: var(--lime-6);
+      --accent-hover: var(--lime-7);
       --fg-subtle: var(--slate-30);
       --bg-subtle: var(--slate-90);
       --bd-subtle: var(--slate-75);
@@ -89,8 +91,6 @@
       --success: var(--green-8);
       --danger: var(--red-8);
       --error: var(--red-7);
-      --accent: var(--petrol-7);
-      --accent-hover: var(--petrol-8);
       /* ── Spacing scale (2px grid) ── */
       --space-2: 2px;
       --space-4: 4px;
@@ -151,6 +151,7 @@
 
     html {
       height: 100%;
+      accent-color: var(--accent);
     }
 
     body {
