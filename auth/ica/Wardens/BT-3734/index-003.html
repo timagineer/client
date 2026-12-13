@@ -3018,7 +3018,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: var(--space-4);
+      gap: var(--space-2);
       min-width: 0;
     }
 
@@ -3064,6 +3064,15 @@
 
     .chip-meta-val.bal {
       color: hsl(140, 55%, 30%);
+    }
+
+    /* right-align numeric columns (Charge, Balance) */
+    .chip-meta-grid> :nth-child(2),
+    .chip-meta-grid> :nth-child(3),
+    .chip-meta-grid> :nth-child(5),
+    .chip-meta-grid> :nth-child(6) {
+      text-align: right;
+      justify-self: end;
     }
 
     .modal-form-row-3 {
