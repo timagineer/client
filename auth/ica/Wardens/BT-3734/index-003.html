@@ -92,21 +92,7 @@
       --danger: var(--red-8);
       --error: var(--red-7);
       /* ── Component tokens ── */
-      --chip-scheduled-bg: var(--info-bg);
-      --chip-scheduled-border: var(--info-border);
-      --chip-scheduled-fg: var(--info-fg);
-      --chip-waiting-bg: var(--attention-bg);
-      --chip-waiting-border: var(--attention-border);
-      --chip-waiting-fg: var(--attention-fg);
-      --chip-insession-bg: var(--success-bg);
-      --chip-insession-border: var(--success-border);
-      --chip-insession-fg: var(--success-fg);
-      --chip-ended-bg: var(--subtle-bg);
-      --chip-ended-border: var(--subtle-border);
-      --chip-ended-fg: var(--subtle-fg);
-      --chip-absent-bg: var(--danger-bg);
-      --chip-absent-border: var(--danger-border);
-      --chip-absent-fg: var(--danger-fg);
+
       --status-green: var(--success);
       --status-red: var(--danger);
       --field-error-color: var(--error);
@@ -815,45 +801,45 @@
     }
 
     .share-not-shared {
-      background: var(--chip-ended-bg);
-      color: var(--chip-ended-fg);
-      border-color: var(--chip-ended-border);
+      background: var(--subtle-bg);
+      color: var(--subtle-fg);
+      border-color: var(--subtle-border);
     }
 
     .share-shared {
-      background: var(--chip-scheduled-bg);
-      color: var(--chip-scheduled-fg);
-      border-color: var(--chip-scheduled-border);
+      background: var(--info-bg);
+      color: var(--info-fg);
+      border-color: var(--info-border);
     }
 
     .share-to-sign {
-      background: var(--chip-waiting-bg);
-      color: var(--chip-waiting-fg);
-      border-color: var(--chip-waiting-border);
+      background: var(--attention-bg);
+      color: var(--attention-fg);
+      border-color: var(--attention-border);
     }
 
     .share-signed {
-      background: var(--chip-insession-bg);
-      color: var(--chip-insession-fg);
-      border-color: var(--chip-insession-border);
+      background: var(--success-bg);
+      color: var(--success-fg);
+      border-color: var(--success-border);
     }
 
     .share-shared-signed {
-      background: var(--chip-insession-bg);
-      color: var(--chip-insession-fg);
-      border-color: var(--chip-insession-border);
+      background: var(--success-bg);
+      color: var(--success-fg);
+      border-color: var(--success-border);
     }
 
     .share-completed {
-      background: var(--chip-insession-bg);
-      color: var(--chip-insession-fg);
-      border-color: var(--chip-insession-border);
+      background: var(--success-bg);
+      color: var(--success-fg);
+      border-color: var(--success-border);
     }
 
     .share-restricted {
-      background: var(--chip-absent-bg);
-      color: var(--chip-absent-fg);
-      border-color: var(--chip-absent-border);
+      background: var(--danger-bg);
+      color: var(--danger-fg);
+      border-color: var(--danger-border);
     }
 
     /* Search input */
@@ -1514,9 +1500,9 @@
       font-weight: 500;
       padding: 1px var(--space-6);
       border-radius: 4px;
-      background: var(--chip-ended-bg);
-      color: var(--chip-ended-fg);
-      border: 1px solid var(--chip-ended-border);
+      background: var(--subtle-bg);
+      color: var(--subtle-fg);
+      border: 1px solid var(--subtle-border);
     }
 
     .contact-row {
@@ -1649,11 +1635,11 @@
     }
 
     .sms-status.opted-in {
-      color: var(--chip-insession-fg);
+      color: var(--success-fg);
     }
 
     .sms-status.not-opted {
-      color: var(--chip-waiting-fg);
+      color: var(--attention-fg);
     }
 
     /* SMS-off: disable phone rows and hide all SMS-specific UI */
@@ -1688,7 +1674,7 @@
       align-items: center;
       gap: var(--space-4);
       font-size: var(--text-11);
-      color: var(--chip-waiting-fg);
+      color: var(--attention-fg);
       white-space: nowrap;
     }
 
@@ -1765,7 +1751,7 @@
     .contacts-refresh-note {
       display: none;
       font-size: var(--text-12);
-      color: var(--chip-insession-fg);
+      color: var(--success-fg);
       font-weight: 500;
       margin-bottom: var(--space-10);
     }
@@ -1985,7 +1971,7 @@
       gap: 3px;
       font-size: var(--text-11);
       font-weight: 500;
-      color: var(--chip-waiting-fg);
+      color: var(--attention-fg);
     }
 
     .review-non-client svg {
@@ -2049,7 +2035,7 @@
     }
 
     .share-result-hd svg {
-      color: var(--chip-insession-fg);
+      color: var(--success-fg);
       flex-shrink: 0;
     }
 
@@ -2075,7 +2061,7 @@
     }
 
     .share-result-ok {
-      color: var(--chip-insession-fg);
+      color: var(--success-fg);
       flex-shrink: 0;
     }
 
@@ -2091,7 +2077,7 @@
     }
 
     .share-success svg {
-      color: var(--chip-insession-fg);
+      color: var(--success-fg);
       margin-bottom: var(--space-20);
     }
 
@@ -3433,8 +3419,8 @@
       gap: var(--space-2);
     }
     .balance-box--current {
-      background: var(--chip-scheduled-bg);
-      border: 1px solid var(--chip-scheduled-border);
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
       width: fit-content;
       margin-left: auto;
     }
@@ -3450,7 +3436,7 @@
     }
 
     .balance-box--current .balance-col-vals {
-      color: var(--chip-scheduled-fg);
+      color: var(--info-fg);
     }
 
     .balance-box--new .balance-col-head {
