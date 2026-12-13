@@ -71,24 +71,24 @@
       --red-9: oklch(43.127% 0.15628 26.83);
       /* ── Semantic aliases ── */
       --page-bg: var(--neutral-93);
-      --info-bg: var(--blue-1);
-      --info-border: var(--blue-2);
-      --info-fg: var(--blue-9);
-      --success-bg: var(--green-1);
-      --success-border: var(--green-3);
-      --success-fg: var(--green-9);
+      --bg-info: var(--blue-1);
+      --bd-info: var(--blue-2);
+      --fg-info: var(--blue-9);
+      --bg-success: var(--green-1);
+      --bd-success: var(--green-3);
+      --fg-success: var(--green-9);
       --success: var(--green-8);
-      --attention-bg: var(--amber-0);
-      --attention-border: var(--amber-2);
-      --attention-fg: var(--amber-9);
-      --danger-bg: var(--red-0);
-      --danger-border: var(--red-2);
-      --danger-fg: var(--red-9);
+      --bg-attention: var(--amber-0);
+      --bd-attention: var(--amber-2);
+      --fg-attention: var(--amber-9);
+      --bg-danger: var(--red-0);
+      --bd-danger: var(--red-2);
+      --fg-danger: var(--red-9);
       --danger: var(--red-8);
       --error: var(--red-7);
-      --subtle-bg: var(--neutral-90);
-      --subtle-border: var(--neutral-75);
-      --subtle-fg: var(--neutral-30);
+      --bg-subtle: var(--neutral-90);
+      --bd-subtle: var(--neutral-75);
+      --fg-subtle: var(--neutral-30);
       /* ── Component tokens ── */
       --status-green: var(--success);
       --status-red: var(--danger);
@@ -798,45 +798,45 @@
     }
 
     .share-not-shared {
-      background: var(--subtle-bg);
-      color: var(--subtle-fg);
-      border-color: var(--subtle-border);
+      background: var(--bg-subtle);
+      color: var(--fg-subtle);
+      border-color: var(--bd-subtle);
     }
 
     .share-shared {
-      background: var(--info-bg);
-      color: var(--info-fg);
-      border-color: var(--info-border);
+      background: var(--bg-info);
+      color: var(--fg-info);
+      border-color: var(--bd-info);
     }
 
     .share-to-sign {
-      background: var(--attention-bg);
-      color: var(--attention-fg);
-      border-color: var(--attention-border);
+      background: var(--bg-attention);
+      color: var(--fg-attention);
+      border-color: var(--bd-attention);
     }
 
     .share-signed {
-      background: var(--success-bg);
-      color: var(--success-fg);
-      border-color: var(--success-border);
+      background: var(--bg-success);
+      color: var(--fg-success);
+      border-color: var(--bd-success);
     }
 
     .share-shared-signed {
-      background: var(--success-bg);
-      color: var(--success-fg);
-      border-color: var(--success-border);
+      background: var(--bg-success);
+      color: var(--fg-success);
+      border-color: var(--bd-success);
     }
 
     .share-completed {
-      background: var(--success-bg);
-      color: var(--success-fg);
-      border-color: var(--success-border);
+      background: var(--bg-success);
+      color: var(--fg-success);
+      border-color: var(--bd-success);
     }
 
     .share-restricted {
-      background: var(--danger-bg);
-      color: var(--danger-fg);
-      border-color: var(--danger-border);
+      background: var(--bg-danger);
+      color: var(--fg-danger);
+      border-color: var(--bd-danger);
     }
 
     /* Search input */
@@ -1497,9 +1497,9 @@
       font-weight: 500;
       padding: 1px var(--space-6);
       border-radius: 4px;
-      background: var(--subtle-bg);
-      color: var(--subtle-fg);
-      border: 1px solid var(--subtle-border);
+      background: var(--bg-subtle);
+      color: var(--fg-subtle);
+      border: 1px solid var(--bd-subtle);
     }
 
     .contact-row {
@@ -1632,11 +1632,11 @@
     }
 
     .sms-status.opted-in {
-      color: var(--success-fg);
+      color: var(--fg-success);
     }
 
     .sms-status.not-opted {
-      color: var(--attention-fg);
+      color: var(--fg-attention);
     }
 
     /* SMS-off: disable phone rows and hide all SMS-specific UI */
@@ -1671,7 +1671,7 @@
       align-items: center;
       gap: var(--space-4);
       font-size: var(--text-11);
-      color: var(--attention-fg);
+      color: var(--fg-attention);
       white-space: nowrap;
     }
 
@@ -1748,7 +1748,7 @@
     .contacts-refresh-note {
       display: none;
       font-size: var(--text-12);
-      color: var(--success-fg);
+      color: var(--fg-success);
       font-weight: 500;
       margin-bottom: var(--space-10);
     }
@@ -1968,7 +1968,7 @@
       gap: 3px;
       font-size: var(--text-11);
       font-weight: 500;
-      color: var(--attention-fg);
+      color: var(--fg-attention);
     }
 
     .review-non-client svg {
@@ -2032,7 +2032,7 @@
     }
 
     .share-result-hd svg {
-      color: var(--success-fg);
+      color: var(--fg-success);
       flex-shrink: 0;
     }
 
@@ -2058,7 +2058,7 @@
     }
 
     .share-result-ok {
-      color: var(--success-fg);
+      color: var(--fg-success);
       flex-shrink: 0;
     }
 
@@ -2074,7 +2074,7 @@
     }
 
     .share-success svg {
-      color: var(--success-fg);
+      color: var(--fg-success);
       margin-bottom: var(--space-20);
     }
 
@@ -3419,8 +3419,8 @@
     }
 
     .balance-box--current {
-      background: var(--info-bg);
-      border: 1px solid var(--info-border);
+      background: var(--bg-info);
+      border: 1px solid var(--bd-info);
       width: fit-content;
       margin-left: auto;
     }
@@ -3437,7 +3437,7 @@
     }
 
     .balance-box--current .balance-col-vals {
-      color: var(--info-fg);
+      color: var(--fg-info);
     }
 
     .balance-box--new .balance-col-head {
