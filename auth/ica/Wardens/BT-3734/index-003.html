@@ -74,25 +74,24 @@
       --info-bg: var(--blue-1);
       --info-border: var(--blue-2);
       --info-fg: var(--blue-9);
-      --attention-bg: var(--amber-0);
-      --attention-border: var(--amber-2);
-      --attention-fg: var(--amber-9);
       --success-bg: var(--green-1);
       --success-border: var(--green-3);
       --success-fg: var(--green-9);
       --success: var(--green-8);
-      --subtle-bg: var(--neutral-90);
-      --subtle-border: var(--neutral-75);
-      --subtle-fg: var(--neutral-30);
-      --border-btn: var(--neutral-70);
-      --border-light: var(--neutral-75);
+      --attention-bg: var(--amber-0);
+      --attention-border: var(--amber-2);
+      --attention-fg: var(--amber-9);
       --danger-bg: var(--red-0);
       --danger-border: var(--red-2);
       --danger-fg: var(--red-9);
       --danger: var(--red-8);
       --error: var(--red-7);
+      --subtle-bg: var(--neutral-90);
+      --subtle-border: var(--border-light);
+      --subtle-fg: var(--neutral-30);
+      --border-btn: var(--neutral-70);
+      --border-light: var(--neutral-75);
       /* ── Component tokens ── */
-
       --status-green: var(--success);
       --status-red: var(--danger);
       --field-error-color: var(--error);
@@ -3407,23 +3406,27 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: stretch;
     }
+
     .balance-box {
       display: flex;
       align-items: center;
       padding: var(--space-12) var(--space-16);
       border-radius: 6px;
     }
+
     .balance-box-block {
       display: flex;
       flex-direction: column;
       gap: var(--space-2);
     }
+
     .balance-box--current {
       background: var(--info-bg);
       border: 1px solid var(--info-border);
       width: fit-content;
       margin-left: auto;
     }
+
     .balance-box--new {
       background: hsl(45, 100%, 93%);
       border: 1px solid hsl(45, 65%, 78%);
