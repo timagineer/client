@@ -3003,8 +3003,7 @@
 
     /* Service code context chip */
     .modal-service-chip {
-      display: grid;
-      grid-template-columns: 1.618fr 1fr;
+      display: flex;
       align-items: center;
       gap: var(--space-16);
       padding: var(--space-10) var(--space-14);
@@ -3013,18 +3012,17 @@
       border-radius: 6px;
       margin-top: var(--space-6);
       margin-bottom: 13.5px;
-      font-size: var(--text-13);
     }
-
     .chip-service {
+      flex: 1;
       display: flex;
-      align-items: flex-start;
-      gap: var(--space-8);
+      flex-direction: column;
+      gap: var(--space-4);
       min-width: 0;
     }
-
     .modal-service-chip-code {
       display: inline-flex;
+      align-self: flex-start;
       align-items: center;
       padding: var(--space-2) var(--space-8);
       background: var(--white);
@@ -3033,29 +3031,24 @@
       font-size: var(--text-12);
       font-weight: 600;
       color: var(--slate-30);
-      flex-shrink: 0;
-      margin-top: 2px;
     }
-
     .modal-service-chip-name {
-      color: var(--slate-20);
+      font-size: var(--text-13);
       font-weight: 500;
-      line-height: 1.25;
-      min-width: 0;
+      color: var(--slate-20);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-
     .chip-meta-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-12);
+      grid-template-columns: repeat(3, auto);
+      grid-template-rows: auto auto;
+      column-gap: var(--space-16);
+      row-gap: var(--space-2);
+      align-items: baseline;
+      flex-shrink: 0;
     }
-
-    .chip-meta-col {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-
     .chip-meta-label {
       font-size: var(--text-11);
       font-weight: 500;
@@ -3063,17 +3056,14 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-
     .chip-meta-val {
       font-size: var(--text-12);
       font-weight: 600;
       color: var(--slate-20);
     }
-
     .chip-meta-val.bal {
       color: hsl(140, 55%, 30%);
     }
-
     .modal-form-row-3 {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -4214,19 +4204,15 @@
           <span class="modal-service-chip-code">90791</span>
           <span class="modal-service-chip-name">Psychiatric Diagnostic Evaluation</span>
         </div>
-        <div class="modal-service-chip-meta">
-          <div class="chip-meta-col">
-            <span class="chip-meta-label">DOS</span>
-            <span class="chip-meta-val">12/18/2026</span>
-          </div>
-          <div class="chip-meta-col">
-            <span class="chip-meta-label">Charge</span>
-            <span class="chip-meta-val">$575.50</span>
-          </div>
-          <div class="chip-meta-col">
-            <span class="chip-meta-label">Balance</span>
-            <span class="chip-meta-val bal">$100.00</span>
-          </div>
+        <div class="chip-meta-grid">
+          <span class="chip-meta-label">DOS</span>
+          <span class="chip-meta-label">Charge</span>
+          <span class="chip-meta-label">Balance</span>
+          <span class="chip-meta-val">12/18/2026</span>
+          <span class="chip-meta-val">$575.50</span>
+          <span class="chip-meta-val bal">$100.00</span>
+        </div>
+      </div>
         </div>
       </div>
 
