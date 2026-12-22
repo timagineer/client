@@ -265,12 +265,34 @@
     }
 
     .team input {
-      width: 18px;
-      height: 18px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #fff;
+      border: 1px solid #8b9196;
+      border-radius: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+      height: 15px;
+      width: 15px;
+      position: relative;
       margin: 0;
-      accent-color: var(--blue);
-      flex: none;
-      cursor: pointer
+    }
+    .team input:checked {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+    .team input:checked::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+      background-size: 11px 11px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    .team input:focus-visible {
+      outline: 3px solid #6bb4db;
+      outline-offset: 2px;
     }
 
     .cabs {
