@@ -3467,7 +3467,7 @@
       ['Sofia', 'Reinholt', 'Active', '10143', '58343', 's.reinholt@gmail.com', '410-512-7734', '1990-03-14', '2026-11-01', '2026-11-22', 0, 1, 'James Morningstar', 'Towson', null, '$20', '$0'],
       ['Marcus', 'Osei', 'Active', '10144', '58344', 'm.osei@outlook.com', '443-291-5522', '1985-06-08', '2026-10-25', '2026-11-15', 0, 1, 'David Crowley', 'Columbia', null, '$30', '$0'],
       ['Priya', 'Shankar', 'Active', '10145', '58345', 'p.shankar@icloud.com', '667-443-8891', '1992-11-30', '2026-11-10', '2026-11-24', 0, 1, 'Rachel Boyles', 'Timonium', null, '$25', '$0'],
-    ].map((r, ri) => { if (!r) { throw new Error("D["+ri+"] is undefined/null"); } return Object.fromEntries([...['first', 'last', 'status', 'id', 'mrn', 'email', 'phone', 'dob', 'lastAppt', 'nextAppt', 'mine', 'team', 'clinician', 'site', 'flag', 'copay', 'balance']].map((k, i) => [k, r[i]])));
+    ].map(r => Object.fromEntries([...['first', 'last', 'status', 'id', 'mrn', 'email', 'phone', 'dob', 'lastAppt', 'nextAppt', 'mine', 'team', 'clinician', 'site', 'flag', 'copay', 'balance']].map((k, i) => [k, r[i]])));
     const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>';
     const LET = [['All', ''], ['A-C', 'ABC'], ['D-F', 'DEF'], ['G-J', 'GHIJ'], ['K-M', 'KLM'], ['N-Q', 'NOPQ'], ['R-T', 'RST'], ['U-Z', 'UVWXYZ']];
     const S = { sort: 'last', dir: 1, page: 1, size: 25, q: '', status: '', own: 'assigned', letters: '', site: '' };
