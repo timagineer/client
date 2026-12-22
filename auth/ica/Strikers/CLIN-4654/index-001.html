@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Prototype: Chart Room clinical team filter v1 [CLIN-4654]</title>
+  <title>Prototype: Chart room clinical team filter v1 [CLIN-4654]</title>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -150,7 +150,7 @@
       min-height: 77px;
       padding: 14px 34px 14px 24px;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px 28px
@@ -279,10 +279,12 @@
       position: relative;
       margin: 0;
     }
+
     .team input:checked {
-      background: var(--blue);
-      border-color: var(--blue);
+      background: var(--lime);
+      border-color: var(--lime);
     }
+
     .team input:checked::after {
       content: "";
       position: absolute;
@@ -292,6 +294,7 @@
       background-repeat: no-repeat;
       background-position: center;
     }
+
     .team input:focus-visible {
       outline: 3px solid #6bb4db;
       outline-offset: 2px;
