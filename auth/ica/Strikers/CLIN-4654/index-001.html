@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prototype: Chart Room clinical team filter v1 [CLIN-4654]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: light;
+      --navy: #134b66;
+      --blue: #1a6a94;
+      --ink: #1f2d3a;
+      --line: #d5d9dd;
+      --pale: #f8f9fb;
+      --green: #2fb412
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 15px/1.4 Lato, "Segoe UI", Arial, sans-serif
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 3px solid #6bb4db;
+      outline-offset: 2px
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%)
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    .top {
+      height: 81px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      padding: 0 24px 0 11px;
+      gap: 34px
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--navy)
+    }
+
+    .logo b {
+      color: #5a9e2f
+    }
+
+    .logo small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: #5b6670;
+      text-align: right;
+      margin-top: 3px
+    }
+
+    h1 {
+      font-size: 25px;
+      font-weight: 900;
+      margin: 0;
+      color: #000
+    }
+
+    .user {
+      margin-left: auto;
+      font-weight: 700;
+      font-size: 16px
+    }
+
+    .shell {
+      display: flex;
+      min-height: calc(100vh - 81px)
+    }
+
+    .nav {
+      width: 101px;
+      flex: none;
+      border-right: 1px solid var(--line);
+      box-shadow: 2px 0 4px #0002;
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px
+    }
+
+    .nav div {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #10293a
+    }
+
+    .nav svg {
+      display: block;
+      margin: 0 auto 9px;
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: #444;
+      stroke-width: 1.6
+    }
+
+    .nav .on svg {
+      stroke: #5fae12;
+      fill: #d8f2b4
+    }
+
+    main {
+      flex: 1;
+      min-width: 0
+    }
+
+    .bar {
+      background: var(--pale);
+      border-bottom: 1px solid var(--line);
+      min-height: 77px;
+      padding: 14px 34px 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 28px
+    }
+
+    .bar h2 {
+      font-weight: 400;
+      font-size: 25px;
+      margin: 0 0 0 157px
+    }
+
+    .site {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-weight: 700;
+      font-size: 16px;
+      flex: 0 1 624px
+    }
+
+    .site select {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border: 1px solid #000;
+      background: #fff;
+      padding: 0 8px;
+      font-weight: 700
+    }
+
+    .show {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 700
+    }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--blue);
+      border-radius: 3px;
+      overflow: hidden;
+      background: #fff
+    }
+
+    .seg button {
+      border: 0;
+      background: none;
+      height: 33px;
+      padding: 0 10px;
+      min-width: 111px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy)
+    }
+
+    .seg button[aria-pressed=true] {
+      background: var(--blue);
+      color: #fff;
+      text-decoration: underline
+    }
+
+    .seg button:focus-visible {
+      outline-offset: -4px
+    }
+
+    .work {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px 129px;
+      padding: 32px 24px 40px 144px
+    }
+
+    .find {
+      width: 315px;
+      flex: none
+    }
+
+    .cabs,
+    .status {
+      max-width: 315px
+    }
+
+    .find>p {
+      margin: 0 0 11px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px
+    }
+
+    .pick {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 6px
+    }
+
+    .pick .seg {
+      flex: none
+    }
+
+    .team {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      gap: 9px;
+      font-size: 14px;
+      line-height: 1.3;
+      min-height: 32px;
+      margin: 0 0 12px 0;
+      cursor: pointer;
+    }
+
+    .team input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--blue);
+      flex: none;
+      cursor: pointer
+    }
+
+    .cabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px
+    }
+
+    .cab {
+      border: 1px solid #858b90;
+      background: #e3e6e8;
+      padding: 5px
+    }
+
+    .cab button {
+      display: block;
+      width: 100%;
+      height: 90px;
+      border: 1px solid #3e454a;
+      border-radius: 4px;
+      background: #dfe2e4
+    }
+
+    .cab button:hover {
+      background: #d3d8db
+    }
+
+    .cab span {
+      display: inline-block;
+      background: #fff;
+      border: 3px solid #a9b8a2;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 1px 9px
+    }
+
+    .cab button::after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 5px;
+      border: 2px solid #3e454a;
+      margin: 10px auto 0
+    }
+
+    .cab button[aria-pressed=true] {
+      background: #cfe3ed
+    }
+
+    .cab button[aria-pressed=true] span {
+      border-color: var(--blue)
+    }
+
+    .status {
+      display: block;
+      margin-top: 45px;
+      font-size: 14px
+    }
+
+    .status select {
+      display: block;
+      width: 100%;
+      height: 32px;
+      border: 1px solid #8b9196;
+      border-radius: 7px;
+      background: #fff;
+      padding: 0 6px;
+      margin-top: 2px
+    }
+
+    .list {
+      flex: 0 1 634px;
+      min-width: 0
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: 125px 1fr 32px;
+      gap: 5px;
+      margin-bottom: 7px
+    }
+
+    .tools button {
+      background: var(--navy);
+      color: #fff;
+      border: 0;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 14px
+    }
+
+    .stack {
+      display: grid;
+      gap: 2px
+    }
+
+    .stack button {
+      height: 35px
+    }
+
+    .tools input {
+      height: 72px;
+      width: 100%;
+      min-width: 0;
+      border: 2px solid #111;
+      padding: 0 12px;
+      text-align: center
+    }
+
+    .tools svg {
+      width: 18px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 3;
+      display: block;
+      margin: auto
+    }
+
+    .scroll {
+      overflow-x: auto;
+      border: 1px solid var(--line)
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 500px;
+      table-layout: fixed
+    }
+
+    th,
+    td {
+      text-align: left;
+      height: 36px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px
+    }
+
+    th {
+      background: var(--pale);
+      font-weight: 700
+    }
+
+    td {
+      letter-spacing: .4px
+    }
+
+    tr:last-child td {
+      border-bottom: 0
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 5px
+    }
+
+    .off {
+      background: #8b9196
+    }
+
+    .empty {
+      margin: 0;
+      padding: 28px 16px;
+      text-align: center
+    }
+
+    @media(max-width:1500px) {
+      .bar h2 {
+        margin-left: 0
+      }
+
+      .work {
+        padding-left: 32px;
+        gap: 32px 60px
+      }
+    }
+
+    @media(max-width:700px) {
+      .nav {
+        display: none
+      }
+
+      .work {
+        padding: 24px 16px
+      }
+
+      .bar {
+        padding: 14px 16px
+      }
+
+      .site,
+      .list {
+        flex-basis: 100%
+      }
+
+      .find {
+        width: 100%;
+        max-width: 315px;
+        margin: 0 auto
+      }
+
+      .show {
+        flex-wrap: wrap
+      }
+
+      .top {
+        gap: 16px
+      }
+
+      h1 {
+        font-size: 18px
+      }
+
+      .user {
+        font-size: 14px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="logo">ICA<b>Notes</b><small>Behavioral Health EHR</small></div>
+    <h1>CHART ROOM</h1>
+    <div class="user">John Smith</div>
+  </header>
+  <div class="shell">
+    <nav class="nav" aria-label="Main">
+      <div><svg viewBox="0 0 32 32">
+          <rect x="4" y="4" width="10" height="8" rx="2" />
+          <rect x="18" y="4" width="10" height="12" rx="2" />
+          <rect x="4" y="16" width="10" height="12" rx="2" />
+          <rect x="18" y="20" width="10" height="8" rx="2" />
+        </svg>DASHBOARD</div>
+      <div class="on" aria-current="page"><svg viewBox="0 0 32 32">
+          <path d="M2 2h13v28H2zM17 2h13v28H17zM2 11h13M2 20h13M17 11h13M17 20h13M6 6h5M6 15h5M6 25h5M21 6h5M21 15h5M21 25h5" />
+        </svg>CHART ROOM</div>
+      <div><svg viewBox="0 0 32 32">
+          <path d="M2 4h28v25H2zM2 11h28M8 17h3M15 17h3M22 17h3M8 23h3M15 23h3M22 23h3" />
+        </svg>CALENDAR</div>
+      <div><svg viewBox="0 0 32 32">
+          <path d="M18 29H2V4h28v11M2 11h28M8 17h3M15 17h3M8 23h3M26 17l-5 7h7l-5 7" />
+        </svg>QUICK<br>CALENDAR</div>
+      <div><svg viewBox="0 0 32 32">
+          <path d="M10 4h20v14h-4v5l-5-5H10zM10 11H2v13h4v5l5-5h9v-6" />
+        </svg>SUPPORT</div>
+      <div><svg viewBox="0 0 32 32">
+          <g style="fill:#333;stroke:none">
+            <circle cx="6" cy="16" r="3" />
+            <circle cx="16" cy="16" r="3" />
+            <circle cx="26" cy="16" r="3" />
+          </g>
+        </svg>MORE</div>
+      <div><svg viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="9" />
+          <circle cx="16" cy="16" r="4" />
+          <path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l4 4M22 22l4 4M26 6l-4 4M10 22l-4 4" />
+        </svg>SETTINGS</div>
+    </nav>
+    <main>
+      <section class="bar">
+        <h2>Welcome, John Smith</h2>
+        <label class="site">Working at <select>
+            <option>ICA Health</option>
+          </select></label>
+        <div class="show"><span>Show Charts:</span>
+          <div class="seg" role="group" aria-label="Show charts" id="sites">
+            <button aria-pressed="true">All Sites</button>
+            <button aria-pressed="false">Working at Site Only</button>
+          </div>
+        </div>
+      </section>
+      <section class="work">
+        <div class="find">
+          <p>Find a Chart:</p>
+          <div class="pick">
+            <div class="seg" role="group" aria-label="Find a chart" id="scope">
+              <button data-v="all" aria-pressed="false">All</button>
+              <button data-v="mine" aria-pressed="true">Assigned to Me</button>
+            </div>
+          </div>
+          <!-- Shown only when Assigned to Me is active. Checked = include team charts. -->
+          <label class="team" id="teamRow">
+            <input type="checkbox" id="team" checked autocomplete="off">
+            <span>Include clinical team charts</span>
+          </label>
+          <div class="cabs" id="cabs"></div>
+          <label class="status">Chart status
+            <select id="status">
+              <option>Active</option>
+              <option>Inactive</option>
+            </select>
+          </label>
+        </div>
+        <div class="list">
+          <div class="tools">
+            <div class="stack"><button>Last Chart</button><button>+ New Chart</button></div>
+            <input id="q" type="search" aria-label="Search charts" placeholder="Search by name or DOB (mm/dd/yyyy)">
+            <button aria-label="Search" id="go"><svg viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6" />
+                <path d="M15 15l6 6" />
+              </svg></button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Legal First Name</th>
+                  <th>Legal Last Name</th>
+                  <th>DOB</th>
+                  <th>Chart Status</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <p class="empty" id="empty" hidden></p>
+          </div>
+          <div class="sr" role="status" id="live"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const D = '01/01/1981';
+    const clients = [
+      ['Kate', 'Box', D, 'principal'], ['Test', 'Client', '06/01/1980', 'team'], ['John', 'Doe', D, 'principal'],
+      ['Jackie', 'Farera', D, 'team'], ['Patrick', 'Gomes', D, 'team'], ['Chris', 'Jonas', D, 'principal'],
+      ['Jack', 'Lewis', D, 'team'], ['George', 'Miller', D, 'team'], ['John', 'Porter', D, 'principal'],
+      ['Clive', 'Sobers', D, 'team'], ['Jack', 'Warner', D, 'team'], ['Chris', 'Warner', D, 'team'],
+      ['Katie', 'Warner', D, 'principal'], ['Jack', 'William', D, 'team'],
+      ['Maria', 'Adams', D, 'none'], ['Owen', 'Hughes', D, 'none'], ['Priya', 'Nair', D, 'none'], ['Ella', 'Turner', D, 'none'],
+      ['Sam', 'Reed', D, 'principal', 'Inactive'], ['Nina', 'Clark', D, 'team', 'Inactive']
+    ].map(([first, last, dob, role, status = 'Active']) => ({ first, last, dob, role, status }))
+      .sort((a, b) => a.last.localeCompare(b.last));
+
+    const $ = id => document.getElementById(id);
+    let scope = 'mine', drawer = 'All Charts';
+
+    $('cabs').innerHTML = [['A-C', 'D-F', 'G-J', 'K-M'], ['N-Q', 'R-T', 'U-Z', 'All Charts']]
+      .map(c => '<div class="cab">' + c.map(d =>
+        `<button data-d="${d}" aria-pressed="${d === drawer}"><span>${d}</span></button>`
+      ).join('') + '</div>').join('');
+
+    function render() {
+      const q = $('q').value.trim().toLowerCase();
+      const includeTeam = scope === 'mine' ? $('team').checked : false;
+      // Keep row visible always (prevents CLS), disable when All is selected
+      $('team').disabled = scope !== 'mine';
+      $('teamRow').style.opacity = scope === 'mine' ? '1' : '0.35';
+      $('teamRow').style.pointerEvents = scope === 'mine' ? '' : 'none';
+
+      const out = clients.filter(c => {
+        if (scope === 'mine') {
+          if (c.role === 'none') return false;
+          if (c.role === 'team' && !includeTeam) return false;
+        }
+        if (c.status !== $('status').value) return false;
+        if (drawer !== 'All Charts' && (c.last[0] < drawer[0] || c.last[0] > drawer[2])) return false;
+        return !q || `${c.first} ${c.last} ${c.dob}`.toLowerCase().includes(q);
+      });
+
+      $('rows').innerHTML = out.map(c =>
+        `<tr><td>${c.first}</td><td>${c.last}</td><td>${c.dob}</td><td><i class="dot ${c.status === 'Active' ? '' : 'off'}"></i>${c.status}</td></tr>`
+      ).join('');
+      $('empty').hidden = out.length > 0;
+      $('empty').textContent = out.length === 0
+        ? (scope === 'mine' && !includeTeam
+          ? 'No charts match. Try including clinical team charts, or change your filters.'
+          : 'No charts match. Try another drawer, status or search.')
+        : '';
+      $('live').textContent = out.length + ' charts shown';
+    }
+
+    function press(group, b) {
+      group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    }
+
+    $('scope').onclick = e => {
+      const b = e.target.closest('button');
+      if (b) { press($('scope'), b); scope = b.dataset.v; render(); }
+    };
+    $('sites').onclick = e => {
+      const b = e.target.closest('button');
+      if (b) press($('sites'), b);
+    };
+    $('cabs').onclick = e => {
+      const b = e.target.closest('button');
+      if (b) { press($('cabs'), b); drawer = b.dataset.d; render(); }
+    };
+    $('team').onchange = $('status').onchange = $('q').oninput = $('go').onclick = render;
+    render();
+  </script>
+</body>
+
+</html>
