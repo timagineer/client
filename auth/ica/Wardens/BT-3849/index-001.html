@@ -3483,9 +3483,23 @@
       margin-bottom: var(--space-20);
       color: var(--fg-info);
     }
-    .writeoff-banner svg { flex-shrink: 0; margin-top: 2px; }
-    .writeoff-banner-label { font-size: var(--text-12); margin-bottom: var(--space-2); }
-    .writeoff-banner-amount { font-size: 28px; font-weight: 700; line-height: 1.1; }
+
+    .writeoff-banner svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .writeoff-banner-label {
+      font-size: var(--text-12);
+      margin-bottom: var(--space-2);
+    }
+
+    .writeoff-banner-amount {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
     .writeoff-type {
       border: none;
       padding: 0;
@@ -3494,11 +3508,13 @@
       flex-direction: column;
       gap: 0;
     }
+
     .writeoff-type legend {
       float: left;
       width: 100%;
       margin-bottom: var(--space-8);
     }
+
     .writeoff-option {
       display: flex;
       align-items: flex-start;
@@ -3510,10 +3526,12 @@
       margin-bottom: var(--space-6);
       transition: background var(--t-2) ease, border-color var(--t-2) ease;
     }
+
     .writeoff-option:has(input:checked) {
       background: var(--bg-info);
       border-color: var(--bd-info);
     }
+
     .writeoff-option input[type="radio"] {
       -webkit-appearance: none;
       appearance: none;
@@ -3527,9 +3545,11 @@
       cursor: pointer;
       transition: border-color var(--t-2) ease;
     }
+
     .writeoff-option input[type="radio"]:checked {
       border-color: var(--fg-info);
     }
+
     .writeoff-option input[type="radio"]:checked::before {
       content: "";
       display: block;
@@ -3538,30 +3558,43 @@
       border-radius: 50%;
       background: var(--fg-info);
       position: absolute;
-      top: 50%; left: 50%;
+      top: 50%;
+      left: 50%;
       transform: translate(-50%, -50%);
     }
+
     .writeoff-option-body {
       display: flex;
       flex-direction: column;
       gap: var(--space-2);
       flex: 1;
     }
-    .writeoff-option-title { font-weight: 600; font-size: var(--text-13); }
-    .writeoff-option-desc  { font-size: var(--text-12); color: var(--slate-40); }
+
+    .writeoff-option-title {
+      font-weight: 600;
+      font-size: var(--text-13);
+    }
+
+    .writeoff-option-desc {
+      font-size: var(--text-12);
+      color: var(--slate-40);
+    }
+
     .writeoff-ins-row {
       display: flex;
       flex-direction: column;
       gap: var(--space-4);
       margin-top: var(--space-10);
     }
-    .writeoff-ins-row.hidden { display: none; }
-    .writeoff-hint {
-      font-size: var(--text-11);
-      color: var(--slate-40);
-      margin-top: var(--space-2);
+
+    .writeoff-ins-row.hidden {
+      display: none;
     }
-    .req { color: var(--error); margin-left: 2px; }
+
+    .req {
+      color: var(--error);
+      margin-left: 2px;
+    }
   </style>
   <!-- <link rel="stylesheet" href="color.css"> -->
 
@@ -4293,8 +4326,8 @@
       <!-- Service chip -->
       <div class="modal-service-chip">
         <div class="chip-service">
-          <span class="modal-service-chip-code">90832</span>
-          <span class="modal-service-chip-name">Psychotherapy, 30 min</span>
+          <span class="modal-service-chip-code">90837</span>
+          <span class="modal-service-chip-name">Psychotherapy, 60 min with patient and/or family member</span>
         </div>
         <div class="chip-meta-grid">
           <span class="chip-meta-label">DOS</span>
@@ -4302,7 +4335,7 @@
           <span class="chip-meta-label">Balance</span>
           <span class="chip-meta-val">12/18/2026</span>
           <span class="chip-meta-val">$575.50</span>
-          <span class="chip-meta-val bal">$100.00</span>
+          <span class="chip-meta-val bal" id="chipBalance">$100.00</span>
         </div>
       </div>
 
@@ -4313,23 +4346,21 @@
           <legend class="modal-field-label">Write off as</legend>
 
           <label class="writeoff-option" id="optInsurance">
-            <input type="radio" name="writeoffType" value="insurance" checked
-                   onchange="handleTypeChange(this.value)">
+            <input type="radio" name="writeoffType" value="insurance" checked onchange="handleTypeChange(this.value)">
             <div class="writeoff-option-body">
               <span class="writeoff-option-title">Insurance adjustment</span>
               <div class="writeoff-ins-row" id="insuranceRow">
                 <label class="modal-field-label" for="woInsurance">Insurance</label>
                 <select class="modal-field-select" id="woInsurance">
-                  <option value="extra-healthy-primary">Extra Healthy Insurance (Primary) — MEM-984726105</option>
-                  <option value="blue-cross-secondary">Blue Cross (Secondary) — MEM-112837645</option>
+                  <option value="bcbs-primary">Blue Cross Blue Shield (Primary) — ZGP304857291</option>
+                  <option value="aetna-secondary">Aetna (Secondary) — W671093482</option>
                 </select>
               </div>
             </div>
           </label>
 
           <label class="writeoff-option" id="optClient">
-            <input type="radio" name="writeoffType" value="client"
-                   onchange="handleTypeChange(this.value)">
+            <input type="radio" name="writeoffType" value="client" onchange="handleTypeChange(this.value)">
             <div class="writeoff-option-body">
               <span class="writeoff-option-title">Client adjustment</span>
             </div>
@@ -4342,100 +4373,99 @@
           <div class="modal-field">
             <label class="modal-field-label" for="woAmount">Write-off amount <span class="req" aria-hidden="true">*</span></label>
             <div class="modal-field-amount">
-              <input type="number" class="modal-field-input" id="woAmount"
-                     value="100.00" step="0.01" min="0.01"
-                     oninput="updateAmountHint(this.value)"
-                     aria-describedby="woAmountHint woAmountError">
+              <input type="number" class="modal-field-input" id="woAmount" value="100.00" step="0.01" min="0.01" oninput="updateChipBalance(this.value)" aria-describedby="woAmountError">
               <p class="modal-field-error" id="woAmountError" aria-live="polite"></p>
             </div>
-            <span class="writeoff-hint" id="woAmountHint">/ $100.00</span>
           </div>
-        </div>
 
-      </div><!-- /modal-form -->
+        </div><!-- /modal-form -->
 
-    </div><!-- /modal-body -->
-    <div class="modal-footer">
-      <button class="btn" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-primary" id="saveBtn" onclick="saveModal()">Write off</button>
+      </div><!-- /modal-body -->
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" id="saveBtn" onclick="saveModal()">Write off</button>
+      </div>
     </div>
-  </div>
 
-  <div class="toast-container" id="toastContainer"></div>
+    <div class="toast-container" id="toastContainer"></div>
 
-  <script>
-    const modalBackdrop = document.getElementById('modalBackdrop');
-    const editModal    = document.getElementById('editModal');
+    <script>
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const editModal = document.getElementById('editModal');
 
-    function openWriteoffModal() {
-      document.getElementById('woAmount').value = '100.00';
-      document.querySelectorAll('[name="writeoffType"]').forEach(r => r.checked = r.value === 'insurance');
-      document.getElementById('insuranceRow').classList.remove('hidden');
-      document.getElementById('woAmountError').textContent = '';
-      modalBackdrop.classList.add('open');
-      editModal.classList.add('open');
-      setTimeout(() => document.querySelector('[name="writeoffType"]:checked')?.focus(), 240);
-    }
-
-    function closeModal() {
-      modalBackdrop.classList.remove('open');
-      editModal.classList.remove('open');
-    }
-
-    function updateAmountHint(val) {
-      const hint = document.getElementById('woAmountHint');
-      const max = 100.00;
-      const amt = parseFloat(val);
-      if (!isNaN(amt) && amt > 0 && amt < max) {
-        hint.textContent = '/ $' + max.toFixed(2);
-        hint.style.color = 'var(--slate-30)';
-      } else {
-        hint.textContent = '/ $' + max.toFixed(2);
-        hint.style.color = '';
+      function openWriteoffModal() {
+        const balance = 100.00;
+        document.getElementById('woAmount').value = balance.toFixed(2);
+        document.getElementById('chipBalance').textContent = '$' + balance.toFixed(2);
+        document.querySelectorAll('[name="writeoffType"]').forEach(r => r.checked = r.value === 'insurance');
+        document.getElementById('insuranceRow').classList.remove('hidden');
+        document.getElementById('woAmountError').textContent = '';
+        modalBackdrop.classList.add('open');
+        editModal.classList.add('open');
+        setTimeout(() => document.querySelector('[name="writeoffType"]:checked')?.focus(), 240);
       }
-    }
 
-    function handleTypeChange(val) {
-      const insRow = document.getElementById('insuranceRow');
-      const insSelect = document.getElementById('woInsurance');
-      if (val === 'insurance') {
-        insRow.classList.remove('hidden');
-        insSelect.disabled = false;
-      } else {
-        insRow.classList.add('hidden');
-        insSelect.disabled = true;
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+        editModal.classList.remove('open');
       }
-    }
 
-    function saveModal() {
-      const amt = parseFloat(document.getElementById('woAmount').value);
-      const err = document.getElementById('woAmountError');
-      if (!amt || amt <= 0) {
-        err.textContent = 'Enter a valid write-off amount.';
-        document.getElementById('woAmount').focus();
-        return;
+      function updateChipBalance(val) {
+        const balance = document.getElementById('chipBalance');
+        const err = document.getElementById('woAmountError');
+        const max = 100.00;
+        const amt = parseFloat(val);
+        if (!isNaN(amt) && amt > max) {
+          err.textContent = 'Amount cannot exceed remaining balance.';
+          balance.textContent = '$0.00';
+        } else {
+          err.textContent = '';
+          const remaining = isNaN(amt) || amt <= 0 ? max : Math.max(0, max - amt);
+          balance.textContent = '$' + remaining.toFixed(2);
+        }
       }
-      if (amt > 100) {
-        err.textContent = 'Amount cannot exceed the remaining balance of $100.00.';
-        document.getElementById('woAmount').focus();
-        return;
+
+      function handleTypeChange(val) {
+        const insRow = document.getElementById('insuranceRow');
+        const insSelect = document.getElementById('woInsurance');
+        if (val === 'insurance') {
+          insRow.classList.remove('hidden');
+          insSelect.disabled = false;
+        } else {
+          insRow.classList.add('hidden');
+          insSelect.disabled = true;
+        }
       }
-      err.textContent = '';
-      closeModal();
-      showToast('Write-off of $' + amt.toFixed(2) + ' saved successfully.');
-    }
 
-    function showToast(msg) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'toast success';
-      toast.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>' + msg;
-      container.appendChild(toast);
-      setTimeout(() => { toast.classList.add('leaving'); setTimeout(() => toast.remove(), 200); }, 2500);
-    }
+      function saveModal() {
+        const amt = parseFloat(document.getElementById('woAmount').value);
+        const err = document.getElementById('woAmountError');
+        if (!amt || amt <= 0) {
+          err.textContent = 'Enter a valid write-off amount.';
+          document.getElementById('woAmount').focus();
+          return;
+        }
+        if (amt > 100) {
+          err.textContent = 'Amount cannot exceed remaining balance.';
+          document.getElementById('woAmount').focus();
+          return;
+        }
+        err.textContent = '';
+        closeModal();
+        showToast('Write-off of $' + amt.toFixed(2) + ' saved successfully.');
+      }
 
-    modalBackdrop.addEventListener('click', closeModal);
-  </script>
+      function showToast(msg) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast success';
+        toast.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>' + msg;
+        container.appendChild(toast);
+        setTimeout(() => { toast.classList.add('leaving'); setTimeout(() => toast.remove(), 200); }, 2500);
+      }
+
+      modalBackdrop.addEventListener('click', closeModal);
+    </script>
 </body>
 
 </html>
