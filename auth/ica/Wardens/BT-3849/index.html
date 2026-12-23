@@ -2660,6 +2660,7 @@
       font-size: var(--text-12);
       font-weight: 500;
       color: var(--slate-40);
+      margin: 0;
     }
 
     .modal-field-input,
@@ -3512,10 +3513,7 @@
       gap: 5px;
     }
 
-    .writeoff-type legend {
-      float: left;
-      width: 100%;
-    }
+
 
     .writeoff-option {
       display: flex;
@@ -4254,8 +4252,8 @@
       <!-- Write-off type -->
       <div class="modal-form">
 
-        <fieldset class="writeoff-type" id="writeoffType">
-          <legend class="modal-field-label">Write off as</legend>
+        <div class="writeoff-type" id="writeoffType" role="group" aria-labelledby="writeoffTypeLabel">
+          <p class="modal-field-label" id="writeoffTypeLabel">Write off as</p>
 
           <label class="writeoff-option" id="optInsurance">
             <input type="radio" name="writeoffType" value="insurance" checked onchange="handleTypeChange(this.value)">
@@ -4271,7 +4269,7 @@
             <span class="writeoff-option-title">Client adjustment</span>
           </label>
 
-        </fieldset>
+        </div><!-- /writeoff-type -->
 
         <!-- Write-off amount -->
         <div class="modal-form-row">
