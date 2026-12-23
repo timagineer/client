@@ -4306,15 +4306,6 @@
         </div>
       </div>
 
-      <!-- Balance info banner -->
-      <div class="writeoff-banner">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-        <div>
-          <div class="writeoff-banner-label">Remaining balance for this claim</div>
-          <div class="writeoff-banner-amount" id="remainingBalance">$100.00</div>
-        </div>
-      </div>
-
       <!-- Write-off type -->
       <div class="modal-form">
 
@@ -4395,13 +4386,14 @@
       const hint = document.getElementById('woAmountHint');
       const max = 100.00;
       const amt = parseFloat(val);
-      if (isNaN(amt) || amt <= 0) {
+      if (!isNaN(amt) && amt > 0 && amt < max) {
         hint.textContent = '/ $' + max.toFixed(2);
-      } else if (amt >= max) {
-        hint.textContent = '/ $' + max.toFixed(2);
+        hint.style.color = 'var(--slate-30)';
       } else {
         hint.textContent = '/ $' + max.toFixed(2);
+        hint.style.color = '';
       }
+    }
     }
 
     function handleTypeChange(val) {
