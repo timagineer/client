@@ -2721,10 +2721,12 @@
 
     .modal-field-amount {
       position: relative;
+      width: 160px;
     }
 
     .modal-field-amount .modal-field-input {
       padding-left: var(--space-20);
+      width: 100%;
     }
 
     .modal-field-amount::before {
@@ -3157,6 +3159,7 @@
       color: var(--error);
       margin: 0;
       opacity: 0;
+      white-space: nowrap;
       transition: opacity 120ms ease;
       line-height: 1.4;
       letter-spacing: 0.01em;
@@ -3506,24 +3509,23 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 0;
+      gap: 5px;
     }
 
     .writeoff-type legend {
       float: left;
       width: 100%;
-      margin-bottom: var(--space-8);
     }
 
     .writeoff-option {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: var(--space-10);
       padding: var(--space-12) var(--space-14);
       border: 1px solid var(--slate-85);
       border-radius: 6px;
       cursor: pointer;
-      margin-bottom: var(--space-6);
+      min-height: 60px;
       transition: background var(--t-2) ease, border-color var(--t-2) ease;
     }
 
@@ -3534,12 +3536,13 @@
     .writeoff-option input[type="radio"] {
       -webkit-appearance: none;
       appearance: none;
+      display: block;
+      margin: 0;
       width: 18px;
       height: 18px;
       border: 2px solid var(--slate-55);
       border-radius: 50%;
       flex-shrink: 0;
-      margin-top: 2px;
       position: relative;
       cursor: pointer;
       transition: border-color var(--t-2) ease;
@@ -3562,32 +3565,39 @@
       transform: translate(-50%, -50%);
     }
 
-    .writeoff-option-body {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-      flex: 1;
-    }
-
     .writeoff-option-title {
       font-weight: 600;
       font-size: var(--text-13);
     }
 
-    .writeoff-option-desc {
-      font-size: var(--text-12);
-      color: var(--slate-40);
+    .writeoff-ins-select {
+      flex: 1;
+      font-size: var(--text-13);
+      font-family: inherit;
+      padding: 9px 36px 9px var(--space-10);
+      border: 1px solid var(--slate-70);
+      border-radius: 4px;
+      background: var(--white) url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+      appearance: none;
+      -webkit-appearance: none;
+      color: var(--slate-20);
+      cursor: pointer;
+      transition: border-color 120ms ease, opacity 120ms ease;
     }
 
-    .writeoff-ins-row {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      margin-top: var(--space-10);
+    .writeoff-ins-select:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
-    .writeoff-ins-row.hidden {
-      display: none;
+    .writeoff-ins-select:hover:not(:disabled) {
+      border-color: var(--slate-55);
+    }
+
+    .writeoff-ins-select:focus {
+      outline: 3px solid var(--petrol-6);
+      outline-offset: 2px;
+      border-color: var(--slate-70);
     }
 
     .req {
@@ -4346,22 +4356,16 @@
 
           <label class="writeoff-option" id="optInsurance">
             <input type="radio" name="writeoffType" value="insurance" checked onchange="handleTypeChange(this.value)">
-            <div class="writeoff-option-body">
-              <span class="writeoff-option-title">Insurance adjustment</span>
-              <div class="writeoff-ins-row" id="insuranceRow">
-                <select class="modal-field-select" id="woInsurance" aria-label="Insurance">
-                  <option value="bcbs-primary">Blue Cross Blue Shield (Primary) — ZGP304857291</option>
-                  <option value="aetna-secondary">Aetna (Secondary) — W671093482</option>
-                </select>
-              </div>
-            </div>
+            <span class="writeoff-option-title">Insurance adjustment</span>
+            <select class="writeoff-ins-select" id="woInsurance" aria-label="Insurance">
+              <option value="bcbs-primary">Blue Cross Blue Shield (Primary) — ZGP304857291</option>
+              <option value="aetna-secondary">Aetna (Secondary) — W671093482</option>
+            </select>
           </label>
 
           <label class="writeoff-option" id="optClient">
             <input type="radio" name="writeoffType" value="client" onchange="handleTypeChange(this.value)">
-            <div class="writeoff-option-body">
-              <span class="writeoff-option-title">Client adjustment</span>
-            </div>
+            <span class="writeoff-option-title">Client adjustment</span>
           </label>
 
         </fieldset>
@@ -4420,7 +4424,7 @@
       const max = 100.00;
       const amt = parseFloat(val);
       if (!isNaN(amt) && amt > max) {
-        err.textContent = 'Amount cannot exceed remaining balance.';
+        err.textContent = 'Amount cannot exceed remaining balance';
         input.classList.add('error');
         input.setAttribute('aria-invalid', 'true');
         balance.textContent = '$0.00';
