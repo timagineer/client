@@ -3604,6 +3604,251 @@
       color: var(--error);
       margin-left: 2px;
     }
+
+    /* ── ERA sub-tabs ── */
+    .era-sub-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--slate-85);
+      margin-bottom: var(--space-16);
+    }
+
+    .era-sub-tab {
+      padding: var(--space-8) var(--space-14);
+      font-size: var(--text-13);
+      color: var(--slate-40);
+      cursor: default;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+    }
+
+    .era-sub-tab.active {
+      color: var(--petrol-8);
+      border-bottom-color: var(--petrol-8);
+      font-weight: 600;
+    }
+
+    /* ── ERA toolbar ── */
+    .era-toolbar {
+      margin-bottom: var(--space-14);
+      display: flex;
+      align-items: center;
+    }
+
+    /* ── ERA table ── */
+    .era-table {
+      border: 1px solid var(--slate-80);
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: var(--text-12);
+      color: var(--slate-20);
+    }
+
+    .era-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      padding: var(--space-8) var(--space-12);
+      background: var(--slate-93);
+      border-bottom: 1px solid var(--slate-80);
+    }
+
+    .era-era-row {
+      border-bottom: 1px solid var(--slate-85);
+    }
+
+    .era-era-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .era-row-hd {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      padding: var(--space-10) var(--space-12);
+      background: var(--white);
+    }
+
+    .era-claims-panel {
+      background: var(--slate-95);
+      border-top: 1px solid var(--slate-85);
+      padding: var(--space-10) var(--space-12);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .era-claim-row {
+      background: var(--white);
+      border: 1px solid var(--slate-85);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .era-claim-hd {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      padding: var(--space-8) var(--space-12);
+      color: var(--slate-30);
+    }
+
+    .era-caret {
+      color: var(--slate-50);
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .era-caret svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .era-badge-posted {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-6);
+      background: var(--green-1);
+      color: var(--green-9);
+      border-radius: 10px;
+      font-size: var(--text-11);
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── Service line table ── */
+    .era-svc {
+      border-top: 1px solid var(--slate-85);
+      overflow-x: auto;
+    }
+
+    .era-svc-head,
+    .era-svc-row {
+      display: grid;
+      grid-template-columns: 72px 220px 60px 44px 100px 84px 80px 100px 62px 62px 62px 72px 72px;
+      gap: var(--space-8);
+      padding: var(--space-6) var(--space-12);
+      min-width: 980px;
+      align-items: center;
+    }
+
+    .era-svc-head {
+      background: var(--slate-93);
+      border-bottom: 1px solid var(--slate-85);
+      font-size: var(--text-11);
+      font-weight: 500;
+      color: var(--slate-40);
+    }
+
+    .era-svc-row {
+      font-size: var(--text-12);
+    }
+
+    .era-svc-row:hover {
+      background: var(--slate-95);
+    }
+
+    .era-svc-action {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .era-bal-link {
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: currentColor;
+      text-underline-offset: 0.15em;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--petrol-8);
+      outline: none;
+      transition: color 120ms ease,
+        text-decoration-color 120ms ease,
+        text-underline-offset 120ms ease-in-out;
+    }
+
+    .era-bal-link.negative {
+      color: var(--red-7);
+    }
+
+    .era-bal-link:hover {
+      text-underline-offset: 0.25em;
+    }
+
+    .era-bal-link:not(.negative):hover {
+      color: var(--petrol-10);
+      text-decoration-color: var(--petrol-6);
+    }
+
+    .era-bal-link.negative:hover {
+      color: var(--red-8);
+      text-decoration-color: var(--red-7);
+    }
+
+    .era-bal-link:focus-visible {
+      outline: 3px solid var(--petrol-7);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    .era-badge-wire {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-6);
+      background: oklch(93% 0.06 55);
+      border-radius: 10px;
+      font-size: var(--text-11);
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: oklch(42% 0.12 55);
+    }
+
+    /* ── Pagination ── */
+    .era-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-10) var(--space-12);
+      border-top: 1px solid var(--slate-85);
+      font-size: var(--text-12);
+      color: var(--slate-40);
+    }
+
+    .era-pag-btns {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .era-pag-btn {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--slate-80);
+      border-radius: 3px;
+      font-size: var(--text-11);
+      color: var(--slate-40);
+      cursor: default;
+      background: var(--white);
+    }
+
+    .era-pag-btn.current {
+      background: var(--petrol-8);
+      border-color: var(--petrol-8);
+      color: var(--white);
+    }
   </style>
   <!-- <link rel="stylesheet" href="color.css"> -->
 
@@ -3632,8 +3877,8 @@
 
       <!-- Sidebar — second item active -->
       <nav class="shell-sidebar">
-        <div class="wire-nav-item"></div>
         <div class="wire-nav-item active"></div>
+        <div class="wire-nav-item"></div>
         <div class="wire-nav-item"></div>
         <div class="wire-nav-item"></div>
         <div class="wire-nav-item"></div>
@@ -3644,604 +3889,262 @@
 
       <main class="shell-main">
 
-        <!-- Context bar (DO-14563) — client/patient header -->
-        <div class="context-bar">
-          <div class="wire-patient-avatar"></div>
-          <div class="patient-info">
-            <div class="context-row">
-              <div class="wire-chip-sm" style="width: 14px;"></div>
-              <div class="wire-text" style="width: 100px;"></div>
-              <div class="wire-text" style="width: 28px;"></div>
-              <div class="wire-text" style="width: 14px;"></div>
-              <div class="wire-chip-sm" style="width: 14px;"></div>
-            </div>
-            <div class="context-row">
-              <div class="wire-chip-sm" style="width: 50px;"></div>
-              <div class="wire-text" style="width: 40px;"></div>
-              <div class="wire-chip-sm" style="width: 36px;"></div>
-              <div class="wire-text" style="width: 22px;"></div>
-              <div class="wire-text" style="width: 70px;"></div>
-            </div>
-          </div>
-          <div class="action-block">
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-            <div class="wire-chip"></div>
-          </div>
-        </div>
-
-        <!-- Tab bar (CLIN-3386 style) — Documents active -->
+        <!-- Tab bar — Payments Worklist active -->
         <div class="tab-bar">
           <div class="wire-tab">
-            <div class="wire-text" style="width: 72px;"></div>
+            <div class="wire-text" style="width: 52px;"></div>
           </div>
           <div class="wire-tab">
             <div class="wire-text" style="width: 96px;"></div>
           </div>
-          <div class="wire-tab">
-            <div class="wire-text" style="width: 118px;"></div>
-          </div>
-          <div class="wire-tab">
-            <div class="wire-text" style="width: 104px;"></div>
-          </div>
-          <div class="wire-tab">
-            <div class="wire-text" style="width:72px;"></div>
-          </div>
-          <div class="wire-tab">
-            <div class="wire-text" style="width: 112px;"></div>
+          <div class="wire-tab active">
+            Payments Worklist
           </div>
         </div>
 
         <!-- Page content -->
         <div class="page-content">
 
-          <!-- Accordion sections -->
+          <!-- Sub-tabs -->
+          <div class="era-sub-tabs">
+            <div class="era-sub-tab active">ERA Worklist</div>
+            <div class="era-sub-tab">Manual Posting Worklist</div>
+          </div>
 
-          <!-- Insurance -->
-          <div class="section-card">
-            <div class="section-header">
-              <span class="section-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 18 6-6-6-6" />
-                </svg></span>
-              <div class="wire-text" style="width:64px;height:13px;"></div>
-              <div style="margin-left:10px;display:flex;gap:8px;align-items:center;">
-                <div class="wire-chip-sm" style="width:46px;height:18px;border-radius:4px;"></div>
-                <div class="wire-text" style="width:36px;"></div>
+          <!-- Toolbar -->
+          <div class="era-toolbar">
+            <button class="btn">Reset Filters</button>
+            <div class="wire-text" style="width:220px;margin-left:auto;"></div>
+          </div>
+
+          <!-- ERA table -->
+          <div class="era-table">
+
+            <!-- Table header -->
+            <div class="era-head">
+              <div style="width:14px;height:14px;border:1px solid var(--slate-70);border-radius:2px;flex-shrink:0;"></div>
+              <div class="wire-text" style="width:50px;"></div>
+              <div class="wire-text" style="width:80px;flex:1;"></div>
+              <div class="wire-text" style="width:30px;"></div>
+              <div class="wire-text" style="width:80px;"></div>
+              <div class="wire-text" style="width:72px;"></div>
+              <div class="wire-text" style="width:60px;"></div>
+              <div class="wire-text" style="width:76px;"></div>
+              <div class="wire-text" style="width:76px;"></div>
+              <div class="wire-text" style="width:80px;"></div>
+              <div class="wire-text" style="width:50px;"></div>
+            </div>
+
+            <!-- ERA row 1: AETNA — expanded -->
+            <div class="era-era-row">
+              <div class="era-row-hd">
+                <span class="era-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m18 15-6-6-6 6" />
+                  </svg></span>
+                <div style="width:14px;height:14px;border:1px solid var(--slate-70);border-radius:2px;flex-shrink:0;"></div>
+                <span class="era-badge-posted">Posted</span>
+                <span style="font-size:var(--text-13);font-weight:500;flex:1;">AETNA</span>
+                <div class="wire-text" style="width:20px;"></div>
+                <div class="wire-text" style="width:72px;"></div>
+                <div class="wire-text" style="width:72px;"></div>
+                <div class="wire-text" style="width:50px;"></div>
+                <div class="wire-text" style="width:50px;"></div>
+                <div class="wire-text" style="width:50px;"></div>
+                <div class="wire-text" style="width:90px;"></div>
+                <div class="wire-text" style="width:30px;"></div>
               </div>
-            </div>
-          </div>
 
-          <!-- Eligibility -->
-          <div class="section-card">
-            <div class="section-header">
-              <span class="section-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 18 6-6-6-6" />
-                </svg></span>
-              <div class="wire-text" style="width:72px;height:13px;"></div>
-            </div>
-          </div>
+              <!-- Claims panel -->
+              <div class="era-claims-panel">
 
-          <!-- Invoicing -->
-          <div class="section-card">
-            <div class="section-header">
-              <span class="section-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 18 6-6-6-6" />
-                </svg></span>
-              <div class="wire-text" style="width:58px;height:13px;"></div>
-            </div>
-          </div>
+                <!-- Claim 1: collapsed / wired -->
+                <div class="era-claim-row">
+                  <div class="era-claim-hd">
+                    <span class="era-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg></span>
+                    <div style="width:16px;height:16px;border-radius:50%;background:var(--red-2);flex-shrink:0;"></div>
+                    <div class="wire-text" style="width:90px;"></div>
+                    <div class="wire-text" style="width:80px;"></div>
+                    <div class="wire-text" style="width:60px;"></div>
+                    <div class="wire-text" style="width:70px;"></div>
+                    <div class="wire-text" style="width:80px;"></div>
+                    <div class="wire-text" style="width:70px;"></div>
+                    <div class="wire-text" style="width:60px;"></div>
+                    <div style="margin-left:auto;display:flex;gap:var(--space-8);align-items:center;">
+                      <div class="wire-text" style="width:60px;"></div>
+                      <div class="wire-text" style="width:70px;"></div>
+                    </div>
+                  </div>
+                </div>
 
-          <!-- Statements -->
-          <div class="section-card">
-            <div class="section-header">
-              <span class="section-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 18 6-6-6-6" />
-                </svg></span>
-              <div class="wire-text" style="width:68px;height:13px;"></div>
-            </div>
-          </div>
+                <!-- Claim 2: expanded with service line table -->
+                <div class="era-claim-row">
+                  <div class="era-claim-hd">
+                    <span class="era-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m18 15-6-6-6 6" />
+                      </svg></span>
+                    <div style="width:16px;height:16px;border-radius:50%;background:var(--green-3);flex-shrink:0;"></div>
+                    <div class="wire-text" style="width:90px;"></div>
+                    <div class="wire-text" style="width:80px;"></div>
+                    <div class="wire-text" style="width:60px;"></div>
+                    <div class="wire-text" style="width:70px;"></div>
+                    <div class="wire-text" style="width:80px;"></div>
+                    <div class="wire-text" style="width:70px;"></div>
+                    <div class="wire-text" style="width:60px;"></div>
+                    <div style="margin-left:auto;display:flex;gap:var(--space-8);align-items:center;">
+                      <div class="wire-text" style="width:60px;"></div>
+                      <div class="wire-text" style="width:70px;"></div>
+                      <div class="wire-text" style="width:90px;"></div>
+                    </div>
+                  </div>
 
-          <!-- Account Ledger — open -->
-          <div class="section-card open" id="sectionLedger">
-            <div class="section-header" onclick="toggleSection('sectionLedger')">
-              <span class="section-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 18 6-6-6-6" />
-                </svg></span>
-              <span class="section-label">Account Ledger</span>
-              <div class="ledger-summary">
-                <div class="ledger-col">
-                  <span class="ledger-col-label">Charges</span>
-                  <div class="wire-text" style="width:36px;margin:3px 0 0 auto;"></div>
+                  <!-- Service line table -->
+                  <div class="era-svc">
+                    <div class="era-svc-head">
+                      <div>Link Status</div>
+                      <div>Service Codes</div>
+                      <div>Modifiers</div>
+                      <div>Units</div>
+                      <div>Client</div>
+                      <div>Service Date</div>
+                      <div>Clinician</div>
+                      <div>Location</div>
+                      <div>Charge</div>
+                      <div>Allowed</div>
+                      <div>Payment</div>
+                      <div>Adjustment</div>
+                      <div>Balance</div>
+                    </div>
+
+                    <!-- Service line row: positive balance — blue link -->
+                    <div class="era-svc-row">
+                      <div>Manual</div>
+                      <div>90837 — Psychotherapy, 60 min</div>
+                      <div>—</div>
+                      <div>1</div>
+                      <div>Jordan Ellis</div>
+                      <div>12/18/2026</div>
+                      <div>
+                        <div class="wire-text" style="width:60px;"></div>
+                      </div>
+                      <div>
+                        <div class="wire-text" style="width:80px;"></div>
+                      </div>
+                      <div>$575.50</div>
+                      <div>
+                        <div class="wire-text" style="width:44px;"></div>
+                      </div>
+                      <div>$475.50</div>
+                      <div>
+                        <div class="wire-text" style="width:44px;"></div>
+                      </div>
+                      <div><button class="era-bal-link" onclick="openWriteoffModal(100.00)">$100.00</button></div>
+                    </div>
+
+                    <!-- Service line row: negative balance — red link -->
+                    <div class="era-svc-row">
+                      <div>Manual</div>
+                      <div>90837 — Psychotherapy, 60 min</div>
+                      <div>—</div>
+                      <div>1</div>
+                      <div>Jordan Ellis</div>
+                      <div>11/14/2026</div>
+                      <div>
+                        <div class="wire-text" style="width:60px;"></div>
+                      </div>
+                      <div>
+                        <div class="wire-text" style="width:80px;"></div>
+                      </div>
+                      <div>$575.50</div>
+                      <div>
+                        <div class="wire-text" style="width:44px;"></div>
+                      </div>
+                      <div>$655.50</div>
+                      <div>
+                        <div class="wire-text" style="width:44px;"></div>
+                      </div>
+                      <div><button class="era-bal-link negative" onclick="openWriteoffModal(-80.00)">-$80.00</button></div>
+                    </div>
+
+                  </div>
                 </div>
-                <div class="ledger-col">
-                  <span class="ledger-col-label">Paid</span>
-                  <div class="wire-text" style="width:36px;margin:3px 0 0 auto;"></div>
-                </div>
-                <div class="ledger-col">
-                  <span class="ledger-col-label">Adjusted</span>
-                  <div class="wire-text" style="width:36px;margin:3px 0 0 auto;"></div>
-                </div>
-                <div class="ledger-col">
-                  <span class="ledger-col-label">Client</span>
-                  <div class="wire-text" style="width:36px;margin:3px 0 0 auto;"></div>
-                </div>
-                <div class="ledger-col">
-                  <span class="ledger-col-label">Insurance</span>
-                  <div class="wire-text" style="width:36px;margin:3px 0 0 auto;"></div>
-                </div>
-                <div class="ledger-col">
-                  <span class="ledger-col-label">Total</span>
-                  <div class="wire-text" style="width:36px;margin:3px 0 0 auto;"></div>
-                </div>
-                <div class="freeze-label" onclick="event.stopPropagation()">
-                  <div class="wire-toggle"></div>
-                  <div class="wire-text" style="width:80px;"></div>
-                </div>
+
               </div>
-            </div>
-            <div class="section-body">
-              <div class="ledger-filter-bar">
+            </div><!-- /AETNA row -->
+
+            <!-- Collapsed ERA rows -->
+            <div class="era-era-row">
+              <div class="era-row-hd">
+                <span class="era-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg></span>
+                <div style="width:14px;height:14px;border:1px solid var(--slate-70);border-radius:2px;flex-shrink:0;"></div>
+                <span class="era-badge-wire">Ready to Post</span>
+                <div class="wire-text" style="width:110px;flex:1;"></div>
+                <div class="wire-text" style="width:30px;"></div>
+                <div class="wire-text" style="width:72px;"></div>
+                <div class="wire-text" style="width:72px;"></div>
+                <div class="wire-text" style="width:50px;"></div>
+                <div class="wire-text" style="width:50px;"></div>
+                <div class="wire-text" style="width:50px;"></div>
                 <div class="wire-text" style="width:70px;"></div>
-                <div class="wire-chip-sm" style="width:120px;height:24px;border-radius:4px;"></div>
-                <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
-                  <div class="wire-text" style="width:88px;"></div>
-                  <div class="wire-toggle"></div>
-                </div>
-              </div>
-              <div class="encounter-table-wrap">
-                <table class="encounter-table">
-                  <thead>
-                    <tr>
-                      <th style="width:20px;"></th>
-                      <th>
-                        <div class="wire-text" style="width:32px;height:10px;"></div>
-                      </th>
-                      <th>
-                        <div class="wire-text" style="width:28px;height:10px;"></div>
-                      </th>
-                      <th class="num">
-                        <div class="wire-text" style="width:36px;height:10px;margin-left:auto;"></div>
-                      </th>
-                      <th class="num">
-                        <div class="wire-text" style="width:28px;height:10px;margin-left:auto;"></div>
-                      </th>
-                      <th class="num">
-                        <div class="wire-text" style="width:44px;height:10px;margin-left:auto;"></div>
-                      </th>
-                      <th class="num">
-                        <div class="wire-text" style="width:44px;height:10px;margin-left:auto;"></div>
-                      </th>
-                      <th class="num">
-                        <div class="wire-text" style="width:36px;height:10px;margin-left:auto;"></div>
-                      </th>
-                      <th class="num">
-                        <div class="wire-text" style="width:40px;height:10px;margin-left:auto;"></div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <!-- Encounter 1 — open -->
-                    <tr class="encounter-row open" onclick="toggleEncounter('enc1')">
-                      <td><span class="enc-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m9 18 6-6-6-6" />
-                          </svg></span></td>
-                      <td>
-                        <div class="wire-text" style="width:68px;"></div>
-                      </td>
-                      <td>
-                        <div class="wire-chip-sm" style="width:52px;height:18px;border-radius:4px;"></div>
-                      </td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                    </tr>
-                    <tr class="enc-detail-row open" id="enc1">
-                      <td colspan="9">
-                        <div class="enc-detail-inner">
-                          <table class="service-table">
-                            <thead>
-                              <tr>
-                                <th>
-                                  <div class="wire-text" style="width:28px;height:9px;"></div>
-                                </th>
-                                <th>
-                                  <div class="wire-text" style="width:68px;height:9px;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:28px;height:9px;margin-left:auto;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:36px;height:10px;margin-left:auto;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:28px;height:10px;margin-left:auto;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:40px;height:10px;margin-left:auto;"></div>
-                                </th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td>
-                                  <div class="wire-text" style="width:40px;"></div>
-                                </td>
-                                <td>
-                                  <div class="wire-text" style="width:160px;"></div>
-                                </td>
-                                <td class="num">
-                                  <div class="wire-text" style="width:20px;margin-left:auto;"></div>
-                                </td>
-                                <td class="num"><span class="wire-num"></span></td>
-                                <td class="num"><span class="wire-num"></span></td>
-                                <td class="num"><span class="wire-num"></span></td>
-                              </tr>
-                            </tbody>
-                          </table>
-                          <div class="enc-actions"><button class="btn btn-primary">Add Transaction</button></div>
-
-                          <!-- Transactions table -->
-                          <div class="txn-table-wrap">
-                            <table class="txn-table">
-                              <thead>
-                                <tr>
-                                  <th>Date</th>
-                                  <th>Payer</th>
-                                  <th>Type</th>
-                                  <th>Source</th>
-                                  <th class="num">Ref Number</th>
-                                  <th class="num">Amount</th>
-                                  <th>Adj. Code</th>
-                                  <th></th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                <tr>
-                                  <td>
-                                    <div class="wire-text" style="width:68px;"></div>
-                                  </td>
-                                  <td>
-                                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                                      <div class="wire-text" style="width:90px;"></div>
-                                      <div class="wire-chip-sm" style="width:44px;height:16px;border-radius:3px;background:oklch(0.82 0.08 145);"></div>
-                                    </div>
-                                  </td>
-                                  <td>
-                                    <div class="wire-text" style="width:110px;"></div>
-                                  </td>
-                                  <td>
-                                    <div class="wire-text" style="width:36px;"></div>
-                                  </td>
-                                  <td>
-                                    <div class="wire-text" style="width:48px;"></div>
-                                  </td>
-                                  <td class="num">
-                                    <div class="wire-text" style="width:36px;margin-left:auto;"></div>
-                                  </td>
-                                  <td>
-                                    <div class="wire-text" style="width:28px;"></div>
-                                  </td>
-                                  <td>
-                                    <div class="txn-actions">
-                                      <button class="btn" onclick="openWriteoffModal()">Details</button>
-                                      <button class="btn">Refund</button>
-                                    </div>
-                                  </td>
-                                </tr>
-                                <tr>
-                                  <td>
-                                    <div class="wire-text" style="width:68px;"></div>
-                                  </td>
-                                  <td>
-                                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                                      <div class="wire-text" style="width:90px;"></div>
-                                      <div class="wire-chip-sm" style="width:44px;height:16px;border-radius:3px;background:oklch(0.82 0.08 145);"></div>
-                                    </div>
-                                  </td>
-                                  <td>
-                                    <div class="wire-text" style="width:110px;"></div>
-                                  </td>
-                                  <td>
-                                    <div class="wire-text" style="width:36px;"></div>
-                                  </td>
-                                  <td>
-                                    <div class="wire-text" style="width:48px;"></div>
-                                  </td>
-                                  <td class="num">
-                                    <div class="wire-text" style="width:36px;margin-left:auto;"></div>
-                                  </td>
-                                  <td>
-                                    <div class="wire-text" style="width:44px;"></div>
-                                  </td>
-                                  <td>
-                                    <div class="txn-actions">
-                                      <button class="btn" onclick="openWriteoffModal()">Details</button>
-                                      <button class="btn">Reverse</button>
-                                    </div>
-                                  </td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </div>
-
-                          <div class="activity-section open" id="activity1">
-                            <div class="activity-toggle" onclick="toggleActivity('activity1')">
-                              <span class="activity-toggle-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                  <path d="m9 18 6-6-6-6" />
-                                </svg></span>
-                              <span class="activity-label">Activity Log</span>
-                            </div>
-                            <div class="activity-body scrollable" id="activity1-body">
-                              <div class="activity-item">
-                                <div class="activity-meta">
-                                  <div class="wire-text" style="width:140px;height:9px;"></div>
-                                </div>
-                                <div class="activity-desc">
-                                  <div class="wire-text" style="width:85%;height:11px;margin-top:4px;"></div>
-                                </div>
-                              </div>
-                              <div class="activity-item">
-                                <div class="activity-meta">
-                                  <div class="wire-text" style="width:120px;height:9px;"></div>
-                                </div>
-                                <div class="activity-desc">
-                                  <div class="wire-text" style="width:70%;height:11px;margin-top:4px;"></div>
-                                </div>
-                              </div>
-                              <div class="activity-item">
-                                <div class="activity-meta">
-                                  <div class="wire-text" style="width:130px;height:9px;"></div>
-                                </div>
-                                <div class="activity-desc">
-                                  <div class="wire-text" style="width:60%;height:11px;margin-top:4px;"></div>
-                                </div>
-                              </div>
-                              <div class="activity-item">
-                                <div class="activity-meta">
-                                  <div class="wire-text" style="width:140px;height:9px;"></div>
-                                </div>
-                                <div class="activity-desc">
-                                  <div class="wire-text" style="width:75%;height:11px;margin-top:4px;"></div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                    </tr>
-                    <!-- Encounter 2 — collapsed -->
-                    <tr class="encounter-row" style="cursor:default;">
-                      <td><span class="enc-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m9 18 6-6-6-6" />
-                          </svg></span></td>
-                      <td>
-                        <div class="wire-text" style="width:68px;"></div>
-                      </td>
-                      <td>
-                        <div class="wire-chip-sm" style="width:52px;height:18px;border-radius:4px;"></div>
-                      </td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                    </tr>
-                    <tr class="enc-detail-row" id="enc2">
-                      <td colspan="9">
-                        <div class="enc-detail-inner">
-                          <table class="service-table">
-                            <thead>
-                              <tr>
-                                <th>
-                                  <div class="wire-text" style="width:28px;height:9px;"></div>
-                                </th>
-                                <th>
-                                  <div class="wire-text" style="width:68px;height:9px;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:28px;height:9px;margin-left:auto;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:36px;height:10px;margin-left:auto;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:28px;height:10px;margin-left:auto;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:40px;height:10px;margin-left:auto;"></div>
-                                </th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td>
-                                  <div class="wire-text" style="width:40px;"></div>
-                                </td>
-                                <td>
-                                  <div class="wire-text" style="width:160px;"></div>
-                                </td>
-                                <td class="num">
-                                  <div class="wire-text" style="width:20px;margin-left:auto;"></div>
-                                </td>
-                                <td class="num"><span class="wire-num"></span></td>
-                                <td class="num"><span class="wire-num"></span></td>
-                                <td class="num"><span class="wire-num"></span></td>
-                              </tr>
-                            </tbody>
-                          </table>
-                          <div class="enc-actions"><button class="btn btn-primary">Add Transaction</button></div>
-                          <div class="activity-section" id="activity2">
-                            <div class="activity-toggle" onclick="toggleActivity('activity2')">
-                              <span class="activity-toggle-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                  <path d="m9 18 6-6-6-6" />
-                                </svg></span>
-                              <span class="activity-label">Activity Log</span>
-                            </div>
-                            <div class="activity-body" id="activity2-body">
-                              <div class="activity-item">
-                                <div class="activity-meta">
-                                  <div class="wire-text" style="width:140px;height:9px;"></div>
-                                </div>
-                                <div class="activity-desc">
-                                  <div class="wire-text" style="width:80%;height:11px;margin-top:4px;"></div>
-                                </div>
-                              </div>
-                              <div class="activity-item">
-                                <div class="activity-meta">
-                                  <div class="wire-text" style="width:120px;height:9px;"></div>
-                                </div>
-                                <div class="activity-desc">
-                                  <div class="wire-text" style="width:65%;height:11px;margin-top:4px;"></div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                    </tr>
-                    <!-- Encounter 3 — collapsed -->
-                    <tr class="encounter-row" style="cursor:default;">
-                      <td><span class="enc-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m9 18 6-6-6-6" />
-                          </svg></span></td>
-                      <td>
-                        <div class="wire-text" style="width:68px;"></div>
-                      </td>
-                      <td>
-                        <div class="wire-chip-sm" style="width:52px;height:18px;border-radius:4px;"></div>
-                      </td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                      <td class="num"><span class="wire-num"></span></td>
-                    </tr>
-                    <tr class="enc-detail-row" id="enc3">
-                      <td colspan="9">
-                        <div class="enc-detail-inner">
-                          <table class="service-table">
-                            <thead>
-                              <tr>
-                                <th>
-                                  <div class="wire-text" style="width:28px;height:9px;"></div>
-                                </th>
-                                <th>
-                                  <div class="wire-text" style="width:68px;height:9px;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:28px;height:9px;margin-left:auto;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:36px;height:10px;margin-left:auto;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:28px;height:10px;margin-left:auto;"></div>
-                                </th>
-                                <th class="num">
-                                  <div class="wire-text" style="width:40px;height:10px;margin-left:auto;"></div>
-                                </th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td>
-                                  <div class="wire-text" style="width:40px;"></div>
-                                </td>
-                                <td>
-                                  <div class="wire-text" style="width:160px;"></div>
-                                </td>
-                                <td class="num">
-                                  <div class="wire-text" style="width:20px;margin-left:auto;"></div>
-                                </td>
-                                <td class="num"><span class="wire-num"></span></td>
-                                <td class="num"><span class="wire-num"></span></td>
-                                <td class="num"><span class="wire-num"></span></td>
-                              </tr>
-                            </tbody>
-                          </table>
-                          <div class="enc-actions"><button class="btn btn-primary">Add Transaction</button></div>
-                          <div class="activity-section" id="activity3">
-                            <div class="activity-toggle" onclick="toggleActivity('activity3')">
-                              <span class="activity-toggle-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                  <path d="m9 18 6-6-6-6" />
-                                </svg></span>
-                              <span class="activity-label">Activity Log</span>
-                            </div>
-                            <div class="activity-body" id="activity3-body">
-                              <div class="activity-item">
-                                <div class="activity-meta">
-                                  <div class="wire-text" style="width:140px;height:9px;"></div>
-                                </div>
-                                <div class="activity-desc">
-                                  <div class="wire-text" style="width:75%;height:11px;margin-top:4px;"></div>
-                                </div>
-                              </div>
-                              <div class="activity-item">
-                                <div class="activity-meta">
-                                  <div class="wire-text" style="width:130px;height:9px;"></div>
-                                </div>
-                                <div class="activity-desc">
-                                  <div class="wire-text" style="width:60%;height:11px;margin-top:4px;"></div>
-                                </div>
-                              </div>
-                              <div class="activity-item">
-                                <div class="activity-meta">
-                                  <div class="wire-text" style="width:120px;height:9px;"></div>
-                                </div>
-                                <div class="activity-desc">
-                                  <div class="wire-text" style="width:55%;height:11px;margin-top:4px;"></div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="wire-text" style="width:40px;"></div>
               </div>
             </div>
-          </div><!-- /Account Ledger -->
 
-          <!-- Unapplied Payments -->
-          <div class="section-card">
-            <div class="section-header">
-              <span class="section-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 18 6-6-6-6" />
-                </svg></span>
-              <div class="wire-text" style="width:96px;height:13px;"></div>
-              <div style="margin-left:10px;">
-                <div class="wire-chip-sm" style="width:60px;height:18px;border-radius:4px;"></div>
+            <div class="era-era-row">
+              <div class="era-row-hd">
+                <span class="era-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg></span>
+                <div style="width:14px;height:14px;border:1px solid var(--slate-70);border-radius:2px;flex-shrink:0;"></div>
+                <span class="era-badge-wire">Ready to Post</span>
+                <div class="wire-text" style="width:60px;flex:1;"></div>
+                <div class="wire-text" style="width:20px;"></div>
+                <div class="wire-text" style="width:72px;"></div>
+                <div class="wire-text" style="width:72px;"></div>
+                <div class="wire-text" style="width:60px;"></div>
+                <div class="wire-text" style="width:60px;"></div>
+                <div class="wire-text" style="width:50px;"></div>
+                <div class="wire-text" style="width:30px;"></div>
+                <div class="wire-text" style="width:30px;"></div>
               </div>
             </div>
-          </div>
 
-          <!-- Managed Care Authorizations -->
-          <div class="section-card">
-            <div class="section-header">
-              <span class="section-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 18 6-6-6-6" />
-                </svg></span>
-              <div class="wire-text" style="width:116px;height:13px;"></div>
+            <div class="era-era-row">
+              <div class="era-row-hd">
+                <span class="era-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg></span>
+                <div style="width:14px;height:14px;border:1px solid var(--slate-70);border-radius:2px;flex-shrink:0;"></div>
+                <span class="era-badge-posted">Posted</span>
+                <div class="wire-text" style="width:60px;flex:1;"></div>
+                <div class="wire-text" style="width:20px;"></div>
+                <div class="wire-text" style="width:72px;"></div>
+                <div class="wire-text" style="width:72px;"></div>
+                <div class="wire-text" style="width:50px;"></div>
+                <div class="wire-text" style="width:50px;"></div>
+                <div class="wire-text" style="width:50px;"></div>
+                <div class="wire-text" style="width:60px;"></div>
+                <div class="wire-text" style="width:40px;"></div>
+              </div>
             </div>
-          </div>
 
+            <!-- Pagination — wired -->
+            <div class="era-pagination">
+              <div class="era-pag-btns">
+                <div class="wire-text" style="width:16px;height:16px;border-radius:3px;"></div>
+                <div class="wire-text" style="width:16px;height:16px;border-radius:3px;"></div>
+                <div class="wire-text" style="width:16px;height:16px;border-radius:3px;background:var(--petrol-8);opacity:1;"></div>
+                <div class="wire-text" style="width:16px;height:16px;border-radius:3px;"></div>
+                <div class="wire-text" style="width:16px;height:16px;border-radius:3px;"></div>
+                <div class="wire-text" style="width:16px;height:16px;border-radius:3px;"></div>
+              </div>
+              <div class="wire-text" style="width:90px;"></div>
+            </div>
+
+          </div><!-- /era-table -->
 
         </div>
 
@@ -4396,14 +4299,19 @@
   <script>
     const modalBackdrop = document.getElementById('modalBackdrop');
     const editModal = document.getElementById('editModal');
+    let writeoffMax = 100.00;
 
-    function openWriteoffModal() {
-      const balance = 100.00;
+    function openWriteoffModal(balance) {
+      balance = balance || 100.00;
+      writeoffMax = Math.abs(balance);
+      const isNeg = balance < 0;
       const input = document.getElementById('woAmount');
-      input.value = balance.toFixed(2);
+      const chipBal = document.getElementById('chipBalance');
+      input.value = writeoffMax.toFixed(2);
       input.classList.remove('error');
       input.setAttribute('aria-invalid', 'false');
-      document.getElementById('chipBalance').textContent = '$' + balance.toFixed(2);
+      chipBal.textContent = (isNeg ? '-$' : '$') + writeoffMax.toFixed(2);
+      chipBal.style.color = isNeg ? 'var(--red-7)' : '';
       document.querySelectorAll('[name="writeoffType"]').forEach(r => r.checked = r.value === 'insurance');
       document.getElementById('woInsurance').disabled = false;
       document.getElementById('woAmountError').textContent = '';
@@ -4421,19 +4329,21 @@
       const input = document.getElementById('woAmount');
       const balance = document.getElementById('chipBalance');
       const err = document.getElementById('woAmountError');
-      const max = 100.00;
+      const max = writeoffMax;
       const amt = parseFloat(val);
       if (!isNaN(amt) && amt > max) {
         err.textContent = 'Amount cannot exceed remaining balance';
         input.classList.add('error');
         input.setAttribute('aria-invalid', 'true');
         balance.textContent = '$0.00';
+        balance.classList.add('bal-zero');
       } else {
         err.textContent = '';
         input.classList.remove('error');
         input.setAttribute('aria-invalid', 'false');
         const remaining = isNaN(amt) || amt <= 0 ? max : Math.max(0, max - amt);
         balance.textContent = '$' + remaining.toFixed(2);
+        balance.classList.toggle('bal-zero', remaining === 0);
       }
     }
 
@@ -4446,6 +4356,7 @@
       const input = document.getElementById('woAmount');
       const amt = parseFloat(input.value);
       const err = document.getElementById('woAmountError');
+      const max = writeoffMax;
       const setError = (msg) => {
         err.textContent = msg;
         input.classList.add('error');
@@ -4453,7 +4364,7 @@
         input.focus();
       };
       if (!amt || amt <= 0) { setError('Enter a valid write-off amount.'); return; }
-      if (amt > 100) { setError('Amount cannot exceed remaining balance.'); return; }
+      if (amt > max) { setError('Amount cannot exceed remaining balance.'); return; }
       err.textContent = '';
       input.classList.remove('error');
       input.setAttribute('aria-invalid', 'false');
