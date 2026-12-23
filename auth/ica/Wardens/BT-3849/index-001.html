@@ -4319,14 +4319,13 @@
       <div class="modal-form">
 
         <fieldset class="writeoff-type" id="writeoffType">
-          <legend class="modal-field-label">Write-off type</legend>
+          <legend class="modal-field-label">Write off as</legend>
 
           <label class="writeoff-option" id="optInsurance">
             <input type="radio" name="writeoffType" value="insurance" checked
                    onchange="handleTypeChange(this.value)">
             <div class="writeoff-option-body">
               <span class="writeoff-option-title">Insurance adjustment</span>
-              <span class="writeoff-option-desc">Write off the remaining balance as an insurance adjustment.</span>
               <div class="writeoff-ins-row" id="insuranceRow">
                 <label class="modal-field-label" for="woInsurance">Insurance</label>
                 <select class="modal-field-select" id="woInsurance">
@@ -4342,7 +4341,6 @@
                    onchange="handleTypeChange(this.value)">
             <div class="writeoff-option-body">
               <span class="writeoff-option-title">Client adjustment</span>
-              <span class="writeoff-option-desc">Write off the remaining balance as a client adjustment.</span>
             </div>
           </label>
 
@@ -4355,10 +4353,11 @@
             <div class="modal-field-amount">
               <input type="number" class="modal-field-input" id="woAmount"
                      value="100.00" step="0.01" min="0.01"
+                     oninput="updateAmountHint(this.value)"
                      aria-describedby="woAmountHint woAmountError">
               <p class="modal-field-error" id="woAmountError" aria-live="polite"></p>
             </div>
-            <span class="writeoff-hint" id="woAmountHint">Remaining balance</span>
+            <span class="writeoff-hint" id="woAmountHint">/ $100.00</span>
           </div>
         </div>
 
@@ -4367,7 +4366,7 @@
     </div><!-- /modal-body -->
     <div class="modal-footer">
       <button class="btn" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-primary" id="saveBtn" onclick="saveModal()">Save</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="saveModal()">Write off</button>
     </div>
   </div>
 
@@ -4390,6 +4389,19 @@
     function closeModal() {
       modalBackdrop.classList.remove('open');
       editModal.classList.remove('open');
+    }
+
+    function updateAmountHint(val) {
+      const hint = document.getElementById('woAmountHint');
+      const max = 100.00;
+      const amt = parseFloat(val);
+      if (isNaN(amt) || amt <= 0) {
+        hint.textContent = '/ $' + max.toFixed(2);
+      } else if (amt >= max) {
+        hint.textContent = '/ $' + max.toFixed(2);
+      } else {
+        hint.textContent = '/ $' + max.toFixed(2);
+      }
     }
 
     function handleTypeChange(val) {
