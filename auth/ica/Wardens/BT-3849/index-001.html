@@ -2640,6 +2640,7 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-20);
+      padding-bottom: var(--space-20);
     }
 
     .modal-form-row {
@@ -3114,8 +3115,7 @@
     }
 
     .modal-field-input.error:focus {
-      outline: 3px solid var(--error);
-      outline-offset: 2px;
+      outline: none;
       box-shadow: none;
       border-color: var(--error);
     }
@@ -4350,8 +4350,7 @@
             <div class="writeoff-option-body">
               <span class="writeoff-option-title">Insurance adjustment</span>
               <div class="writeoff-ins-row" id="insuranceRow">
-                <label class="modal-field-label" for="woInsurance">Insurance</label>
-                <select class="modal-field-select" id="woInsurance">
+                <select class="modal-field-select" id="woInsurance" aria-label="Insurance">
                   <option value="bcbs-primary">Blue Cross Blue Shield (Primary) — ZGP304857291</option>
                   <option value="aetna-secondary">Aetna (Secondary) — W671093482</option>
                 </select>
@@ -4378,94 +4377,98 @@
             </div>
           </div>
 
-        </div><!-- /modal-form -->
+        </div><!-- /modal-form-row -->
 
-      </div><!-- /modal-body -->
-      <div class="modal-footer">
-        <button class="btn" onclick="closeModal()">Cancel</button>
-        <button class="btn btn-primary" id="saveBtn" onclick="saveModal()">Write off</button>
-      </div>
+      </div><!-- /modal-form -->
+
+    </div><!-- /modal-body -->
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="saveModal()">Write off</button>
     </div>
+  </div>
 
-    <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer"></div>
 
-    <script>
-      const modalBackdrop = document.getElementById('modalBackdrop');
-      const editModal = document.getElementById('editModal');
+  <script>
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const editModal = document.getElementById('editModal');
 
-      function openWriteoffModal() {
-        const balance = 100.00;
-        document.getElementById('woAmount').value = balance.toFixed(2);
-        document.getElementById('chipBalance').textContent = '$' + balance.toFixed(2);
-        document.querySelectorAll('[name="writeoffType"]').forEach(r => r.checked = r.value === 'insurance');
-        document.getElementById('insuranceRow').classList.remove('hidden');
-        document.getElementById('woAmountError').textContent = '';
-        modalBackdrop.classList.add('open');
-        editModal.classList.add('open');
-        setTimeout(() => document.querySelector('[name="writeoffType"]:checked')?.focus(), 240);
-      }
+    function openWriteoffModal() {
+      const balance = 100.00;
+      const input = document.getElementById('woAmount');
+      input.value = balance.toFixed(2);
+      input.classList.remove('error');
+      input.setAttribute('aria-invalid', 'false');
+      document.getElementById('chipBalance').textContent = '$' + balance.toFixed(2);
+      document.querySelectorAll('[name="writeoffType"]').forEach(r => r.checked = r.value === 'insurance');
+      document.getElementById('woInsurance').disabled = false;
+      document.getElementById('woAmountError').textContent = '';
+      modalBackdrop.classList.add('open');
+      editModal.classList.add('open');
+      setTimeout(() => document.querySelector('[name="writeoffType"]:checked')?.focus(), 240);
+    }
 
-      function closeModal() {
-        modalBackdrop.classList.remove('open');
-        editModal.classList.remove('open');
-      }
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      editModal.classList.remove('open');
+    }
 
-      function updateChipBalance(val) {
-        const balance = document.getElementById('chipBalance');
-        const err = document.getElementById('woAmountError');
-        const max = 100.00;
-        const amt = parseFloat(val);
-        if (!isNaN(amt) && amt > max) {
-          err.textContent = 'Amount cannot exceed remaining balance.';
-          balance.textContent = '$0.00';
-        } else {
-          err.textContent = '';
-          const remaining = isNaN(amt) || amt <= 0 ? max : Math.max(0, max - amt);
-          balance.textContent = '$' + remaining.toFixed(2);
-        }
-      }
-
-      function handleTypeChange(val) {
-        const insRow = document.getElementById('insuranceRow');
-        const insSelect = document.getElementById('woInsurance');
-        if (val === 'insurance') {
-          insRow.classList.remove('hidden');
-          insSelect.disabled = false;
-        } else {
-          insRow.classList.add('hidden');
-          insSelect.disabled = true;
-        }
-      }
-
-      function saveModal() {
-        const amt = parseFloat(document.getElementById('woAmount').value);
-        const err = document.getElementById('woAmountError');
-        if (!amt || amt <= 0) {
-          err.textContent = 'Enter a valid write-off amount.';
-          document.getElementById('woAmount').focus();
-          return;
-        }
-        if (amt > 100) {
-          err.textContent = 'Amount cannot exceed remaining balance.';
-          document.getElementById('woAmount').focus();
-          return;
-        }
+    function updateChipBalance(val) {
+      const input = document.getElementById('woAmount');
+      const balance = document.getElementById('chipBalance');
+      const err = document.getElementById('woAmountError');
+      const max = 100.00;
+      const amt = parseFloat(val);
+      if (!isNaN(amt) && amt > max) {
+        err.textContent = 'Amount cannot exceed remaining balance.';
+        input.classList.add('error');
+        input.setAttribute('aria-invalid', 'true');
+        balance.textContent = '$0.00';
+      } else {
         err.textContent = '';
-        closeModal();
-        showToast('Write-off of $' + amt.toFixed(2) + ' saved successfully.');
+        input.classList.remove('error');
+        input.setAttribute('aria-invalid', 'false');
+        const remaining = isNaN(amt) || amt <= 0 ? max : Math.max(0, max - amt);
+        balance.textContent = '$' + remaining.toFixed(2);
       }
+    }
 
-      function showToast(msg) {
-        const container = document.getElementById('toastContainer');
-        const toast = document.createElement('div');
-        toast.className = 'toast success';
-        toast.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>' + msg;
-        container.appendChild(toast);
-        setTimeout(() => { toast.classList.add('leaving'); setTimeout(() => toast.remove(), 200); }, 2500);
-      }
+    function handleTypeChange(val) {
+      const insSelect = document.getElementById('woInsurance');
+      insSelect.disabled = val !== 'insurance';
+    }
 
-      modalBackdrop.addEventListener('click', closeModal);
-    </script>
+    function saveModal() {
+      const input = document.getElementById('woAmount');
+      const amt = parseFloat(input.value);
+      const err = document.getElementById('woAmountError');
+      const setError = (msg) => {
+        err.textContent = msg;
+        input.classList.add('error');
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+      };
+      if (!amt || amt <= 0) { setError('Enter a valid write-off amount.'); return; }
+      if (amt > 100) { setError('Amount cannot exceed remaining balance.'); return; }
+      err.textContent = '';
+      input.classList.remove('error');
+      input.setAttribute('aria-invalid', 'false');
+      closeModal();
+      showToast('Write-off of $' + amt.toFixed(2) + ' saved successfully.');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast success';
+      toast.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>' + msg;
+      container.appendChild(toast);
+      setTimeout(() => { toast.classList.add('leaving'); setTimeout(() => toast.remove(), 200); }, 2500);
+    }
+
+    modalBackdrop.addEventListener('click', closeModal);
+  </script>
 </body>
 
 </html>
