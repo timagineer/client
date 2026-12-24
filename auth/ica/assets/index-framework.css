@@ -137,6 +137,7 @@ details[open] summary::before {
   background: var(--color-text-muted);
   padding: 0 0.5em;
   border-radius: 1em;
+  border: 0.5px dotted var(--color-surface);
 }
 
 .team-code {
@@ -151,6 +152,7 @@ details[open] summary::before {
   text-align: center;
   margin-left: 0.25em;
   margin-right: 0.125em;
+  border: 0.5px dotted var(--color-text-muted);
 }
 
 /* Table */
